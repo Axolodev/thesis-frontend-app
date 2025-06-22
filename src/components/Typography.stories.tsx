@@ -4,7 +4,6 @@ import { Meta, StoryObj } from '@storybook/react';
 const meta = {
   title: 'Patch Components/Typography',
   component: Typography,
-  tags: ['autodocs'],
 } satisfies Meta<typeof Typography>;
 
 export default meta;
