@@ -9,7 +9,8 @@ const meta = {
 
 export default meta;
 
-const typographyVariants = [
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const typographyVariants: any[] = [
   'h1',
   'h2',
   'h3',
