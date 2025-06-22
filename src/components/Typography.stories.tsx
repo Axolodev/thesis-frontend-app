@@ -2,7 +2,7 @@ import { Grid, Typography } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Patch Components/Typography',
+  title: 'Basics/Typography',
   component: Typography,
 } satisfies Meta<typeof Typography>;
 

@@ -3,7 +3,7 @@ import { Meta, StoryObj } from '@storybook/react';
 import SearchInput from './SearchInput';
 
 const meta = {
-  title: 'Patch Components/Search',
+  title: 'Components/Search',
   component: SearchInput,
   tags: ['autodocs'],
   argTypes: {
