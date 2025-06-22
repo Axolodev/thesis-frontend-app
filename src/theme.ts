@@ -1,33 +1,36 @@
 'use client';
 
 import { createTheme } from '@mui/material/styles';
-import { Tenor_Sans } from 'next/font/google';
-
-// Load the Tenor_Sans font
-const tenorSans = Tenor_Sans({
-  subsets: ['latin'],
-  weight: ['400'], // Specify the weights you want to use
-});
-
-console.log(tenorSans.style.fontFamily);
 
 const theme = createTheme({
   cssVariables: true,
   typography: {
-    fontFamily: `${tenorSans.style.fontFamily}, sans-serif`,
+    fontFamily: `Lato, sans-serif`,
+    title1: {
+      fontSize: 18,
+      lineHeight: 1.5,
+    },
+    title2: {
+      fontSize: 16,
+      lineHeight: 1.5,
+    },
+    body: {
+      fontSize: 14,
+      lineHeight: 1.5,
+    },
   },
   components: {
     MuiCssBaseline: {
       styleOverrides: {
         body: {
-          fontFamily: `${tenorSans.style.fontFamily}, sans-serif`,
+          fontFamily: `sans-serif`,
         },
       },
     },
     MuiInputBase: {
       styleOverrides: {
         root: {
-          fontFamily: `${tenorSans.style.fontFamily}, sans-serif`,
+          fontFamily: `Inter, sans-serif`,
           '&.Mui-disabled': {},
         },
       },
@@ -35,7 +38,16 @@ const theme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: {
-          fontFamily: `${tenorSans.style.fontFamily}, sans-serif`,
+          fontFamily: `sans-serif`,
+        },
+      },
+    },
+    MuiTypography: {
+      defaultProps: {
+        variantMapping: {
+          title1: 'span',
+          title2: 'span',
+          body: 'p',
         },
       },
     },
@@ -43,3 +55,27 @@ const theme = createTheme({
 });
 
 export default theme;
+
+declare module '@mui/material/styles' {
+  interface TypographyVariants {
+    title1: React.CSSProperties;
+    title2: React.CSSProperties;
+    body: React.CSSProperties;
+  }
+
+  // allow configuration using `createTheme()`
+  interface TypographyVariantsOptions {
+    title1?: React.CSSProperties;
+    title2?: React.CSSProperties;
+    body?: React.CSSProperties;
+  }
+}
+
+// Update the Typography's variant prop options
+declare module '@mui/material/Typography' {
+  interface TypographyPropsVariantOverrides {
+    title1: true;
+    title2: true;
+    body: true;
+  }
+}
