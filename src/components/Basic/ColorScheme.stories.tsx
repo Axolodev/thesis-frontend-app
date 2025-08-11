@@ -1,5 +1,5 @@
 import { Box, Grid, Typography } from '@mui/material';
-import { Meta, StoryObj } from '@storybook/react';
+import { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import { palette } from '@/theme';
 

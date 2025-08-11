@@ -1,0 +1,72 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Stepper renders correctly 1`] = `
+<div>
+  <div
+    class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row css-d64g0g-MuiGrid-root"
+  >
+    <div
+      class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-6 css-1ijzc6e-MuiGrid-root"
+    >
+      <div
+        class="MuiBox-root css-cwincz"
+      >
+        <div
+          class="MuiBox-root css-171onha"
+        >
+          <div
+            class="MuiBox-root css-q7femi"
+          />
+          <h6
+            class="MuiTypography-root MuiTypography-h6 css-1vn8jco-MuiTypography-root"
+          >
+            LOGO
+          </h6>
+        </div>
+      </div>
+      <h1
+        class="MuiTypography-root MuiTypography-h1 css-qydmxy-MuiTypography-root"
+      >
+        onboarding.title
+      </h1>
+    </div>
+    <div
+      class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-6 css-1lgo8ck-MuiGrid-root"
+    >
+      <div
+        class="MuiBox-root css-7i60no"
+      >
+        <h2
+          class="MuiTypography-root MuiTypography-h2 MuiTypography-alignCenter css-rnhbv1-MuiTypography-root"
+          style="--Typography-textAlign: center;"
+        >
+          onboarding.step1.title
+        </h2>
+        <h6
+          class="MuiTypography-root MuiTypography-h6 MuiTypography-alignCenter css-q7h40z-MuiTypography-root"
+          style="--Typography-textAlign: center;"
+        >
+          onboarding.step1.subtitle
+        </h6>
+        <span
+          class="MuiTypography-root MuiTypography-title1 MuiTypography-alignCenter css-z3phsq-MuiTypography-root"
+          style="--Typography-textAlign: center;"
+        >
+          onboarding.step1.description
+        </span>
+        <div
+          class="MuiBox-root css-girs7t"
+        >
+          <button
+            class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1h2tsyz-MuiButtonBase-root-MuiButton-root"
+            tabindex="0"
+            type="button"
+          >
+            onboarding.step1.buttonNext
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;

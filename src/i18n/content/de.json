@@ -1,5 +1,30 @@
 {
   "homepage": {
     "title": "Hallo Welt!"
+  },
+  "onboarding": {
+    "step1": {
+      "title": "Willkommen bei PATCH",
+      "subtitle": "Digitalisieren Sie Ihr Handwerksunternehmen",
+      "description": "Lassen Sie uns Ihren Digitalisierungsstatus verstehen und Ihnen personalisierte Empfehlungen zur Verbesserung geben.",
+      "buttonNext": "Weiter"
+    },
+    "step2": {
+      "title": "Wie es funktioniert",
+      "description": "Wir analysieren Ihre digitale Reife in 10 Schlüsselbereichen und empfehlen Ihnen Tools und Lösungen, die genau auf Ihre Bedürfnisse zugeschnitten sind.",
+      "buttonPrevious": "Zurück",
+      "buttonNext": "Weiter"
+    },
+    "step3": {
+      "title": "Was ist Ihr Fokus?",
+      "subtitle": "Wählen Sie den Bereich aus, den Sie zuerst verbessern möchten",
+      "description": "Lassen Sie uns Ihre aktuelle digitale Reife bewerten und einen personalisierten Fahrplan zur Transformation Ihres Unternehmens erstellen. Diese Bewertung dauert etwa 3 Minuten.",
+      "captionDuration": "3 Minuten",
+      "captionCategories": "6 Kategorien",
+      "captionResult": "Personalisierte Ergebnisse",
+      "buttonPrevious": "Zurück",
+      "buttonNext": "Bewertung starten"
+    },
+    "title": "PATCH: <br></br>Ihr digitaler<br></br>Co-Pilot, der<br></br>Handwerksunternehmen<br></br>bei der Digitalisierung<br></br>hilft."
   }
 }

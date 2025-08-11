@@ -26,8 +26,9 @@ jobs:
       - name: npm install, build, and test
         run: |
           npm install
-          npm run build --if-present
-          npm run test --if-present
+          npm run lint
+          npm run build
+          npm run test
 
       - name: Copy static files
         run: |

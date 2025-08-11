@@ -63,6 +63,30 @@ const theme = createTheme({
   cssVariables: true,
   typography: {
     fontFamily: `Lato, sans-serif`,
+    h1: {
+      fontSize: 56,
+      lineHeight: 1.5,
+    },
+    h2: {
+      fontSize: 48,
+      lineHeight: 1.5,
+    },
+    h3: {
+      fontSize: 40,
+      lineHeight: 1.5,
+    },
+    h4: {
+      fontSize: 32,
+      lineHeight: 1.5,
+    },
+    h5: {
+      fontSize: 28,
+      lineHeight: 1.5,
+    },
+    h6: {
+      fontSize: 24,
+      lineHeight: 1.5,
+    },
     title1: {
       fontSize: 18,
       lineHeight: 1.5,

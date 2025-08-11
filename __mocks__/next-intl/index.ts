@@ -1,7 +1,13 @@
 export * from 'next-intl';
 
 export const useTranslations = (namespace = 'namespace') => {
-  return (key = 'key') => {
+  const defaultReturnFunction = (key = 'key') => {
     return `${namespace}.${key}`;
   };
+
+  const t = Object.assign(defaultReturnFunction, {
+    rich: defaultReturnFunction,
+  });
+
+  return t;
 };

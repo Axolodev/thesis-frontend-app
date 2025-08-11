@@ -1,5 +1,30 @@
 {
   "homepage": {
     "title": "Hello world!"
+  },
+  "onboarding": {
+    "step1": {
+      "title": "Welcome to PATCH",
+      "subtitle": "Digitize your Craft Business",
+      "description": "Let us help you understand your digitalization status, and give you smart, personalized guidance to improve it.",
+      "buttonNext": "Next"
+    },
+    "step2": {
+      "title": "How it works",
+      "description": "We analyze your digital maturity across 10 key areas and recommend tools and solutions that match your exact needs.",
+      "buttonPrevious": "Previous",
+      "buttonNext": "Next"
+    },
+    "step3": {
+      "title": "Let's get started!",
+      "subtitle": "What is your focus?",
+      "description": "We will start by evaluating your current digital maturity and creating a personalized roadmap to transform your business. This assessment takes about 5 minutes.",
+      "captionDuration": "5 minutes",
+      "captionCategories": "6 categories",
+      "captionResult": "Personalized results",
+      "buttonPrevious": "Previous",
+      "buttonNext": "Start Assessment"
+    },
+    "title": "PATCH:<br></br>your digital<br></br>co-pilot helping<br></br>craft businesses<br></br>with digitalization."
   }
 }
