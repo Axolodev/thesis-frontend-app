@@ -1,6 +1,5 @@
+import { Button } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/nextjs-vite';
-
-import Button from './Button';
 
 const meta = {
   title: 'Basics/Button',
@@ -11,6 +10,20 @@ const meta = {
       options: ['contained', 'outlined', 'text'],
       control: { type: 'radio' },
     },
+    size: {
+      options: ['small', 'medium', 'large'],
+      control: { type: 'radio' },
+    },
+    color: {
+      options: ['primary', 'secondary', 'success', 'error', 'info', 'warning'],
+      control: { type: 'radio' },
+    },
+  },
+  args: {
+    variant: 'contained',
+    size: 'large',
+    color: 'primary',
+    children: 'Button',
   },
 } satisfies Meta<typeof Button>;
 
@@ -19,21 +32,18 @@ type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {
   args: {
-    children: 'Click Me',
     variant: 'contained',
   },
 };
 
 export const Outlined: Story = {
   args: {
-    children: 'Click Me',
     variant: 'outlined',
   },
 };
 
 export const Text: Story = {
   args: {
-    children: 'Click Me',
     variant: 'text',
   },
 };

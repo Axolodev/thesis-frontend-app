@@ -1,7 +1,7 @@
-import { Box } from '@mui/material';
+import { Box, Button } from '@mui/material';
 import { useTranslations } from 'next-intl';
 
-import { Button, ContentTypography, TitleTypography } from '@/components/Basic';
+import { ContentTypography, TitleTypography } from '@/components/Basic';
 
 import Step from './Step';
 
@@ -44,7 +44,7 @@ const Step2 = ({ handleNext }: Step2Props) => {
             alignItems={'center'}
             justifyContent={'center'}
           >
-            <Button variant="outlined" onClick={handleNext}>
+            <Button variant="outlined" size="large" onClick={handleNext}>
               {t('step2.buttonNext')}
             </Button>
           </Box>

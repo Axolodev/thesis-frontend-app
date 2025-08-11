@@ -99,12 +99,16 @@ const theme = createTheme({
       fontSize: 14,
       lineHeight: 1.5,
     },
+
+    button: {
+      fontFamily: 'Inter, sans-serif',
+    },
   },
   components: {
     MuiCssBaseline: {
       styleOverrides: {
         body: {
-          fontFamily: `sans-serif`,
+          fontFamily: `Inter, sans-serif`,
         },
       },
     },
@@ -119,8 +123,26 @@ const theme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: {
-          fontFamily: `sans-serif`,
+          fontFamily: `Inter, sans-serif`,
+          textTransform: 'capitalize',
+          fontWeight: 'bold',
         },
+
+        sizeSmall: ({ theme }) => ({
+          padding: theme.spacing(1, 2),
+          fontSize: 14,
+          lineHeight: 1.428,
+        }),
+        sizeMedium: ({ theme }) => ({
+          padding: theme.spacing(1, 4),
+          fontSize: 16,
+          lineHeight: 1.5,
+        }),
+        sizeLarge: ({ theme }) => ({
+          padding: theme.spacing(1, 6), // 16px 32px
+          fontSize: 20,
+          lineHeight: 1.5,
+        }),
       },
     },
     MuiTypography: {

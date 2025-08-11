@@ -1,8 +1,8 @@
-import { Box } from '@mui/material';
+import { Box, Button } from '@mui/material';
 import { ChartLine, Clock2, List } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import { Button, ContentTypography, TitleTypography } from '@/components/Basic';
+import { ContentTypography, TitleTypography } from '@/components/Basic';
 
 import Step from './Step';
 
@@ -76,7 +76,7 @@ const Step3 = ({ handleNext }: Step3Props) => {
             alignItems={'center'}
             justifyContent={'center'}
           >
-            <Button variant="contained" onClick={handleNext}>
+            <Button variant="contained" size="large" onClick={handleNext}>
               {t('step3.buttonNext')}
             </Button>
           </Box>
