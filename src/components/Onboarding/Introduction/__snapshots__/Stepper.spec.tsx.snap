@@ -1,0 +1,150 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Stepper renders correctly 1`] = `
+<div>
+  <div
+    class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-row css-1q4jkak-MuiGrid-root"
+  >
+    <div
+      class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-6 css-1ya8rfw-MuiGrid-root"
+    >
+      <div
+        class="MuiBox-root css-13myjxn"
+      />
+      <div
+        class="MuiBox-root css-79elbk"
+      >
+        <div
+          class="MuiBox-root css-cwincz"
+        >
+          <div
+            class="MuiBox-root css-171onha"
+          >
+            <div
+              class="MuiBox-root css-q7femi"
+            />
+            <h6
+              class="MuiTypography-root MuiTypography-h6 css-1vn8jco-MuiTypography-root"
+            >
+              LOGO
+            </h6>
+          </div>
+        </div>
+        <h1
+          class="MuiTypography-root MuiTypography-h1 css-qydmxy-MuiTypography-root"
+        >
+          onboarding.welcome.step1.leftPanelTitle
+        </h1>
+      </div>
+    </div>
+    <div
+      class="MuiGrid-root MuiGrid-direction-xs-row MuiGrid-grid-xs-6 css-zcv502-MuiGrid-root"
+    >
+      <div
+        class="MuiBox-root css-1kqerqu"
+      >
+        <h2
+          class="MuiTypography-root MuiTypography-h2 MuiTypography-alignCenter css-rnhbv1-MuiTypography-root"
+          data-testid="step-1-title"
+          style="--Typography-textAlign: center;"
+        >
+          onboarding.welcome.step1.title
+        </h2>
+        <h6
+          class="MuiTypography-root MuiTypography-h6 MuiTypography-alignCenter css-q7h40z-MuiTypography-root"
+          style="--Typography-textAlign: center;"
+        >
+          onboarding.welcome.step1.subtitle
+        </h6>
+        <span
+          class="MuiTypography-root MuiTypography-title1 MuiTypography-alignCenter css-z3phsq-MuiTypography-root"
+          style="--Typography-textAlign: center;"
+        >
+          onboarding.welcome.step1.description
+        </span>
+        <div
+          class="MuiBox-root css-35tyqw"
+        >
+          <button
+            class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeLarge MuiButton-outlinedSizeLarge MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeLarge MuiButton-outlinedSizeLarge MuiButton-colorPrimary css-1c7bo95-MuiButtonBase-root-MuiButton-root"
+            tabindex="0"
+            type="button"
+          >
+            ui.button.next
+          </button>
+        </div>
+      </div>
+      <div
+        class="MuiBox-root css-1g3ugm2"
+      >
+        <div
+          class="MuiStepper-root MuiStepper-horizontal MuiStepper-alternativeLabel css-1tg9ydq-MuiStepper-root"
+        >
+          <div
+            class="MuiStep-root MuiStep-horizontal MuiStep-alternativeLabel css-1eqxcs7-MuiStep-root"
+          >
+            <span
+              class="MuiStepLabel-root MuiStepLabel-horizontal MuiStepLabel-alternativeLabel css-3yr9gi-MuiStepLabel-root"
+            >
+              <span
+                class="MuiStepLabel-iconContainer Mui-active MuiStepLabel-alternativeLabel css-1b2ju2j-MuiStepLabel-iconContainer"
+              >
+                <div
+                  class="MuiBox-root css-1ghqnb0"
+                  data-active="true"
+                  data-testid="circle-stepper_step-icon-0"
+                />
+              </span>
+              <span
+                class="MuiStepLabel-labelContainer MuiStepLabel-alternativeLabel css-p8xe3-MuiStepLabel-labelContainer"
+              />
+            </span>
+          </div>
+          <div
+            class="MuiStep-root MuiStep-horizontal MuiStep-alternativeLabel css-1eqxcs7-MuiStep-root"
+          >
+            <div />
+            <span
+              class="MuiStepLabel-root MuiStepLabel-horizontal Mui-disabled MuiStepLabel-alternativeLabel css-3yr9gi-MuiStepLabel-root"
+            >
+              <span
+                class="MuiStepLabel-iconContainer Mui-disabled MuiStepLabel-alternativeLabel css-1b2ju2j-MuiStepLabel-iconContainer"
+              >
+                <div
+                  class="MuiBox-root css-ibq4oq"
+                  data-active="false"
+                  data-testid="circle-stepper_step-icon-1"
+                />
+              </span>
+              <span
+                class="MuiStepLabel-labelContainer MuiStepLabel-alternativeLabel css-p8xe3-MuiStepLabel-labelContainer"
+              />
+            </span>
+          </div>
+          <div
+            class="MuiStep-root MuiStep-horizontal MuiStep-alternativeLabel css-1eqxcs7-MuiStep-root"
+          >
+            <div />
+            <span
+              class="MuiStepLabel-root MuiStepLabel-horizontal Mui-disabled MuiStepLabel-alternativeLabel css-3yr9gi-MuiStepLabel-root"
+            >
+              <span
+                class="MuiStepLabel-iconContainer Mui-disabled MuiStepLabel-alternativeLabel css-1b2ju2j-MuiStepLabel-iconContainer"
+              >
+                <div
+                  class="MuiBox-root css-ibq4oq"
+                  data-active="false"
+                  data-testid="circle-stepper_step-icon-2"
+                />
+              </span>
+              <span
+                class="MuiStepLabel-labelContainer MuiStepLabel-alternativeLabel css-p8xe3-MuiStepLabel-labelContainer"
+              />
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;

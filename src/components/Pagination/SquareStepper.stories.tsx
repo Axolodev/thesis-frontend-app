@@ -3,7 +3,7 @@ import { Meta, StoryObj } from '@storybook/nextjs-vite';
 import SquareStepper from './SquareStepper';
 
 const meta = {
-  title: 'Navigation/Square Stepper Pagination',
+  title: 'Pagination/Square Stepper Pagination',
   component: SquareStepper,
   tags: ['autodocs'],
   argTypes: {

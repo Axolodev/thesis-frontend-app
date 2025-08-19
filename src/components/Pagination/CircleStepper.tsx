@@ -5,20 +5,20 @@ import StepperRoot, { StepperRendererProps } from './StepperRoot';
 const CircleStepperContent = ({
   stepIndex,
   activeStep,
-  totalSteps = 0,
 }: StepperRendererProps) => {
   return (
     <StepLabel
       slots={{
         stepIcon: () => (
           <Box
+            data-testId={`circle-stepper_step-icon-${stepIndex}`}
+            data-active={stepIndex === activeStep}
             sx={{
               width: 16,
               height: 16,
               borderRadius: '50%',
               backgroundColor:
                 stepIndex === activeStep ? 'primary.500' : 'greyscale.300',
-              mr: stepIndex < totalSteps - 1 ? 2 : 0,
             }}
           />
         ),

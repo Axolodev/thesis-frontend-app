@@ -12,6 +12,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Base: Story = {
   args: {
-    handleNext: () => console.log('Next step'),
+    handleFinishWelcome: () => console.log('Finish Assessment'),
   },
 };

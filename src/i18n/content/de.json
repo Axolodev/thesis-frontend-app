@@ -1,30 +1,37 @@
 {
+  "ui": {
+    "button": {
+      "next": "Weiter",
+      "back": "Zurück"
+    }
+  },
   "homepage": {
     "title": "Hallo Welt!"
   },
   "onboarding": {
-    "step1": {
-      "title": "Willkommen bei PATCH",
-      "subtitle": "Digitalisieren Sie Ihr Handwerksunternehmen",
-      "description": "Lassen Sie uns Ihren Digitalisierungsstatus verstehen und Ihnen personalisierte Empfehlungen zur Verbesserung geben.",
-      "buttonNext": "Weiter"
+    "welcome": {
+      "step1": {
+        "leftPanelTitle": "PATCH:<br></br>Ihr digitaler<br></br>Co-Pilot, der<br></br>Handwerksunternehmen<br></br>bei der Digitalisierung<br></br>hilft.",
+        "title": "Willkommen bei PATCH",
+        "subtitle": "Digitalisieren Sie Ihr Handwerksunternehmen",
+        "description": "Lassen Sie uns Ihren Digitalisierungsstatus verstehen und Ihnen personalisierte Empfehlungen zur Verbesserung geben."
+      },
+      "step2": {
+        "leftPanelTitle": "Wir helfen<br></br>Unternehmen<br></br>in einer digitalen<br></br>Welt zu wachsen.",
+        "title": "Wie es funktioniert",
+        "description": "Wir analysieren Ihre digitale Reife in 10 Schlüsselbereichen und empfehlen Ihnen Tools und Lösungen, die genau auf Ihre Bedürfnisse zugeschnitten sind."
+      },
+      "step3": {
+        "leftPanelTitle": "Finden wir<br></br>heraus,<br></br>wo Sie digital<br></br>stehen.",
+        "title": "Legen wir los!",
+        "subtitle": "Was ist Ihr Fokus?",
+        "description": "Wir beginnen mit der Bewertung Ihrer aktuellen digitalen Reife und erstellen einen personalisierten Fahrplan zur Transformation Ihres Unternehmens. Diese Bewertung dauert etwa 3 Minuten.",
+        "captionDuration": "3 Minuten",
+        "captionCategories": "6 Kategorien",
+        "captionResult": "Personalisierte Ergebnisse",
+        "buttonNext": "Bewertung starten"
+      }
     },
-    "step2": {
-      "title": "Wie es funktioniert",
-      "description": "Wir analysieren Ihre digitale Reife in 10 Schlüsselbereichen und empfehlen Ihnen Tools und Lösungen, die genau auf Ihre Bedürfnisse zugeschnitten sind.",
-      "buttonPrevious": "Zurück",
-      "buttonNext": "Weiter"
-    },
-    "step3": {
-      "title": "Was ist Ihr Fokus?",
-      "subtitle": "Wählen Sie den Bereich aus, den Sie zuerst verbessern möchten",
-      "description": "Lassen Sie uns Ihre aktuelle digitale Reife bewerten und einen personalisierten Fahrplan zur Transformation Ihres Unternehmens erstellen. Diese Bewertung dauert etwa 3 Minuten.",
-      "captionDuration": "3 Minuten",
-      "captionCategories": "6 Kategorien",
-      "captionResult": "Personalisierte Ergebnisse",
-      "buttonPrevious": "Zurück",
-      "buttonNext": "Bewertung starten"
-    },
-    "title": "PATCH: <br></br>Ihr digitaler<br></br>Co-Pilot, der<br></br>Handwerksunternehmen<br></br>bei der Digitalisierung<br></br>hilft."
+    "title": "PATCH:<br></br>Ihr digitaler<br></br>Co-Pilot, der<br></br>Handwerksunternehmen<br></br>bei der Digitalisierung<br></br>hilft."
   }
 }
