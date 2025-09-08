@@ -3,6 +3,43 @@
     "button": {
       "next": "Next",
       "back": "Back"
+    },
+    "page": {
+      "title": {
+        "template": "%s | PATCH",
+        "default": "PATCH"
+      }
+    },
+    "navbar": {
+      "profile": "Profile",
+      "settings": "Settings",
+      "logout": "Logout"
+    }
+  },
+  "phases": {
+    "planning": {
+      "title": "Planning & Logistics",
+      "description": "Strategic planning, resource allocation, timeline management, and logistics coordination to ensure smooth project initiation and execution."
+    },
+    "information": {
+      "title": "Information",
+      "description": "Data collection, stakeholder communication, documentation, and information dissemination to keep all parties informed and aligned."
+    },
+    "execution": {
+      "title": "Execution",
+      "description": "Task implementation, workflow management, team coordination, and hands-on delivery of services and solutions."
+    },
+    "controlling": {
+      "title": "Controlling",
+      "description": "Performance monitoring, quality assurance, progress tracking, and corrective measures to ensure optimal outcomes."
+    },
+    "billing": {
+      "title": "Billing",
+      "description": "Invoice generation, payment processing, financial tracking, and revenue management for seamless financial operations."
+    },
+    "aftercare": {
+      "title": "Aftercare",
+      "description": "Post-delivery support, maintenance, customer satisfaction, and continuous improvement to ensure long-term success."
     }
   },
   "homepage": {
@@ -10,6 +47,9 @@
   },
   "onboarding": {
     "welcome": {
+      "page": {
+        "title": "Welcome"
+      },
       "step1": {
         "leftPanelTitle": "PATCH:<br></br>your digital<br></br>co-pilot helping<br></br>craft businesses<br></br>with digitalization.",
         "title": "Welcome to PATCH",
@@ -32,6 +72,22 @@
         "buttonNext": "Start Assessment"
       }
     },
-    "title": "PATCH:<br></br>your digital<br></br>co-pilot helping<br></br>craft businesses<br></br>with digitalization."
+    "title": "PATCH:<br></br>your digital<br></br>co-pilot helping<br></br>craft businesses<br></br>with digitalization.",
+    "questionnaire": {
+      "ui": {
+        "progressBar": {
+          "progressLabel": "Question {current} of {total}",
+          "percentageLabel": "{percentage}% completed"
+        }
+      },
+      "page": {
+        "title": "Welcome Questionnaire"
+      },
+      "selection": {
+        "title": "Choose Your Focus Area",
+        "description": "Help us understand which phase of project management you want to focus on. We'll customize our recommendations and tools specifically for your needs.",
+        "instruction": "Select one focus area to continue"
+      }
+    }
   }
 }

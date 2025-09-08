@@ -1,11 +1,12 @@
 import { ThemeProvider } from '@mui/material';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
+import CssBaseline from '@mui/material/CssBaseline';
+import { NextIntlClientProvider } from 'next-intl';
 import { getLocale } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import { Inter, Lato } from 'next/font/google';
 
 import theme from '@/theme';
-
-import './globals.css';
 
 const latoBase = Lato({
   variable: '--font-lato',
@@ -18,6 +19,18 @@ const interBase = Inter({
   subsets: ['latin'],
 });
 
+export async function generateMetadata() {
+  const locale = await getLocale();
+  const t = await getTranslations({
+    locale,
+    namespace: 'ui.page',
+  });
+
+  return {
+    title: { default: t('title.default'), template: t('title.template') },
+  };
+}
+
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -28,9 +41,13 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <body className={`${latoBase.variable} ${interBase.variable}`}>
-        <AppRouterCacheProvider>
-          <ThemeProvider theme={theme}>{children}</ThemeProvider>
-        </AppRouterCacheProvider>
+        <CssBaseline />
+
+        <NextIntlClientProvider>
+          <AppRouterCacheProvider>
+            <ThemeProvider theme={theme}>{children}</ThemeProvider>
+          </AppRouterCacheProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

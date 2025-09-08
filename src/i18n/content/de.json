@@ -3,6 +3,43 @@
     "button": {
       "next": "Weiter",
       "back": "Zurück"
+    },
+    "page": {
+      "title": {
+        "template": "%s | PATCH",
+        "default": "PATCH"
+      }
+    },
+    "navbar": {
+      "profile": "Profil",
+      "settings": "Einstellungen",
+      "logout": "Abmelden"
+    }
+  },
+  "phases": {
+    "planning": {
+      "title": "Planung & Logistik",
+      "description": "Strategische Planung, Ressourcenallokation, Zeitmanagement und Logistikkoordination, um einen reibungslosen Projektstart und eine erfolgreiche Umsetzung zu gewährleisten."
+    },
+    "information": {
+      "title": "Information",
+      "description": "Datenerfassung, Kommunikation mit Stakeholdern, Dokumentation und Informationsweitergabe, um alle Beteiligten informiert und abgestimmt zu halten."
+    },
+    "execution": {
+      "title": "Ausführung",
+      "description": "Aufgabenimplementierung, Workflow-Management, Teamkoordination und praktische Umsetzung von Dienstleistungen und Lösungen."
+    },
+    "controlling": {
+      "title": "Controlling",
+      "description": "Leistungsüberwachung, Qualitätssicherung, Fortschrittsverfolgung und Korrekturmaßnahmen zur Sicherstellung optimaler Ergebnisse."
+    },
+    "billing": {
+      "title": "Abrechnung",
+      "description": "Rechnungserstellung, Zahlungsabwicklung, Finanzverfolgung und Umsatzmanagement für reibungslose finanzielle Abläufe."
+    },
+    "aftercare": {
+      "title": "Nachbetreuung",
+      "description": "Unterstützung nach der Lieferung, Wartung, Kundenzufriedenheit und kontinuierliche Verbesserung für langfristigen Erfolg."
     }
   },
   "homepage": {
@@ -10,6 +47,9 @@
   },
   "onboarding": {
     "welcome": {
+      "page": {
+        "title": "Willkommen"
+      },
       "step1": {
         "leftPanelTitle": "PATCH:<br></br>Ihr digitaler<br></br>Co-Pilot, der<br></br>Handwerksunternehmen<br></br>bei der Digitalisierung<br></br>hilft.",
         "title": "Willkommen bei PATCH",
@@ -32,6 +72,22 @@
         "buttonNext": "Bewertung starten"
       }
     },
-    "title": "PATCH:<br></br>Ihr digitaler<br></br>Co-Pilot, der<br></br>Handwerksunternehmen<br></br>bei der Digitalisierung<br></br>hilft."
+    "title": "PATCH:<br></br>Ihr digitaler<br></br>Co-Pilot, der<br></br>Handwerksunternehmen<br></br>bei der Digitalisierung<br></br>hilft.",
+    "questionnaire": {
+      "ui": {
+        "progressBar": {
+          "progressLabel": "Frage {current} von {total}",
+          "percentageLabel": "{percentage}% abgeschlossen"
+        }
+      },
+      "page": {
+        "title": "Willkommensfragebogen"
+      },
+      "selection": {
+        "title": "Wählen Sie Ihren Fokusbereich",
+        "description": "Helfen Sie uns zu verstehen, auf welche Phase des Projektmanagements Sie sich konzentrieren möchten. Wir passen unsere Empfehlungen und Tools speziell an Ihre Bedürfnisse an.",
+        "instruction": "Wählen Sie einen Fokusbereich, um fortzufahren"
+      }
+    }
   }
 }

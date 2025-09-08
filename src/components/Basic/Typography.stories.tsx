@@ -4,6 +4,13 @@ import { Meta, StoryObj } from '@storybook/nextjs-vite';
 const meta = {
   title: 'Basics/Typography',
   component: Typography,
+  decorators: [
+    (Story) => (
+      <div style={{ margin: '1rem 2rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Typography>;
 
 export default meta;

@@ -31,7 +31,7 @@ const Step1RightPanelContent = ({ handleNext }: Step1Props) => {
     <>
       <TitleTypography
         variant="h2"
-        data-testId="step-1-title"
+        data-testid="step-1-title"
         fontWeight="bold"
         align="center"
       >

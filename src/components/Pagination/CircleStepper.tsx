@@ -11,7 +11,7 @@ const CircleStepperContent = ({
       slots={{
         stepIcon: () => (
           <Box
-            data-testId={`circle-stepper_step-icon-${stepIndex}`}
+            data-testid={`circle-stepper_step-icon-${stepIndex}`}
             data-active={stepIndex === activeStep}
             sx={{
               width: 16,

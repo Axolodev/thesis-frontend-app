@@ -12,8 +12,8 @@ const customViewports = {
   default: {
     name: 'default',
     styles: {
-      width: '1400px',
-      height: '847px',
+      width: '1366px',
+      height: '768px',
     },
   },
 };

@@ -26,6 +26,13 @@ const meta = {
       defaultValue: 5,
     },
   },
+  decorators: [
+    (Story) => (
+      <div style={{ margin: '2rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof SquareStepper>;
 
 export default meta;

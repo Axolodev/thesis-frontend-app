@@ -1,11 +1,9 @@
 import { getRequestConfig } from 'next-intl/server';
+import { cookies } from 'next/headers';
 
 export default getRequestConfig(async () => {
-  /**
-   * @TODO: Provide a static locale, fetch a user setting, read from
-   * `cookies()`, `headers()`, etc.
-   */
-  const locale = 'en';
+  const store = await cookies();
+  const locale = store.get('locale')?.value || 'en';
 
   return {
     locale,

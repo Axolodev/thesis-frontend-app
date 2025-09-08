@@ -14,6 +14,13 @@ const meta = {
       control: false,
     },
   },
+  decorators: [
+    (Story) => (
+      <div style={{ margin: '2rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof SearchInput>;
 
 export default meta;

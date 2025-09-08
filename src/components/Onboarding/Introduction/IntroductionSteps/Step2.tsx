@@ -32,7 +32,7 @@ const Step2RightPanelContent = ({ handleNext, handlePrevious }: Step2Props) => {
     <>
       <TitleTypography
         variant="h2"
-        data-testId="step-2-title"
+        data-testid="step-2-title"
         fontWeight="bold"
         align="center"
       >

@@ -67,6 +67,14 @@ const meta = {
       control: false,
     },
   },
+
+  decorators: [
+    (Story) => (
+      <div style={{ margin: '1rem 2rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof ColorSwatch>;
 
 export default meta;

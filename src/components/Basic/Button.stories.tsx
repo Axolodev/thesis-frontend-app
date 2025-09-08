@@ -19,6 +19,13 @@ const meta = {
       control: { type: 'radio' },
     },
   },
+  decorators: [
+    (Story) => (
+      <div style={{ margin: '2rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     variant: 'contained',
     size: 'large',
