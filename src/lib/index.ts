@@ -1,0 +1,1 @@
+export { generateDefaultPageMetadata } from './generateDefaultPageMetadata';

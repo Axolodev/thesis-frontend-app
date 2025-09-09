@@ -1,5 +1,96 @@
 {
   "homepage": {
-    "title": "Hallo Welt!"
+    "meta": {
+      "title": "PATCH: Ihr Guide zur Digitalisierung Ihres Unternehmens"
+    },
+    "title": "Hallo, Welt!"
+  },
+  "onboarding": {
+    "questionnaire": {
+      "page": {
+        "title": "Willkommensfragebogen"
+      },
+      "selection": {
+        "description": "Helfen Sie uns zu verstehen, auf welche Phase des Projektmanagements Sie sich konzentrieren möchten. Wir passen unsere Empfehlungen und Tools speziell an Ihre Bedürfnisse an.",
+        "instruction": "Wählen Sie einen Fokusbereich, um fortzufahren",
+        "title": "Wählen Sie Ihren Fokusbereich"
+      },
+      "ui": {
+        "progressBar": {
+          "percentageLabel": "{percentage}% abgeschlossen",
+          "progressLabel": "Frage {current} von {total}"
+        }
+      }
+    },
+    "title": "PATCH:<br></br>Ihr digitaler<br></br>Co-Pilot, der<br></br>Handwerksunternehmen<br></br>bei der Digitalisierung<br></br>hilft.",
+    "welcome": {
+      "page": {
+        "title": "Willkommen"
+      },
+      "step1": {
+        "description": "Lassen Sie uns Ihren Digitalisierungsstatus verstehen und Ihnen personalisierte Empfehlungen zur Verbesserung geben.",
+        "leftPanelTitle": "PATCH:<br></br>Ihr digitaler<br></br>Co-Pilot, der<br></br>Handwerksunternehmen<br></br>bei der Digitalisierung<br></br>hilft.",
+        "subtitle": "Digitalisieren Sie Ihr Handwerksunternehmen",
+        "title": "Willkommen bei PATCH"
+      },
+      "step2": {
+        "description": "Wir analysieren Ihre digitale Reife in 10 Schlüsselbereichen und empfehlen Ihnen Tools und Lösungen, die genau auf Ihre Bedürfnisse zugeschnitten sind.",
+        "leftPanelTitle": "Wir helfen<br></br>Unternehmen<br></br>in einer digitalen<br></br>Welt zu wachsen.",
+        "title": "Wie es funktioniert"
+      },
+      "step3": {
+        "buttonNext": "Bewertung starten",
+        "captionCategories": "6 Kategorien",
+        "captionDuration": "3 Minuten",
+        "captionResult": "Personalisierte Ergebnisse",
+        "description": "Wir beginnen mit der Bewertung Ihrer aktuellen digitalen Reife und erstellen einen personalisierten Fahrplan zur Transformation Ihres Unternehmens. Diese Bewertung dauert etwa 3 Minuten.",
+        "leftPanelTitle": "Finden wir<br></br>heraus,<br></br>wo Sie digital<br></br>stehen.",
+        "subtitle": "Was ist Ihr Fokus?",
+        "title": "Legen wir los!"
+      }
+    }
+  },
+  "phases": {
+    "aftercare": {
+      "description": "Unterstützung nach der Lieferung, Wartung, Kundenzufriedenheit und kontinuierliche Verbesserung für langfristigen Erfolg.",
+      "title": "Nachbetreuung"
+    },
+    "billing": {
+      "description": "Rechnungserstellung, Zahlungsabwicklung, Finanzverfolgung und Umsatzmanagement für reibungslose finanzielle Abläufe.",
+      "title": "Abrechnung"
+    },
+    "controlling": {
+      "description": "Leistungsüberwachung, Qualitätssicherung, Fortschrittsverfolgung und Korrekturmaßnahmen zur Sicherstellung optimaler Ergebnisse.",
+      "title": "Controlling"
+    },
+    "execution": {
+      "description": "Aufgabenimplementierung, Workflow-Management, Teamkoordination und praktische Umsetzung von Dienstleistungen und Lösungen.",
+      "title": "Ausführung"
+    },
+    "information": {
+      "description": "Datenerfassung, Kommunikation mit Stakeholdern, Dokumentation und Informationsweitergabe, um alle Beteiligten informiert und abgestimmt zu halten.",
+      "title": "Information"
+    },
+    "planning": {
+      "description": "Strategische Planung, Ressourcenallokation, Zeitmanagement und Logistikkoordination, um einen reibungslosen Projektstart und eine erfolgreiche Umsetzung zu gewährleisten.",
+      "title": "Planung & Logistik"
+    }
+  },
+  "ui": {
+    "button": {
+      "back": "Zurück",
+      "next": "Weiter"
+    },
+    "navbar": {
+      "logout": "Abmelden",
+      "profile": "Profil",
+      "settings": "Einstellungen"
+    },
+    "page": {
+      "title": {
+        "default": "PATCH",
+        "template": "%s | PATCH"
+      }
+    }
   }
 }

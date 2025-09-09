@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Patch is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+## Installation
 
-First, run the development server:
+We use npm as our package manager. To install the project, you can use
+
+```bash
+npm install
+```
+
+then use either
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+to run the frontend, or
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run storybook
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+to check our components built with [Storybook](https://storybook.js.org/).
 
-## Learn More
+## Testing
 
-To learn more about Next.js, take a look at the following resources:
+You can use the following command to run the tests:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run test
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Translation Services
 
-## Deploy on Vercel
+This project uses Tolgee as its main translation service. To download the translated content automatically from our hosted service, use
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run get-translations
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This will run the script within `/utils/getTranslations.ts` and download the latest version of all the translation strings in the platform.
+For more information on how this works, you can check [Tolgee's exporting endpoint docs](https://docs.tolgee.io/api/export-data). Please note that only strings marked as either `REVIEWED` or `TRANSLATED` will be downloaded.
+
+Additionally, you need to make sure that both `TOLGEE_API_KEY` and `TOLGEE_PROJECT_ID` are configured within your environment file. Otherwise, running this script will fail. If you need access to these, please ask the frontend lead (Roberto).
