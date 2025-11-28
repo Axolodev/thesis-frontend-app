@@ -3,7 +3,111 @@
     "meta": {
       "title": "PATCH: Your Guide to Digitalizing your Business"
     },
-    "title": "Hello world!"
+    "sections": {
+      "features": {
+        "individualFeatures[0]": {
+          "description": "Tailored questionnaires that adapt to your business type and industry for accurate digital maturity evaluation.",
+          "title": "Personalized Assessment"
+        },
+        "individualFeatures[1]": {
+          "description": "Connect with expert consultants for case management and personalized guidance throughout your digital transformation.",
+          "title": "Consultant Support"
+        },
+        "individualFeatures[2]": {
+          "description": "Visual dashboards and analytics to monitor your digital maturity improvements across all operational areas.",
+          "title": "Progress Tracking"
+        },
+        "individualFeatures[3]": {
+          "description": "Flexible solution that adapts to both SME owners and consultants with role-based features and workflows.",
+          "title": "Customizable Platform"
+        },
+        "individualFeatures[4]": {
+          "description": "Work together with consultants effortlessly in one secure space, sharing results, feedback, and improvement plans for faster progress.",
+          "title": "Seamless Collaboration"
+        },
+        "individualFeatures[5]": {
+          "description": "Get personalized suggestions and improvement strategies based on your assessment results and business needs.",
+          "title": "Tailored Recommendations"
+        },
+        "subtitle": "A powerful assistant that runs a comprehensive assessment to help you enhance your digital capabilities.",
+        "title": "Comprehensive Analysis"
+      },
+      "hero": {
+        "buttonPrimary": "Get Started for free",
+        "subtitle": "Assess your digital maturity and get personalized plan tailored to your business.",
+        "title": "Digitalize Your Craft Business with PATCH"
+      },
+      "howItWorks": {
+        "step1": {
+          "description": "Answer the questionnaire about your business & get insights in a few minutes.",
+          "title": "Evaluate"
+        },
+        "step2": {
+          "description": "Get a tailored digital transformation plan based on your assessment results and business goals.",
+          "title": "Analyze"
+        },
+        "step3": {
+          "description": "Implement the recommended actions and track your progress with our dashboard.",
+          "title": "Execute"
+        },
+        "subtitle": "Simple steps to transform your business digitally",
+        "title": "Built for busy craft business owners"
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Answers to your questions about using PATCH",
+        "questions": {
+          "question1": {
+            "answer": "PATCH is a digital platform that helps craft businesses assess and improve their digital maturity. It provides personalized recommendations, expert consulting, and tools to support digital transformation.",
+            "question": "What is PATCH?"
+          },
+          "question2": {
+            "answer": "PATCH offers a comprehensive assessment of your company's digital maturity, personalized recommendations for improvement, expert consulting, and tools for implementing changes. It is designed to support craft businesses in digitalization and increase their efficiency.",
+            "question": "How can PATCH help my business?"
+          },
+          "question3": {
+            "answer": "Using PATCH is simple. You start by answering a questionnaire about your business that assesses your digital maturity. Based on your answers, you receive personalized recommendations and an action plan. You can then implement the recommended measures and track your progress through the dashboard.",
+            "question": "How does PATCH work?"
+          },
+          "question4": {
+            "answer": "PATCH is suitable for all craft businesses looking to improve their digital maturity. Whether you are a small business or a larger craft company, PATCH offers tailored solutions designed to meet your specific needs.",
+            "question": "Who is PATCH suitable for?"
+          },
+          "question5": {
+            "answer": "Yes, PATCH offers a free trial that allows you to try the platform and see how it can help your business. You can sign up and start assessing your digital maturity immediately.",
+            "question": "Does PATCH offer a free trial?"
+          },
+          "question6": {
+            "answer": "PATCH offers a range of features including a digital maturity assessment, personalized recommendations, expert consulting, progress tracking dashboards, and tools for implementing digital transformation measures.",
+            "question": "What features does PATCH offer?"
+          }
+        }
+      },
+      "testimonial": {
+        "title": "Trusted by consultants & businesses across industries",
+        "quote": {
+          "text": "PATCH has completely changed how I guide my clients. Instead of long manual assessments, I now get a clear digital maturity overview in minutes. It saves me hours and helps my clients actually understand their progress.",
+          "author": "Alex Hofmann",
+          "role": "Craftsman"
+        }
+      },
+      "callToAction": {
+        "buttonPrimary": "Start your assessment",
+        "subtitle": "Start your digital transformation journey today with PATCH.",
+        "title": "Ready to transform your business?"
+      }
+    },
+    "footer": {
+      "links": {
+        "home": "Home",
+        "about": "About Us",
+        "blog": "Blog",
+        "contact": "Contact Us",
+        "privacyPolicy": "Privacy Policy",
+        "termsOfService": "Terms of Service"
+      },
+      "rightsReserved": "All rights reserved."
+    }
   },
   "onboarding": {
     "questionnaire": {
@@ -81,16 +185,23 @@
       "back": "Back",
       "next": "Next"
     },
-    "navbar": {
+    "navigation": {
+      "assessment": "Assessment",
+      "dashboard": "Dashboard",
       "logout": "Logout",
+      "notifications": "Notifications",
       "profile": "Profile",
-      "settings": "Settings"
+      "settings": "Settings",
+      "todo": "To-do"
     },
     "page": {
       "title": {
         "default": "PATCH",
         "template": "%s | PATCH"
       }
+    },
+    "search": {
+      "placeholder": "Search..."
     }
   }
 }

@@ -65,7 +65,7 @@ const theme = createTheme({
     fontFamily: `Lato, sans-serif`,
     h1: {
       fontSize: 56,
-      lineHeight: 1.5,
+      lineHeight: 1.26,
     },
     h2: {
       fontSize: 48,

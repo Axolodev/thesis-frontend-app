@@ -3,7 +3,111 @@
     "meta": {
       "title": "PATCH: Ihr Guide zur Digitalisierung Ihres Unternehmens"
     },
-    "title": "Hallo, Welt!"
+    "sections": {
+      "features": {
+        "individualFeatures[0]": {
+          "description": "Maßgeschneiderte Fragebögen, die sich an Ihren Geschäfts anpassen, um eine genaue Bewertung der digitalen Reife zu gewährleisten.",
+          "title": "Personalisierte Bewertung"
+        },
+        "individualFeatures[1]": {
+          "description": "Verbinden Sie sich mit Expertenberatern für Fallmanagement und persönliche Anleitung während Ihrer digitalen Transformation.",
+          "title": "Beraterunterstützung"
+        },
+        "individualFeatures[2]": {
+          "description": "Visuelle Dashboards und Analysen zur Überwachung Ihrer Verbesserungen der digitalen Reife in allen Betriebsbereichen.",
+          "title": "Fortschrittsverfolgung"
+        },
+        "individualFeatures[3]": {
+          "description": "Flexible Lösung, die sich sowohl an KMU-Inhaber als auch an Berater mit rollenbasierten Funktionen und Workflows anpasst.",
+          "title": "Anpassbare Plattform"
+        },
+        "individualFeatures[4]": {
+          "description": "Arbeiten Sie mühelos mit Beratern in einem sicheren Raum zusammen, teilen Sie Ergebnisse, Feedback und Verbesserungspläne für schnellere Fortschritte.",
+          "title": "Nahtlose Zusammenarbeit"
+        },
+        "individualFeatures[5]": {
+          "description": "Erhalten Sie personalisierte Vorschläge und Verbesserungsstrategien basierend auf Ihren Geschäfts.",
+          "title": "Angepasste Empfehlungen"
+        },
+        "subtitle": "Ein leistungsstarker Assistent, der eine umfassende Bewertung durchführt, um Ihnen zu helfen, Ihre digitalen Fähigkeiten zu verbessern.",
+        "title": "Umfassende Analyse"
+      },
+      "hero": {
+        "buttonPrimary": "Kostenlos loslegen",
+        "subtitle": "Bewerten Sie Ihre digitale Reife und erhalten Sie einen personalisierten Plan, der auf Ihr Unternehmen zugeschnitten ist.",
+        "title": "Digitalisieren Sie Ihr Handwerksunternehmen mit PATCH"
+      },
+      "howItWorks": {
+        "step1": {
+          "description": "Beantworten Sie den Fragebogen zu Ihrem Unternehmen und erhalten Sie in wenigen Minuten Einblicke.",
+          "title": "Bewerten"
+        },
+        "step2": {
+          "description": "Erhalten Sie einen maßgeschneiderten Plan zur digitalen Transformation basierend auf Ihren Bewertungsergebnissen und Geschäftszielen.",
+          "title": "Analysieren"
+        },
+        "step3": {
+          "description": "Implementieren Sie die empfohlenen Maßnahmen und verfolgen Sie Ihren Fortschritt mit unserem Dashboard.",
+          "title": "Umsetzen"
+        },
+        "subtitle": "Einfache Schritte zur digitalen Transformation Ihres Unternehmens",
+        "title": "Für vielbeschäftigte Handwerksunternehmer entwickelt"
+      },
+      "faq": {
+        "title": "Häufig gestellte Fragen",
+        "subtitle": "Antworten auf Ihre Fragen zur Nutzung von PATCH",
+        "questions": {
+          "question1": {
+            "answer": "PATCH ist eine digitale Plattform, die Handwerksunternehmen hilft, ihre digitale Reife zu bewerten und zu verbessern. Sie bietet personalisierte Empfehlungen, Expertenberatung und Tools zur Unterstützung der digitalen Transformation.",
+            "question": "Was ist PATCH?"
+          },
+          "question2": {
+            "answer": "PATCH bietet eine umfassende Bewertung der digitalen Reife Ihres Unternehmens, personalisierte Empfehlungen zur Verbesserung, Expertenberatung und Tools zur Umsetzung von Veränderungen. Es ist darauf ausgelegt, um Handwerksunternehmen bei der Digitalisierung zu unterstützen und ihre Effizienz zu steigern.",
+            "question": "Wie kann PATCH meinem Unternehmen helfen?"
+          },
+          "question3": {
+            "answer": "Die Nutzung von PATCH ist einfach. Sie beginnen mit der Beantwortung eines Fragebogens zu Ihrem Unternehmen, der Ihre digitale Reife bewertet. Basierend auf Ihren Antworten erhalten Sie personalisierte Empfehlungen und einen Aktionsplan. Sie können dann die empfohlenen Maßnahmen umsetzen und Ihren Fortschritt über das Dashboard verfolgen.",
+            "question": "Wie funktioniert PATCH?"
+          },
+          "question4": {
+            "answer": "PATCH ist für alle Handwerksunternehmen geeignet, die ihre digitale Reife verbessern möchten. Egal, ob Sie ein kleines Unternehmen oder ein größeres Handwerksunternehmen sind, PATCH bietet maßgeschneiderte Lösungen, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind.",
+            "question": "Für wen ist PATCH geeignet?"
+          },
+          "question5": {
+            "answer": "Ja, PATCH bietet eine kostenlose Testversion an, mit der Sie die Plattform ausprobieren und sehen können, wie sie Ihrem Unternehmen helfen kann. Sie können sich anmelden und sofort mit der Bewertung Ihrer digitalen Reife beginnen.",
+            "question": "Bietet PATCH eine kostenlose Testversion an?"
+          },
+          "question6": {
+            "answer": "PATCH bietet eine Vielzahl von Funktionen, darunter personalisierte Fragebögen, Expertenberatung, Fortschrittsverfolgung, maßgeschneiderte Empfehlungen und eine benutzerfreundliche Oberfläche. Diese Funktionen sind darauf ausgelegt, Handwerksunternehmen bei der digitalen Transformation zu unterstützen und ihre Effizienz zu steigern.",
+            "question": "Welche Funktionen bietet PATCH?"
+          }
+        }
+      },
+      "testimonial": {
+        "title": "Vertraut von Beratern & Unternehmen aus verschiedenen Branchen",
+        "quote": {
+          "text": "PATCH hat meine Arbeitsweise mit Kunden komplett verändert. Anstatt langer manueller Bewertungen erhalte ich jetzt in wenigen Minuten einen klaren Überblick über die digitale Reife. Das spart mir Stunden und hilft meinen Kunden, ihren Fortschritt wirklich zu verstehen.",
+          "author": "Alex Hofmann",
+          "role": "Handwerker"
+        }
+      },
+      "callToAction": {
+        "buttonPrimary": "Starten Sie Ihre Bewertung",
+        "subtitle": "Beginnen Sie noch heute Ihre digitale Transformationsreise mit PATCH.",
+        "title": "Bereit, Ihr Unternehmen zu transformieren?"
+      }
+    },
+    "footer": {
+      "links": {
+        "home": "Home",
+        "about": "Über uns",
+        "blog": "Blog",
+        "contact": "Kontakt",
+        "privacyPolicy": "Datenschutzrichtlinie",
+        "termsOfService": "Nutzungsbedingungen"
+      },
+      "rightsReserved": "Alle Rechte vorbehalten."
+    }
   },
   "onboarding": {
     "questionnaire": {
@@ -81,16 +185,23 @@
       "back": "Zurück",
       "next": "Weiter"
     },
-    "navbar": {
+    "navigation": {
+      "assessment": "Bewertung",
+      "dashboard": "Dashboard",
       "logout": "Abmelden",
+      "notifications": "Benachrichtigungen",
       "profile": "Profil",
-      "settings": "Einstellungen"
+      "settings": "Einstellungen",
+      "todo": "Aufgaben"
     },
     "page": {
       "title": {
         "default": "PATCH",
         "template": "%s | PATCH"
       }
+    },
+    "search": {
+      "placeholder": "Suchen..."
     }
   }
 }

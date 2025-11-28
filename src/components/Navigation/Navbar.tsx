@@ -1,9 +1,8 @@
 import { Box } from '@mui/material';
 
 import Logo from '../Basic/Logo';
-import AccountMenu from './AccountMenu';
 
-const Navbar = () => {
+const Navbar = ({ children }: React.PropsWithChildren) => {
   return (
     <Box
       display="flex"
@@ -24,7 +23,7 @@ const Navbar = () => {
       >
         <Logo />
         <Box display="flex" alignItems="center">
-          <AccountMenu />
+          {children}
         </Box>
       </Box>
     </Box>
