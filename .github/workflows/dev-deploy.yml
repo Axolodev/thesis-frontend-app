@@ -13,7 +13,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read #This is required for actions/checkout
+      contents: read
 
     steps:
       - uses: actions/checkout@v4
@@ -27,12 +27,8 @@ jobs:
         run: |
           npm install
           npm run lint
-          npm run build
           npm run test
-
-      - name: Copy static files
-        run: |
-          cp -R ./.next/static ./.next/standalone/.next/static
+          npm run build
 
       - name: Zip artifact for deployment
         run: zip release.zip ./* -r
@@ -51,8 +47,8 @@ jobs:
       name: 'Production'
       url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
     permissions:
-      id-token: write #This is required for requesting the JWT
-      contents: read #This is required for actions/checkout
+      id-token: write
+      contents: read
 
     steps:
       - name: Download artifact from build job
