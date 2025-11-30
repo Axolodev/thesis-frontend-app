@@ -6,7 +6,7 @@
     "dev": "next dev --turbopack",
     "build": "next build && npm run copy-static-files",
     "copy-static-files": "cp -r public .next/standalone/public && cp -R ./.next/static ./.next/standalone/.next/static",
-    "start": "PORT=8080 node .next/standalone/server.js",
+    "start": "PORT=8080 node ./server.js",
     "lint": "eslint .",
     "prepare": "husky",
     "test": "jest",
