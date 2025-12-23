@@ -3,7 +3,7 @@ import { Meta, StoryObj } from '@storybook/nextjs-vite';
 import CallToAction from './CallToAction';
 
 const meta = {
-  title: 'Home/Components/CallToAction',
+  title: 'Pages/Home/Components/CallToAction',
   component: CallToAction,
 } satisfies Meta<typeof CallToAction>;
 

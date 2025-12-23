@@ -2,7 +2,7 @@ import { Grid, Typography } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 const meta = {
-  title: 'Basics/Typography',
+  title: 'Components/Basics/Typography',
   component: Typography,
   decorators: [
     (Story) => (

@@ -3,7 +3,7 @@ import { Meta, StoryObj } from '@storybook/nextjs-vite';
 import Features from './Features';
 
 const meta = {
-  title: 'Home/Components/Features',
+  title: 'Pages/Home/Components/Features',
   component: Features,
 } satisfies Meta<typeof Features>;
 

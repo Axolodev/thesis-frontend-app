@@ -2,7 +2,7 @@ import { Button } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 const meta = {
-  title: 'Basics/Button',
+  title: 'Components/Basics/Button',
   component: Button,
   tags: ['autodocs'],
   argTypes: {

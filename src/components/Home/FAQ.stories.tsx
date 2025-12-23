@@ -3,7 +3,7 @@ import { Meta, StoryObj } from '@storybook/nextjs-vite';
 import FAQ from './FAQ';
 
 const meta = {
-  title: 'Home/Components/FAQ',
+  title: 'Pages/Home/Components/FAQ',
   component: FAQ,
 } satisfies Meta<typeof FAQ>;
 

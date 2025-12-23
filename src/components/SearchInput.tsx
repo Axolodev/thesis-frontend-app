@@ -23,9 +23,9 @@ const SearchInput: React.FunctionComponent<SearchInputProps> = ({
       id={id}
       slotProps={{
         input: {
-          startAdornment: (
-            <InputAdornment position="start">
-              <SearchIcon />
+          endAdornment: (
+            <InputAdornment position="end" sx={{ color: 'greyscale.400' }}>
+              <SearchIcon width={20} height={20} />
             </InputAdornment>
           ),
         },
@@ -34,7 +34,22 @@ const SearchInput: React.FunctionComponent<SearchInputProps> = ({
       disabled={disabled}
       onChange={onChange}
       label={label}
-      variant="outlined"
+      size="small"
+      sx={(theme) => ({
+        '& .MuiInputBase-root': {
+          height: 32,
+          borderRadius: 2,
+          backgroundColor: theme.palette.grey['50'],
+          '& fieldset': {
+            borderColor: 'greyscale.100',
+          },
+          '& .MuiInputBase-input': {
+            padding: theme.spacing(0.75, 2, 0.75, 2),
+            fontSize: 12,
+            fontFamily: 'Inter, sans-serif',
+          },
+        },
+      })}
     />
   );
 };

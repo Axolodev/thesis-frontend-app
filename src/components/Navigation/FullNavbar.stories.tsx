@@ -3,7 +3,7 @@ import { Meta, StoryObj } from '@storybook/nextjs-vite';
 import FullNavbar from './FullNavbar';
 
 const meta = {
-  title: 'Navigation/Full Navbar',
+  title: 'Components/Navigation/Full Navbar',
   component: FullNavbar,
 } satisfies Meta<typeof FullNavbar>;
 
