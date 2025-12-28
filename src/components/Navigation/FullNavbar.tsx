@@ -1,3 +1,5 @@
+'use client';
+
 import { Box, IconButton } from '@mui/material';
 import { BellIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -14,7 +16,8 @@ const Navbar = () => {
       alignItems="center"
       justifyContent="center"
       border="1px solid"
-      borderColor="grey.200"
+      borderColor="greyscale.100"
+      bgcolor="greyscale.50"
       py={{ xs: 1, sm: 1.5 }}
       minHeight={64}
     >

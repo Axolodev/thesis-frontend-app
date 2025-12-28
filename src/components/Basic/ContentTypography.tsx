@@ -1,7 +1,7 @@
 import { Typography, TypographyProps } from '@mui/material';
 
 const ContentTypography = ({ children, ...restProps }: TypographyProps) => (
-  <Typography {...restProps} fontFamily={`Lato, sans-serif`}>
+  <Typography {...restProps} fontFamily={`Inter, sans-serif`}>
     {children}
   </Typography>
 );

@@ -1,9 +1,86 @@
 {
+  "assessment": {
+    "activityCard": {
+      "title": "Recent Activity"
+    },
+    "shortcutCard": {
+      "aiInsights": {
+        "buttonText": "View Recommendations",
+        "description": "Your Planning & Logistics score shows strong digital maturity. We've identified 3 tools that could enhance your Information Phase workflow.",
+        "subtitle": "Get recommendations based on your current progress",
+        "title": "AI Insights"
+      },
+      "continueAssessment": {
+        "buttonText": "Continue Assessment",
+        "description": "You're currently working on the Execution Phase. Complete all sections and the remaining questions to get personalized recommendations.",
+        "subtitle": "Resume where you left off",
+        "title": "Continue Assessment"
+      }
+    },
+    "tracker": {
+      "overallProgress": "Overall Progress",
+      "progressLabel": "Progress",
+      "statusValues": {
+        "completed": "Completed",
+        "in progress": "In progress",
+        "not started": "Not started",
+        "remaining": "{count, plural, one {# question remaining} other {# questions remaining}}"
+      },
+      "subtitle": "Track your progress across all operational areas",
+      "title": "Digital Maturity Assessment"
+    }
+  },
   "homepage": {
+    "footer": {
+      "links": {
+        "about": "About Us",
+        "blog": "Blog",
+        "contact": "Contact Us",
+        "home": "Home",
+        "privacyPolicy": "Privacy Policy",
+        "termsOfService": "Terms of Service"
+      },
+      "rightsReserved": "All rights reserved."
+    },
     "meta": {
       "title": "PATCH: Your Guide to Digitalizing your Business"
     },
     "sections": {
+      "callToAction": {
+        "buttonPrimary": "Start your assessment",
+        "subtitle": "Start your digital transformation journey today with PATCH.",
+        "title": "Ready to transform your business?"
+      },
+      "faq": {
+        "questions": {
+          "question1": {
+            "answer": "PATCH is a digital platform that helps craft businesses assess and improve their digital maturity. It provides personalized recommendations, expert consulting, and tools to support digital transformation.",
+            "question": "What is PATCH?"
+          },
+          "question2": {
+            "answer": "PATCH offers a comprehensive assessment of your company's digital maturity, personalized recommendations for improvement, expert consulting, and tools for implementing changes. It is designed to support craft businesses in digitalization and increase their efficiency.",
+            "question": "How can PATCH help my business?"
+          },
+          "question3": {
+            "answer": "Using PATCH is simple. You start by answering a questionnaire about your business that assesses your digital maturity. Based on your answers, you receive personalized recommendations and an action plan. You can then implement the recommended measures and track your progress through the dashboard.",
+            "question": "How does PATCH work?"
+          },
+          "question4": {
+            "answer": "PATCH is suitable for all craft businesses looking to improve their digital maturity. Whether you are a small business or a larger craft company, PATCH offers tailored solutions designed to meet your specific needs.",
+            "question": "Who is PATCH suitable for?"
+          },
+          "question5": {
+            "answer": "Yes, PATCH offers a free trial that allows you to try the platform and see how it can help your business. You can sign up and start assessing your digital maturity immediately.",
+            "question": "Does PATCH offer a free trial?"
+          },
+          "question6": {
+            "answer": "PATCH offers a range of features including a digital maturity assessment, personalized recommendations, expert consulting, progress tracking dashboards, and tools for implementing digital transformation measures.",
+            "question": "What features does PATCH offer?"
+          }
+        },
+        "subtitle": "Answers to your questions about using PATCH",
+        "title": "Frequently Asked Questions"
+      },
       "features": {
         "individualFeatures[0]": {
           "description": "Tailored questionnaires that adapt to your business type and industry for accurate digital maturity evaluation.",
@@ -53,61 +130,16 @@
         "subtitle": "Simple steps to transform your business digitally",
         "title": "Built for busy craft business owners"
       },
-      "faq": {
-        "title": "Frequently Asked Questions",
-        "subtitle": "Answers to your questions about using PATCH",
-        "questions": {
-          "question1": {
-            "answer": "PATCH is a digital platform that helps craft businesses assess and improve their digital maturity. It provides personalized recommendations, expert consulting, and tools to support digital transformation.",
-            "question": "What is PATCH?"
-          },
-          "question2": {
-            "answer": "PATCH offers a comprehensive assessment of your company's digital maturity, personalized recommendations for improvement, expert consulting, and tools for implementing changes. It is designed to support craft businesses in digitalization and increase their efficiency.",
-            "question": "How can PATCH help my business?"
-          },
-          "question3": {
-            "answer": "Using PATCH is simple. You start by answering a questionnaire about your business that assesses your digital maturity. Based on your answers, you receive personalized recommendations and an action plan. You can then implement the recommended measures and track your progress through the dashboard.",
-            "question": "How does PATCH work?"
-          },
-          "question4": {
-            "answer": "PATCH is suitable for all craft businesses looking to improve their digital maturity. Whether you are a small business or a larger craft company, PATCH offers tailored solutions designed to meet your specific needs.",
-            "question": "Who is PATCH suitable for?"
-          },
-          "question5": {
-            "answer": "Yes, PATCH offers a free trial that allows you to try the platform and see how it can help your business. You can sign up and start assessing your digital maturity immediately.",
-            "question": "Does PATCH offer a free trial?"
-          },
-          "question6": {
-            "answer": "PATCH offers a range of features including a digital maturity assessment, personalized recommendations, expert consulting, progress tracking dashboards, and tools for implementing digital transformation measures.",
-            "question": "What features does PATCH offer?"
-          }
-        }
-      },
       "testimonial": {
-        "title": "Trusted by consultants & businesses across industries",
         "quote": {
-          "text": "PATCH has completely changed how I guide my clients. Instead of long manual assessments, I now get a clear digital maturity overview in minutes. It saves me hours and helps my clients actually understand their progress.",
           "author": "Alex Hofmann",
-          "role": "Craftsman"
-        }
-      },
-      "callToAction": {
-        "buttonPrimary": "Start your assessment",
-        "subtitle": "Start your digital transformation journey today with PATCH.",
-        "title": "Ready to transform your business?"
+          "role": "Craftsman",
+          "text": "PATCH has completely changed how I guide my clients. Instead of long manual assessments, I now get a clear digital maturity overview in minutes. It saves me hours and helps my clients actually understand their progress."
+        },
+        "title": "Trusted by consultants & businesses across industries"
       }
     },
-    "footer": {
-      "links": {
-        "home": "Home",
-        "about": "About Us",
-        "blog": "Blog",
-        "contact": "Contact Us",
-        "privacyPolicy": "Privacy Policy",
-        "termsOfService": "Terms of Service"
-      },
-      "rightsReserved": "All rights reserved."
-    }
+    "title": "Hello world!"
   },
   "onboarding": {
     "questionnaire": {
@@ -157,26 +189,32 @@
   "phases": {
     "aftercare": {
       "description": "Post-delivery support, maintenance, customer satisfaction, and continuous improvement to ensure long-term success.",
+      "shortDescription": "Warranty & customer retention",
       "title": "Aftercare"
     },
     "billing": {
       "description": "Invoice generation, payment processing, financial tracking, and revenue management for seamless financial operations.",
+      "shortDescription": "Invoicing & payments",
       "title": "Billing"
     },
     "controlling": {
       "description": "Performance monitoring, quality assurance, progress tracking, and corrective measures to ensure optimal outcomes.",
+      "shortDescription": "Monitoring & KPI tracking",
       "title": "Controlling"
     },
     "execution": {
       "description": "Task implementation, workflow management, team coordination, and hands-on delivery of services and solutions.",
+      "shortDescription": "Task management & documentation",
       "title": "Execution"
     },
     "information": {
       "description": "Data collection, stakeholder communication, documentation, and information dissemination to keep all parties informed and aligned.",
+      "shortDescription": "Communication & data management",
       "title": "Information"
     },
     "planning": {
       "description": "Strategic planning, resource allocation, timeline management, and logistics coordination to ensure smooth project initiation and execution.",
+      "shortDescription": "Material ordering & workflow",
       "title": "Planning & Logistics"
     }
   },

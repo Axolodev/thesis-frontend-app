@@ -11,6 +11,7 @@ const links = [
   { label: 'Onboarding', path: '/onboarding/welcome' },
   { label: 'Login (Just visual)', path: '/login' },
   { label: 'Questionnaire', path: '/onboarding/questionnaire' },
+  { label: 'Assessment', path: '/assessment' },
 ];
 
 export default function Home() {

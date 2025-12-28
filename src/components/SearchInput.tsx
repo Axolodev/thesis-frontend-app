@@ -39,7 +39,7 @@ const SearchInput: React.FunctionComponent<SearchInputProps> = ({
         '& .MuiInputBase-root': {
           height: 32,
           borderRadius: 2,
-          backgroundColor: theme.palette.grey['50'],
+          backgroundColor: 'white',
           '& fieldset': {
             borderColor: 'greyscale.100',
           },

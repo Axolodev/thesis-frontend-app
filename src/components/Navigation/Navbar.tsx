@@ -9,7 +9,7 @@ const Navbar = ({ children }: React.PropsWithChildren) => {
       alignItems="center"
       justifyContent="center"
       border="1px solid"
-      borderColor="grey.200"
+      borderColor="greyscale.200"
       py={{ xs: 1, sm: 1.5 }}
       minHeight={64}
     >

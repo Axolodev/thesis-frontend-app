@@ -18,27 +18,36 @@ import {
   UserRoundSearchIcon,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useCallback } from 'react';
 
 import { TitleTypography } from '../Basic';
 import Logo from '../Basic/Logo';
 
 const drawerWidth = 180;
+const activeLinkColor = 'greyscale.800';
+const inactiveLinkColor = 'greyscale.600';
 
-const SidebarLinks = [
-  { textContentKey: 'dashboard', icon: <CompassIcon /> },
-  { textContentKey: 'assessment', icon: <UserRoundSearchIcon /> },
-  { textContentKey: 'todo', icon: <ListTodoIcon /> },
-  { textContentKey: 'settings', icon: <SettingsIcon /> },
+const sidebarLinks = [
+  { textContentKey: 'dashboard', Icon: CompassIcon, path: '/assessment?' },
+  {
+    textContentKey: 'assessment',
+    Icon: UserRoundSearchIcon,
+    path: '/assessment',
+  },
+  { textContentKey: 'todo', Icon: ListTodoIcon, path: '/assessment?' },
+  { textContentKey: 'settings', Icon: SettingsIcon, path: '/assessment?' },
 ];
 
 const Sidebar = () => {
-  const activeLinkIndex = 0; // Placeholder for active link logic
-  const activeLinkColor = 'greyscale.black';
-  const inactiveLinkColor = 'greyscale.600';
+  const currentPath = usePathname();
+  const activeLinkIndex = sidebarLinks.findIndex(
+    (link) => currentPath === link.path,
+  );
   const t = useTranslations('ui.navigation');
 
-  const getActiveColor = useCallback(
+  const getLinkColor = useCallback(
     (index: number) => {
       return index === activeLinkIndex ? activeLinkColor : inactiveLinkColor;
     },
@@ -53,8 +62,9 @@ const Sidebar = () => {
         '& .MuiDrawer-paper': {
           width: drawerWidth,
           boxSizing: 'border-box',
-          backgroundColor: (theme) => theme.palette.grey['50'],
-          border: 0,
+          backgroundColor: 'white',
+          border: 1,
+          borderColor: 'greyscale.100',
         },
       }}
       variant="permanent"
@@ -72,23 +82,27 @@ const Sidebar = () => {
         height="100%"
       >
         <List sx={{ px: 2, py: 0 }}>
-          {SidebarLinks.map((link, index) => (
+          {sidebarLinks.map((link, index) => (
             <ListItem key={link.textContentKey} disablePadding sx={{ mb: 0.5 }}>
-              <ListItemButton sx={{ gap: 1, px: 1, borderRadius: 1 }}>
+              <ListItemButton
+                LinkComponent={Link}
+                href={link.path}
+                sx={{ gap: 1, px: 1, borderRadius: 1 }}
+              >
                 <ListItemIcon
                   sx={{
                     minWidth: 'initial',
                     height: 22,
                     width: '22px',
-                    color: getActiveColor(index),
+                    color: getLinkColor(index),
                   }}
                 >
-                  {link.icon}
+                  <link.Icon strokeWidth={1.25} />
                 </ListItemIcon>
                 <ListItemText>
                   <TitleTypography
                     variant="body"
-                    color={getActiveColor(index)}
+                    color={getLinkColor(index)}
                     fontWeight={activeLinkIndex === index ? 'bold' : 'normal'}
                   >
                     {t(link.textContentKey)}
