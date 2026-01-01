@@ -218,10 +218,65 @@
       "title": "Planning & Logistics"
     }
   },
+  "settings": {
+    "deleteAccount": {
+      "title": "Delete Account",
+      "description": "Permanently delete your account and all associated data. This action cannot be undone.",
+      "modal": {
+        "title": "Delete Account?",
+        "description": "Are you sure you want to delete your account? This action will permanently delete your data.",
+        "confirmButton": "Delete"
+      }
+    },
+    "security": {
+      "title": "Security",
+      "password": {
+        "title": "Change Password",
+        "currentPassword": "Current Password",
+        "currentPasswordPlaceholder": "Enter your current password",
+        "newPassword": "New Password",
+        "newPasswordPlaceholder": "Enter your new password",
+        "confirmNewPassword": "Confirm New Password",
+        "confirmNewPasswordPlaceholder": "Re-enter your new password",
+        "button": "Save new password",
+        "successMessage": "Your password has been successfully updated.",
+        "errorMessage": "There was an error updating your password. Please try again."
+      }
+    },
+    "preferences": {
+      "title": "Preferences",
+      "languageAndRegion": {
+        "title": "Language & Region",
+        "languageSwitcher": {
+          "label": "Language"
+        },
+        "timezoneSwitcher": {
+          "label": "Timezone"
+        }
+      }
+    },
+    "profile": {
+      "title": "Profile",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email Address",
+      "phoneNumber": "Phone Number",
+      "businessName": "Business Name",
+      "industry": "Industry",
+      "successMessage": "Your profile has been successfully updated.",
+      "errorMessage": "There was an error updating your profile. Please try again.",
+      "changeProfilePhoto": "Change Profile Photo"
+    },
+    "title": "Profile Settings",
+    "description": "Manage your personal information and account preferences"
+  },
   "ui": {
     "button": {
       "back": "Back",
-      "next": "Next"
+      "next": "Next",
+      "cancel": "Cancel",
+      "submit": "Submit",
+      "accept": "Accept"
     },
     "navigation": {
       "assessment": "Assessment",
@@ -240,6 +295,21 @@
     },
     "search": {
       "placeholder": "Search..."
+    },
+    "input": {
+      "passwordField": {
+        "showPassword": "Show Password",
+        "hidePassword": "Hide Password"
+      },
+      "validation": {
+        "required": "This field is required",
+        "passwordMinLength": "Password must be at least {length} characters",
+        "passwordsMustMatch": "Passwords must match"
+      }
+    },
+    "userRole": {
+      "consultant": "Consultant",
+      "businessOwner": "SME Owner"
     }
   }
 }

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import React from 'react';
 
 import { ContentTypography, TitleTypography } from '../Basic';
-import CardLayout from './CardLayout';
+import CardLayout from '../Shared/CardLayout';
 
 interface ShortcutCardProps {
   title: string;

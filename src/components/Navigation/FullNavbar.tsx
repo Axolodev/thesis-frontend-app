@@ -4,7 +4,7 @@ import { Box, IconButton } from '@mui/material';
 import { BellIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import SearchInput from '../SearchInput';
+import SearchInput from '../Input/SearchInput';
 import AccountMenu from './AccountMenu';
 
 const Navbar = () => {

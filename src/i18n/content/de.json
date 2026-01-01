@@ -218,10 +218,65 @@
       "title": "Planung & Logistik"
     }
   },
+  "settings": {
+    "deleteAccount": {
+      "title": "Konto löschen",
+      "description": "Löschen Sie Ihr Konto und alle zugehörigen Daten dauerhaft. Diese Aktion kann nicht rückgängig gemacht werden.",
+      "modal": {
+        "title": "Wollen Sie Ihr Konto löschen?",
+        "description": "Sind Sie sicher, dass Sie Ihr Konto löschen möchten? Diese Aktion wird Ihre Daten dauerhaft löschen.",
+        "confirmButton": "Löschen"
+      }
+    },
+    "security": {
+      "title": "Sicherheit",
+      "password": {
+        "title": "Passwort ändern",
+        "currentPassword": "Aktuelles Passwort",
+        "currentPasswordPlaceholder": "Geben Sie Ihr aktuelles Passwort ein",
+        "newPassword": "Neues Passwort",
+        "newPasswordPlaceholder": "Geben Sie Ihr neues Passwort ein",
+        "confirmNewPassword": "Neues Passwort bestätigen",
+        "confirmNewPasswordPlaceholder": "Geben Sie Ihr neues Passwort erneut ein",
+        "button": "Neues Passwort speichern",
+        "successMessage": "Ihr Passwort wurde erfolgreich aktualisiert.",
+        "errorMessage": "Beim Aktualisieren Ihres Passworts ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+      }
+    },
+    "preferences": {
+      "title": "Einstellungen",
+      "languageAndRegion": {
+        "title": "Sprache & Region",
+        "languageSwitcher": {
+          "label": "Sprache"
+        },
+        "timezoneSwitcher": {
+          "label": "Zeitzone"
+        }
+      }
+    },
+    "profile": {
+      "title": "Profil",
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "email": "E-Mail-Adresse",
+      "phoneNumber": "Telefonnummer",
+      "businessName": "Firmenname",
+      "industry": "Branche",
+      "successMessage": "Ihr Profil wurde erfolgreich aktualisiert.",
+      "errorMessage": "Beim Aktualisieren Ihres Profils ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+      "changeProfilePhoto": "Profilfoto ändern"
+    },
+    "title": "Profil Einstellungen",
+    "description": "Verwalten Sie Ihre persönlichen Informationen und Kontoeinstellungen"
+  },
   "ui": {
     "button": {
       "back": "Zurück",
-      "next": "Weiter"
+      "next": "Weiter",
+      "cancel": "Abbrechen",
+      "submit": "Absenden",
+      "accept": "Akzeptieren"
     },
     "navigation": {
       "assessment": "Bewertung",
@@ -240,6 +295,21 @@
     },
     "search": {
       "placeholder": "Suchen..."
+    },
+    "input": {
+      "passwordField": {
+        "showPassword": "Passwort anzeigen",
+        "hidePassword": "Passwort verbergen"
+      },
+      "validation": {
+        "required": "Dieses Feld ist erforderlich",
+        "passwordMinLength": "Das Passwort muss mindestens {length} Zeichen lang sein",
+        "passwordsMustMatch": "Die Passwörter müssen übereinstimmen"
+      }
+    },
+    "userRole": {
+      "consultant": "Berater",
+      "businessOwner": "KMU-Inhaber"
     }
   }
 }

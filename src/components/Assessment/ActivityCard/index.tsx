@@ -6,7 +6,7 @@ import React from 'react';
 
 import { TitleTypography } from '@/components/Basic';
 
-import CardLayout from '../CardLayout';
+import CardLayout from '../../Shared/CardLayout';
 import IndividualActivity, {
   IndividualActivityProps,
 } from './IndividualActivity';

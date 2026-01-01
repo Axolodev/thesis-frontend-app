@@ -12,7 +12,6 @@ import {
 } from '@mui/material';
 import {
   CompassIcon,
-  ListTodoIcon,
   LogOutIcon,
   SettingsIcon,
   UserRoundSearchIcon,
@@ -20,6 +19,7 @@ import {
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
 
 import { TitleTypography } from '../Basic';
@@ -36,8 +36,7 @@ const sidebarLinks = [
     Icon: UserRoundSearchIcon,
     path: '/assessment',
   },
-  { textContentKey: 'todo', Icon: ListTodoIcon, path: '/assessment?' },
-  { textContentKey: 'settings', Icon: SettingsIcon, path: '/assessment?' },
+  { textContentKey: 'settings', Icon: SettingsIcon, path: '/settings' },
 ];
 
 const Sidebar = () => {
@@ -46,6 +45,7 @@ const Sidebar = () => {
     (link) => currentPath === link.path,
   );
   const t = useTranslations('ui.navigation');
+  const router = useRouter();
 
   const getLinkColor = useCallback(
     (index: number) => {
@@ -87,7 +87,13 @@ const Sidebar = () => {
               <ListItemButton
                 LinkComponent={Link}
                 href={link.path}
-                sx={{ gap: 1, px: 1, borderRadius: 1 }}
+                sx={{
+                  gap: 1,
+                  px: 1,
+                  borderRadius: 1,
+                  bgcolor:
+                    activeLinkIndex === index ? 'greyscale.100' : 'transparent',
+                }}
               >
                 <ListItemIcon
                   sx={{
@@ -113,7 +119,12 @@ const Sidebar = () => {
           ))}
         </List>
         <Box display="flex" alignItems="center" px={2} pb={3} gap={1}>
-          <ListItemButton sx={{ gap: 1, px: 1, borderRadius: 1 }}>
+          <ListItemButton
+            sx={{ gap: 1, px: 1, borderRadius: 1 }}
+            onClick={() => {
+              router.push('/');
+            }}
+          >
             <ListItemIcon
               sx={{
                 minWidth: 'initial',

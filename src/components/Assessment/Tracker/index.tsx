@@ -14,7 +14,7 @@ import React, { useMemo } from 'react';
 
 import { ContentTypography, TitleTypography } from '@/components/Basic';
 
-import CardLayout from '../CardLayout';
+import CardLayout from '../../Shared/CardLayout';
 import IndividualCard from './IndividualCard';
 
 const cardsProps = [
