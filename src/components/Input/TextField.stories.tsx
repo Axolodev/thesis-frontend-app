@@ -21,6 +21,8 @@ export const Base: Story = {
   args: {
     label: 'Text Field',
     id: 'text-field',
-    placeholder: 'Enter some text',
+    inputProps: {
+      placeholder: 'Enter text here',
+    },
   },
 };
