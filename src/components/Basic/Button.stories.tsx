@@ -15,7 +15,15 @@ const meta = {
       control: { type: 'radio' },
     },
     color: {
-      options: ['primary', 'secondary', 'success', 'error', 'info', 'warning'],
+      options: [
+        'primary',
+        'secondary',
+        'success',
+        'error',
+        'info',
+        'warning',
+        'neutral',
+      ],
       control: { type: 'radio' },
     },
   },

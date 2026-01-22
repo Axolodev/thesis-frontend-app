@@ -30,7 +30,7 @@ const activeLinkColor = 'greyscale.800';
 const inactiveLinkColor = 'greyscale.600';
 
 const sidebarLinks = [
-  { textContentKey: 'dashboard', Icon: CompassIcon, path: '/assessment?' },
+  { textContentKey: 'dashboard', Icon: CompassIcon, path: '/dashboard' },
   {
     textContentKey: 'assessment',
     Icon: UserRoundSearchIcon,

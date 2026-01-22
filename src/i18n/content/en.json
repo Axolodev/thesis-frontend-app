@@ -1,4 +1,63 @@
 {
+  "dashboard": {
+    "title": "Business Overview",
+    "statusBadge": "Digital Journeyist",
+    "performanceTitle": "Performance",
+    "currentLevel": {
+      "title": "Current Level",
+      "description": "Great progress! You're only one step away from reaching Master level.",
+      "currentLevelName": "Journeyist",
+      "progressLabel": "Progress to Master:",
+      "levelDescription": "Journeyist businesses have structured processes but limited automation.",
+      "ctaButton": "Start improving"
+    },
+    "progressRadar": {
+      "title": "Progress Radar"
+    },
+    "keyInsight": {
+      "header": "Key Insight"
+    },
+    "keyInsights": {
+      "viewDetails": "View details",
+      "billing": {
+        "title": "Billing is your biggest growth opportunity",
+        "description": "Automating invoicing and payment tracking could save you <bold>6-8 hours per month</bold> and reduce late payments.",
+        "primaryAction": "Improve billing"
+      },
+      "aftercare": {
+        "title": "Aftercare is yet underdeveloped",
+        "description": "Simple follow-ups after doing a job could increase <bold>repeat customers</bold> and referrals.",
+        "primaryAction": "Strengthen aftercare"
+      }
+    },
+    "impact": {
+      "header": "Impact",
+      "period": "Last 7 days",
+      "title": "See the impact of your progress",
+      "timeSaved": "Potential time saved per week: 2 hours",
+      "reducedWork": "Reduced manual work in Billing",
+      "improvedResponse": "Improved customer response time"
+    },
+    "quickActions": {
+      "title": "Quick Actions",
+      "retakeQuestionnaire": "Retake questionnaire",
+      "downloadReport": "Download Report",
+      "shareResults": "Share Results"
+    },
+    "upcomingTasks": {
+      "title": "Upcoming Tasks",
+      "tasks": {
+        "completePlanning": {
+          "title": "Complete Planning & Logistics",
+          "subtitle": "Boost your score by 15%"
+        },
+        "levelUp": {
+          "title": "Level up opportunity",
+          "subtitle": "35% to Digital Master"
+        }
+      }
+    }
+  },
   "assessment": {
     "activityCard": {
       "title": "Recent Activity"
@@ -306,6 +365,11 @@
         "passwordMinLength": "Password must be at least {length} characters",
         "passwordsMustMatch": "Passwords must match"
       }
+    },
+    "userLevels": {
+      "beginner": "Apprentice",
+      "intermediate": "Journeyist",
+      "master": "Master"
     },
     "userRole": {
       "consultant": "Consultant",

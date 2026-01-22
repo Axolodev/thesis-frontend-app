@@ -1,4 +1,63 @@
 {
+  "dashboard": {
+    "title": "Geschäftsübersicht",
+    "statusBadge": "Digitaler Geselle",
+    "performanceTitle": "Leistung",
+    "currentLevel": {
+      "title": "Aktuelles Level",
+      "description": "Großartiger Fortschritt! Sie sind nur noch einen Schritt vom Meister-Level entfernt.",
+      "currentLevelName": "Geselle",
+      "progressLabel": "Fortschritt zum Meister:",
+      "levelDescription": "Gesellen-Unternehmen haben strukturierte Prozesse, aber begrenzte Automatisierung.",
+      "ctaButton": "Jetzt verbessern"
+    },
+    "progressRadar": {
+      "title": "Fortschritts-Radar"
+    },
+    "keyInsight": {
+      "header": "Wichtige Erkenntnis"
+    },
+    "keyInsights": {
+      "viewDetails": "Details anzeigen",
+      "billing": {
+        "title": "Abrechnung ist Ihre größte Wachstumschance",
+        "description": "Die Automatisierung von Rechnungsstellung und Zahlungsverfolgung könnte Ihnen <bold>6-8 Stunden pro Monat</bold> sparen und verspätete Zahlungen reduzieren.",
+        "primaryAction": "Abrechnung verbessern"
+      },
+      "aftercare": {
+        "title": "Nachbetreuung ist noch unterentwickelt",
+        "description": "Einfache Nachfassaktionen nach einem Auftrag könnten <bold>wiederkehrende Kunden</bold> und Empfehlungen erhöhen.",
+        "primaryAction": "Nachbetreuung stärken"
+      }
+    },
+    "impact": {
+      "header": "Auswirkungen",
+      "period": "Letzte 7 Tage",
+      "title": "Sehen Sie die Auswirkungen Ihres Fortschritts",
+      "timeSaved": "Potenzielle Zeitersparnis pro Woche: 2 Stunden",
+      "reducedWork": "Weniger manuelle Arbeit bei der Abrechnung",
+      "improvedResponse": "Verbesserte Kundenreaktionszeit"
+    },
+    "quickActions": {
+      "title": "Schnellaktionen",
+      "retakeQuestionnaire": "Fragebogen wiederholen",
+      "downloadReport": "Bericht herunterladen",
+      "shareResults": "Ergebnisse teilen"
+    },
+    "upcomingTasks": {
+      "title": "Anstehende Aufgaben",
+      "tasks": {
+        "completePlanning": {
+          "title": "Planung & Logistik abschließen",
+          "subtitle": "Steigern Sie Ihre Punktzahl um 15%"
+        },
+        "levelUp": {
+          "title": "Aufstiegsmöglichkeit",
+          "subtitle": "35% zum digitalen Meister"
+        }
+      }
+    }
+  },
   "assessment": {
     "activityCard": {
       "title": "Letzte Aktivitäten"
@@ -306,6 +365,11 @@
         "passwordMinLength": "Das Passwort muss mindestens {length} Zeichen lang sein",
         "passwordsMustMatch": "Die Passwörter müssen übereinstimmen"
       }
+    },
+    "userLevels": {
+      "beginner": "Lehrling",
+      "intermediate": "Geselle",
+      "master": "Meister"
     },
     "userRole": {
       "consultant": "Berater",
