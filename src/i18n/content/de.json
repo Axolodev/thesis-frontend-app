@@ -1,202 +1,7 @@
 {
-  "dashboard": {
-    "title": "Geschäftsübersicht",
-    "statusBadge": "Digitaler Geselle",
-    "performanceTitle": "Leistung",
-    "currentLevel": {
-      "title": "Aktuelles Level",
-      "description": "Großartiger Fortschritt! Sie sind nur noch einen Schritt vom Meister-Level entfernt.",
-      "currentLevelName": "Geselle",
-      "progressLabel": "Fortschritt zum Meister:",
-      "levelDescription": "Gesellen-Unternehmen haben strukturierte Prozesse, aber begrenzte Automatisierung.",
-      "ctaButton": "Jetzt verbessern"
-    },
-    "progressRadar": {
-      "title": "Fortschritts-Radar"
-    },
-    "keyInsight": {
-      "header": "Wichtige Erkenntnis"
-    },
-    "keyInsights": {
-      "viewDetails": "Details anzeigen",
-      "billing": {
-        "title": "Abrechnung ist Ihre größte Wachstumschance",
-        "description": "Die Automatisierung von Rechnungsstellung und Zahlungsverfolgung könnte Ihnen <bold>6-8 Stunden pro Monat</bold> sparen und verspätete Zahlungen reduzieren.",
-        "primaryAction": "Abrechnung verbessern"
-      },
-      "aftercare": {
-        "title": "Nachbetreuung ist noch unterentwickelt",
-        "description": "Einfache Nachfassaktionen nach einem Auftrag könnten <bold>wiederkehrende Kunden</bold> und Empfehlungen erhöhen.",
-        "primaryAction": "Nachbetreuung stärken"
-      }
-    },
-    "impact": {
-      "header": "Auswirkungen",
-      "period": "Letzte 7 Tage",
-      "title": "Sehen Sie die Auswirkungen Ihres Fortschritts",
-      "timeSaved": "Potenzielle Zeitersparnis pro Woche: 2 Stunden",
-      "reducedWork": "Weniger manuelle Arbeit bei der Abrechnung",
-      "improvedResponse": "Verbesserte Kundenreaktionszeit"
-    },
-    "quickActions": {
-      "title": "Schnellaktionen",
-      "retakeQuestionnaire": "Fragebogen wiederholen",
-      "downloadReport": "Bericht herunterladen",
-      "shareResults": "Ergebnisse teilen"
-    },
-    "upcomingTasks": {
-      "title": "Anstehende Aufgaben",
-      "tasks": {
-        "completePlanning": {
-          "title": "Planung & Logistik abschließen",
-          "subtitle": "Steigern Sie Ihre Punktzahl um 15%"
-        },
-        "levelUp": {
-          "title": "Aufstiegsmöglichkeit",
-          "subtitle": "35% zum digitalen Meister"
-        }
-      }
-    }
-  },
-  "assessment": {
-    "activityCard": {
-      "title": "Letzte Aktivitäten"
-    },
-    "shortcutCard": {
-      "aiInsights": {
-        "buttonText": "Einblicke anzeigen",
-        "description": "Basierend auf Ihren bisherigen Antworten und dem digitalen Reifegrad Ihres Unternehmens haben wir einige KI-generierte Einblicke zusammengestellt, die Ihnen helfen können, Ihre digitale Transformation voranzutreiben.",
-        "subtitle": "Erhalten Sie maßgeschneiderte Einblicke für Ihr Unternehmen",
-        "title": "KI Einblicke"
-      },
-      "continueAssessment": {
-        "buttonText": "Bewertung fortsetzen",
-        "description": "Sie arbeiten derzeit an der Ausführungsphase. Schließen Sie alle Abschnitte und die verbleibenden Fragen ab, um personalisierte Empfehlungen zu erhalten.",
-        "subtitle": "Setzen Sie dort fort, wo Sie aufgehört haben",
-        "title": "Bewertung fortsetzen"
-      }
-    },
-    "tracker": {
-      "overallProgress": "Gesamtfortschritt",
-      "progressLabel": "Fortschritt",
-      "statusValues": {
-        "completed": "Abgeschlossen",
-        "in progress": "In Bearbeitung",
-        "not started": "Nicht gestartet",
-        "remaining": "{count, plural, one {# Frage verbleibend} other {# Fragen verbleibend}}"
-      },
-      "subtitle": "Verfolgen Sie Ihren Fortschritt in allen Betriebsbereichen",
-      "title": "Digitalisierungs-Fortschritt"
-    }
-  },
   "homepage": {
-    "footer": {
-      "links": {
-        "about": "Über uns",
-        "blog": "Blog",
-        "contact": "Kontakt",
-        "home": "Home",
-        "privacyPolicy": "Datenschutzrichtlinie",
-        "termsOfService": "Nutzungsbedingungen"
-      },
-      "rightsReserved": "Alle Rechte vorbehalten."
-    },
     "meta": {
       "title": "PATCH: Ihr Guide zur Digitalisierung Ihres Unternehmens"
-    },
-    "sections": {
-      "callToAction": {
-        "buttonPrimary": "Starten Sie Ihre Bewertung",
-        "subtitle": "Beginnen Sie noch heute Ihre digitale Transformationsreise mit PATCH.",
-        "title": "Bereit, Ihr Unternehmen zu transformieren?"
-      },
-      "faq": {
-        "questions": {
-          "question1": {
-            "answer": "PATCH ist eine digitale Plattform, die Handwerksunternehmen hilft, ihre digitale Reife zu bewerten und zu verbessern. Sie bietet personalisierte Empfehlungen, Expertenberatung und Tools zur Unterstützung der digitalen Transformation.",
-            "question": "Was ist PATCH?"
-          },
-          "question2": {
-            "answer": "PATCH bietet eine umfassende Bewertung der digitalen Reife Ihres Unternehmens, personalisierte Empfehlungen zur Verbesserung, Expertenberatung und Tools zur Umsetzung von Veränderungen. Es ist darauf ausgelegt, um Handwerksunternehmen bei der Digitalisierung zu unterstützen und ihre Effizienz zu steigern.",
-            "question": "Wie kann PATCH meinem Unternehmen helfen?"
-          },
-          "question3": {
-            "answer": "Die Nutzung von PATCH ist einfach. Sie beginnen mit der Beantwortung eines Fragebogens zu Ihrem Unternehmen, der Ihre digitale Reife bewertet. Basierend auf Ihren Antworten erhalten Sie personalisierte Empfehlungen und einen Aktionsplan. Sie können dann die empfohlenen Maßnahmen umsetzen und Ihren Fortschritt über das Dashboard verfolgen.",
-            "question": "Wie funktioniert PATCH?"
-          },
-          "question4": {
-            "answer": "PATCH ist für alle Handwerksunternehmen geeignet, die ihre digitale Reife verbessern möchten. Egal, ob Sie ein kleines Unternehmen oder ein größeres Handwerksunternehmen sind, PATCH bietet maßgeschneiderte Lösungen, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind.",
-            "question": "Für wen ist PATCH geeignet?"
-          },
-          "question5": {
-            "answer": "Ja, PATCH bietet eine kostenlose Testversion an, mit der Sie die Plattform ausprobieren und sehen können, wie sie Ihrem Unternehmen helfen kann. Sie können sich anmelden und sofort mit der Bewertung Ihrer digitalen Reife beginnen.",
-            "question": "Bietet PATCH eine kostenlose Testversion an?"
-          },
-          "question6": {
-            "answer": "PATCH bietet eine Vielzahl von Funktionen, darunter personalisierte Fragebögen, Expertenberatung, Fortschrittsverfolgung, maßgeschneiderte Empfehlungen und eine benutzerfreundliche Oberfläche. Diese Funktionen sind darauf ausgelegt, Handwerksunternehmen bei der digitalen Transformation zu unterstützen und ihre Effizienz zu steigern.",
-            "question": "Welche Funktionen bietet PATCH?"
-          }
-        },
-        "subtitle": "Antworten auf Ihre Fragen zur Nutzung von PATCH",
-        "title": "Häufig gestellte Fragen"
-      },
-      "features": {
-        "individualFeatures[0]": {
-          "description": "Maßgeschneiderte Fragebögen, die sich an Ihren Geschäfts anpassen, um eine genaue Bewertung der digitalen Reife zu gewährleisten.",
-          "title": "Personalisierte Bewertung"
-        },
-        "individualFeatures[1]": {
-          "description": "Verbinden Sie sich mit Expertenberatern für Fallmanagement und persönliche Anleitung während Ihrer digitalen Transformation.",
-          "title": "Beraterunterstützung"
-        },
-        "individualFeatures[2]": {
-          "description": "Visuelle Dashboards und Analysen zur Überwachung Ihrer Verbesserungen der digitalen Reife in allen Betriebsbereichen.",
-          "title": "Fortschrittsverfolgung"
-        },
-        "individualFeatures[3]": {
-          "description": "Flexible Lösung, die sich sowohl an KMU-Inhaber als auch an Berater mit rollenbasierten Funktionen und Workflows anpasst.",
-          "title": "Anpassbare Plattform"
-        },
-        "individualFeatures[4]": {
-          "description": "Arbeiten Sie mühelos mit Beratern in einem sicheren Raum zusammen, teilen Sie Ergebnisse, Feedback und Verbesserungspläne für schnellere Fortschritte.",
-          "title": "Nahtlose Zusammenarbeit"
-        },
-        "individualFeatures[5]": {
-          "description": "Erhalten Sie personalisierte Vorschläge und Verbesserungsstrategien basierend auf Ihren Geschäfts.",
-          "title": "Angepasste Empfehlungen"
-        },
-        "subtitle": "Ein leistungsstarker Assistent, der eine umfassende Bewertung durchführt, um Ihnen zu helfen, Ihre digitalen Fähigkeiten zu verbessern.",
-        "title": "Umfassende Analyse"
-      },
-      "hero": {
-        "buttonPrimary": "Kostenlos loslegen",
-        "subtitle": "Bewerten Sie Ihre digitale Reife und erhalten Sie einen personalisierten Plan, der auf Ihr Unternehmen zugeschnitten ist.",
-        "title": "Digitalisieren Sie Ihr Handwerksunternehmen mit PATCH"
-      },
-      "howItWorks": {
-        "step1": {
-          "description": "Beantworten Sie den Fragebogen zu Ihrem Unternehmen und erhalten Sie in wenigen Minuten Einblicke.",
-          "title": "Bewerten"
-        },
-        "step2": {
-          "description": "Erhalten Sie einen maßgeschneiderten Plan zur digitalen Transformation basierend auf Ihren Bewertungsergebnissen und Geschäftszielen.",
-          "title": "Analysieren"
-        },
-        "step3": {
-          "description": "Implementieren Sie die empfohlenen Maßnahmen und verfolgen Sie Ihren Fortschritt mit unserem Dashboard.",
-          "title": "Umsetzen"
-        },
-        "subtitle": "Einfache Schritte zur digitalen Transformation Ihres Unternehmens",
-        "title": "Für vielbeschäftigte Handwerksunternehmer entwickelt"
-      },
-      "testimonial": {
-        "quote": {
-          "author": "Alex Hofmann",
-          "role": "Handwerker",
-          "text": "PATCH hat meine Arbeitsweise mit Kunden komplett verändert. Anstatt langer manueller Bewertungen erhalte ich jetzt in wenigen Minuten einen klaren Überblick über die digitale Reife. Das spart mir Stunden und hilft meinen Kunden, ihren Fortschritt wirklich zu verstehen."
-        },
-        "title": "Vertraut von Beratern & Unternehmen aus verschiedenen Branchen"
-      }
     },
     "title": "Hallo, Welt!"
   },
@@ -248,132 +53,44 @@
   "phases": {
     "aftercare": {
       "description": "Unterstützung nach der Lieferung, Wartung, Kundenzufriedenheit und kontinuierliche Verbesserung für langfristigen Erfolg.",
-      "shortDescription": "Garantie & Kundenbindung",
       "title": "Nachbetreuung"
     },
     "billing": {
       "description": "Rechnungserstellung, Zahlungsabwicklung, Finanzverfolgung und Umsatzmanagement für reibungslose finanzielle Abläufe.",
-      "shortDescription": "Rechnungsstellung & Zahlungen",
       "title": "Abrechnung"
     },
     "controlling": {
       "description": "Leistungsüberwachung, Qualitätssicherung, Fortschrittsverfolgung und Korrekturmaßnahmen zur Sicherstellung optimaler Ergebnisse.",
-      "shortDescription": "Überwachung & KPI-Tracking",
       "title": "Controlling"
     },
     "execution": {
       "description": "Aufgabenimplementierung, Workflow-Management, Teamkoordination und praktische Umsetzung von Dienstleistungen und Lösungen.",
-      "shortDescription": "Aufgabenverwaltung & Dokumentation",
       "title": "Ausführung"
     },
     "information": {
       "description": "Datenerfassung, Kommunikation mit Stakeholdern, Dokumentation und Informationsweitergabe, um alle Beteiligten informiert und abgestimmt zu halten.",
-      "shortDescription": "Datenmanagement & Kommunikation",
       "title": "Information"
     },
     "planning": {
       "description": "Strategische Planung, Ressourcenallokation, Zeitmanagement und Logistikkoordination, um einen reibungslosen Projektstart und eine erfolgreiche Umsetzung zu gewährleisten.",
-      "shortDescription": "Materialbestellung & Workflow",
       "title": "Planung & Logistik"
     }
-  },
-  "settings": {
-    "deleteAccount": {
-      "title": "Konto löschen",
-      "description": "Löschen Sie Ihr Konto und alle zugehörigen Daten dauerhaft. Diese Aktion kann nicht rückgängig gemacht werden.",
-      "modal": {
-        "title": "Wollen Sie Ihr Konto löschen?",
-        "description": "Sind Sie sicher, dass Sie Ihr Konto löschen möchten? Diese Aktion wird Ihre Daten dauerhaft löschen.",
-        "confirmButton": "Löschen"
-      }
-    },
-    "security": {
-      "title": "Sicherheit",
-      "password": {
-        "title": "Passwort ändern",
-        "currentPassword": "Aktuelles Passwort",
-        "currentPasswordPlaceholder": "Geben Sie Ihr aktuelles Passwort ein",
-        "newPassword": "Neues Passwort",
-        "newPasswordPlaceholder": "Geben Sie Ihr neues Passwort ein",
-        "confirmNewPassword": "Neues Passwort bestätigen",
-        "confirmNewPasswordPlaceholder": "Geben Sie Ihr neues Passwort erneut ein",
-        "button": "Neues Passwort speichern",
-        "successMessage": "Ihr Passwort wurde erfolgreich aktualisiert.",
-        "errorMessage": "Beim Aktualisieren Ihres Passworts ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
-      }
-    },
-    "preferences": {
-      "title": "Einstellungen",
-      "languageAndRegion": {
-        "title": "Sprache & Region",
-        "languageSwitcher": {
-          "label": "Sprache"
-        },
-        "timezoneSwitcher": {
-          "label": "Zeitzone"
-        }
-      }
-    },
-    "profile": {
-      "title": "Profil",
-      "firstName": "Vorname",
-      "lastName": "Nachname",
-      "email": "E-Mail-Adresse",
-      "phoneNumber": "Telefonnummer",
-      "businessName": "Firmenname",
-      "industry": "Branche",
-      "successMessage": "Ihr Profil wurde erfolgreich aktualisiert.",
-      "errorMessage": "Beim Aktualisieren Ihres Profils ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
-      "changeProfilePhoto": "Profilfoto ändern"
-    },
-    "title": "Profil Einstellungen",
-    "description": "Verwalten Sie Ihre persönlichen Informationen und Kontoeinstellungen"
   },
   "ui": {
     "button": {
       "back": "Zurück",
-      "next": "Weiter",
-      "cancel": "Abbrechen",
-      "submit": "Absenden",
-      "accept": "Akzeptieren"
+      "next": "Weiter"
     },
-    "navigation": {
-      "assessment": "Bewertung",
-      "dashboard": "Dashboard",
+    "navbar": {
       "logout": "Abmelden",
-      "notifications": "Benachrichtigungen",
       "profile": "Profil",
-      "settings": "Einstellungen",
-      "todo": "Aufgaben"
+      "settings": "Einstellungen"
     },
     "page": {
       "title": {
         "default": "PATCH",
         "template": "%s | PATCH"
       }
-    },
-    "search": {
-      "placeholder": "Suchen..."
-    },
-    "input": {
-      "passwordField": {
-        "showPassword": "Passwort anzeigen",
-        "hidePassword": "Passwort verbergen"
-      },
-      "validation": {
-        "required": "Dieses Feld ist erforderlich",
-        "passwordMinLength": "Das Passwort muss mindestens {length} Zeichen lang sein",
-        "passwordsMustMatch": "Die Passwörter müssen übereinstimmen"
-      }
-    },
-    "userLevels": {
-      "beginner": "Lehrling",
-      "intermediate": "Geselle",
-      "master": "Meister"
-    },
-    "userRole": {
-      "consultant": "Berater",
-      "businessOwner": "KMU-Inhaber"
     }
   }
 }

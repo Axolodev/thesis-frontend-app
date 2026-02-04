@@ -35,12 +35,7 @@ const Template = ({ questions }: TemplateProps) => {
       <Box mx={'auto'} width="100%" maxWidth={540}>
         <QuestionnaireProgressBar currentValue={2} maxValue={7} minValue={0} />
       </Box>
-      <Box
-        height={'1px'}
-        maxWidth="626px"
-        width="100%"
-        bgcolor={'greyscale.200'}
-      />
+      <Box height={'1px'} maxWidth="626px" width="100%" bgcolor={'grey.200'} />
 
       <Box display="flex" flexDirection="column" gap={3} width="100%">
         {questions.map((questionGroup, index) => (

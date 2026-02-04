@@ -3,7 +3,7 @@ import { Meta, StoryObj } from '@storybook/nextjs-vite';
 import SearchInput from './SearchInput';
 
 const meta = {
-  title: 'Components/Input/Search',
+  title: 'Components/Search',
   component: SearchInput,
   tags: ['autodocs'],
   argTypes: {
