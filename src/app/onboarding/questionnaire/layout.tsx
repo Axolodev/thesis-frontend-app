@@ -1,4 +1,4 @@
-import Navbar from '@/components/Navigation/Navbar';
+import { AccountMenu, Navbar } from '@/components/Navigation';
 import { generateDefaultPageMetadata } from '@/lib';
 
 export async function generateMetadata() {
@@ -14,7 +14,9 @@ export default async function Layout({
 }>) {
   return (
     <>
-      <Navbar />
+      <Navbar>
+        <AccountMenu />
+      </Navbar>
       {children}
     </>
   );

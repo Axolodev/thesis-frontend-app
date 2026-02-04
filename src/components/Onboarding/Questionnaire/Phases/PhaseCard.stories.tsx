@@ -4,7 +4,7 @@ import { Package } from 'lucide-react';
 import PhaseCard from './PhaseCard';
 
 const meta = {
-  title: 'Onboarding/Questionnaire/Phase Card',
+  title: 'Pages/Onboarding/Questionnaire/Phase Card',
   component: PhaseCard,
   tags: ['autodocs'],
   argTypes: {
