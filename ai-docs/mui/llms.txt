@@ -1,0 +1,109 @@
+# @mui/material 7.2.0
+
+> Material UI is an open-source React component library that implements Google's Material Design.
+
+## Official LLMs Documentation
+
+- [MUI Material v7 llms.txt](https://llms.mui.com/material-ui/7.2.0/llms.txt)
+
+## Migration
+
+- [Upgrade to v7](https://llms.mui.com/material-ui/7.2.0/migration/upgrade-to-v7.md): Breaking changes, updated package layouts, and deprecated API removals
+- [Migrating to Pigment CSS](https://llms.mui.com/material-ui/7.2.0/migration/upgrade-to-v6/migrating-to-pigment-css.md): Build-time style extraction
+- [Upgrade to v6](https://llms.mui.com/material-ui/7.2.0/migration/upgrade-to-v6.md): Pigment CSS, React Server Components
+- [Upgrade to Grid v2](https://llms.mui.com/material-ui/7.2.0/migration/upgrade-to-grid-v2.md): Migrating from GridLegacy
+- [Migrating from deprecated APIs](https://llms.mui.com/material-ui/7.2.0/migration/migrating-from-deprecated-apis.md): Slots and slotProps patterns
+
+## Integrations
+
+- [Next.js integration](https://llms.mui.com/material-ui/7.2.0/integrations/nextjs.md): App Router and Pages Router setup
+- [Using styled-components](https://llms.mui.com/material-ui/7.2.0/integrations/styled-components.md): Alternative styling engine
+- [Tailwind CSS v4 integration](https://llms.mui.com/material-ui/7.2.0/integrations/tailwindcss/tailwindcss-v4.md): CSS layer configuration
+- [Routing libraries](https://llms.mui.com/material-ui/7.2.0/integrations/routing.md): React Router, Next.js, TanStack Router
+- [Style library interoperability](https://llms.mui.com/material-ui/7.2.0/integrations/interoperability.md): CSS, CSS Modules, Emotion, Tailwind
+
+## Guides
+
+- [TypeScript](https://llms.mui.com/material-ui/7.2.0/guides/typescript.md): Typed values, event handlers, component customization
+- [Minimizing bundle size](https://llms.mui.com/material-ui/7.2.0/guides/minimizing-bundle-size.md): Import patterns, ESLint rules
+- [Server rendering](https://llms.mui.com/material-ui/7.2.0/guides/server-rendering.md): SSR with Emotion
+- [Testing](https://llms.mui.com/material-ui/7.2.0/guides/testing.md): Testing strategies, visual regression
+- [Localization](https://llms.mui.com/material-ui/7.2.0/guides/localization.md): Multi-language support
+- [Composition](https://llms.mui.com/material-ui/7.2.0/guides/composition.md): Component prop, slots, ref forwarding
+
+## Getting Started
+
+- [Installation](https://llms.mui.com/material-ui/7.2.0/getting-started/installation.md): Package installation, fonts, icons
+- [Usage](https://llms.mui.com/material-ui/7.2.0/getting-started/usage.md): Basic component usage, CssBaseline
+- [Model Context Protocol (MCP) for MUI](https://llms.mui.com/material-ui/7.2.0/getting-started/mcp.md): AI-assisted development
+- [FAQ](https://llms.mui.com/material-ui/7.2.0/getting-started/faq.md): Common questions and troubleshooting
+
+## Customization
+
+- [Theming](https://llms.mui.com/material-ui/7.2.0/customization/theming.md): ThemeProvider, custom themes
+- [Palette](https://llms.mui.com/material-ui/7.2.0/customization/palette.md): Colors, augmentColor, contrast
+- [Typography](https://llms.mui.com/material-ui/7.2.0/customization/typography.md): Font families, variants, responsive
+- [Spacing](https://llms.mui.com/material-ui/7.2.0/customization/spacing.md): theme.spacing() helper
+- [Breakpoints](https://llms.mui.com/material-ui/7.2.0/customization/breakpoints.md): Responsive design
+- [Dark mode](https://llms.mui.com/material-ui/7.2.0/customization/dark-mode.md): Color schemes, system preference
+- [CSS theme variables](https://llms.mui.com/material-ui/7.2.0/customization/css-theme-variables/overview.md): CSS custom properties
+- [How to customize](https://llms.mui.com/material-ui/7.2.0/customization/how-to-customize.md): sx prop, styled(), theme overrides
+- [Themed components](https://llms.mui.com/material-ui/7.2.0/customization/theme-components.md): Default props, style overrides, variants
+
+## Core Components
+
+### Layout
+- [Box](https://llms.mui.com/material-ui/7.2.0/components/box.md): Generic container with sx prop
+- [Container](https://llms.mui.com/material-ui/7.2.0/components/container.md): Centered content container
+- [Grid](https://llms.mui.com/material-ui/7.2.0/components/grid.md): Flexbox grid system
+- [Stack](https://llms.mui.com/material-ui/7.2.0/components/stack.md): Vertical/horizontal layouts
+
+### Inputs
+- [Button](https://llms.mui.com/material-ui/7.2.0/components/buttons.md): Button, IconButton, ButtonBase
+- [TextField](https://llms.mui.com/material-ui/7.2.0/components/text-fields.md): Text input with variants
+- [Select](https://llms.mui.com/material-ui/7.2.0/components/selects.md): Dropdown selection
+- [Checkbox](https://llms.mui.com/material-ui/7.2.0/components/checkboxes.md): Checkbox input
+- [Radio](https://llms.mui.com/material-ui/7.2.0/components/radio-buttons.md): Radio group
+- [Switch](https://llms.mui.com/material-ui/7.2.0/components/switches.md): Toggle switch
+- [Slider](https://llms.mui.com/material-ui/7.2.0/components/slider.md): Range slider
+- [Autocomplete](https://llms.mui.com/material-ui/7.2.0/components/autocomplete.md): Combobox with suggestions
+
+### Data Display
+- [Typography](https://llms.mui.com/material-ui/7.2.0/components/typography.md): Text styles
+- [Table](https://llms.mui.com/material-ui/7.2.0/components/table.md): Data tables
+- [List](https://llms.mui.com/material-ui/7.2.0/components/lists.md): List items
+- [Card](https://llms.mui.com/material-ui/7.2.0/components/cards.md): Card layouts
+- [Avatar](https://llms.mui.com/material-ui/7.2.0/components/avatars.md): User avatars
+- [Badge](https://llms.mui.com/material-ui/7.2.0/components/badges.md): Notification badges
+- [Chip](https://llms.mui.com/material-ui/7.2.0/components/chips.md): Compact elements
+- [Tooltip](https://llms.mui.com/material-ui/7.2.0/components/tooltips.md): Hover information
+
+### Feedback
+- [Alert](https://llms.mui.com/material-ui/7.2.0/components/alert.md): Alert messages
+- [Dialog](https://llms.mui.com/material-ui/7.2.0/components/dialogs.md): Modal dialogs
+- [Snackbar](https://llms.mui.com/material-ui/7.2.0/components/snackbars.md): Toast notifications
+- [Progress](https://llms.mui.com/material-ui/7.2.0/components/progress.md): Loading indicators
+- [Skeleton](https://llms.mui.com/material-ui/7.2.0/components/skeleton.md): Loading placeholders
+
+### Navigation
+- [App Bar](https://llms.mui.com/material-ui/7.2.0/components/app-bar.md): Top navigation bar
+- [Drawer](https://llms.mui.com/material-ui/7.2.0/components/drawers.md): Side navigation
+- [Menu](https://llms.mui.com/material-ui/7.2.0/components/menus.md): Dropdown menus
+- [Tabs](https://llms.mui.com/material-ui/7.2.0/components/tabs.md): Tab navigation
+- [Breadcrumbs](https://llms.mui.com/material-ui/7.2.0/components/breadcrumbs.md): Navigation hierarchy
+- [Pagination](https://llms.mui.com/material-ui/7.2.0/components/pagination.md): Page navigation
+- [Stepper](https://llms.mui.com/material-ui/7.2.0/components/steppers.md): Step indicators
+
+### Surfaces
+- [Accordion](https://llms.mui.com/material-ui/7.2.0/components/accordion.md): Expandable panels
+- [Paper](https://llms.mui.com/material-ui/7.2.0/components/paper.md): Elevated surface
+
+### Utils
+- [Modal](https://llms.mui.com/material-ui/7.2.0/components/modal.md): Modal container
+- [Popover](https://llms.mui.com/material-ui/7.2.0/components/popover.md): Positioned overlays
+- [Popper](https://llms.mui.com/material-ui/7.2.0/components/popper.md): Positioning engine
+- [Transitions](https://llms.mui.com/material-ui/7.2.0/components/transitions.md): Animation components
+- [useMediaQuery](https://llms.mui.com/material-ui/7.2.0/components/use-media-query.md): Responsive hooks
+- [CSS Baseline](https://llms.mui.com/material-ui/7.2.0/components/css-baseline.md): CSS reset
+- [Icons](https://llms.mui.com/material-ui/7.2.0/components/icons.md): SVG and font icons
+- [Material Icons](https://llms.mui.com/material-ui/7.2.0/components/material-icons.md): @mui/icons-material
