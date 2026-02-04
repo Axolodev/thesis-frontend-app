@@ -56,6 +56,12 @@ export const palette = {
     '900': '#1f422f',
     '950': '#0a1610',
   },
+  neutral: {
+    main: '#F5F5F5',
+    light: '#FCFCFC',
+    dark: '#EEEEEE',
+    contrastText: '#9E9E9E',
+  },
 };
 
 const theme = createTheme({
@@ -65,7 +71,7 @@ const theme = createTheme({
     fontFamily: `Lato, sans-serif`,
     h1: {
       fontSize: 56,
-      lineHeight: 1.5,
+      lineHeight: 1.26,
     },
     h2: {
       fontSize: 48,
@@ -121,6 +127,9 @@ const theme = createTheme({
       },
     },
     MuiButton: {
+      defaultProps: {
+        disableElevation: true,
+      },
       styleOverrides: {
         root: {
           fontFamily: `Inter, sans-serif`,
@@ -160,6 +169,14 @@ const theme = createTheme({
 export default theme;
 
 declare module '@mui/material/styles' {
+  interface Palette {
+    neutral: Palette['primary'];
+  }
+
+  interface PaletteOptions {
+    neutral?: PaletteOptions['primary'];
+  }
+
   interface TypographyVariants {
     title1: React.CSSProperties;
     title2: React.CSSProperties;
@@ -180,5 +197,12 @@ declare module '@mui/material/Typography' {
     title1: true;
     title2: true;
     body: true;
+  }
+}
+
+// Allow neutral color on Buttons
+declare module '@mui/material/Button' {
+  interface ButtonPropsColorOverrides {
+    neutral: true;
   }
 }
