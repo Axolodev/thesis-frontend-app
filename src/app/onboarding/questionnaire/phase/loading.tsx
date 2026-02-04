@@ -22,7 +22,12 @@ const Loading = () => {
       <Box mx={'auto'} width="100%" maxWidth={540}>
         <ProgressBarSkeleton />
       </Box>
-      <Box height={'1px'} maxWidth="626px" width="100%" bgcolor={'grey.200'} />
+      <Box
+        height={'1px'}
+        maxWidth="626px"
+        width="100%"
+        bgcolor={'greyscale.200'}
+      />
 
       <Box display="flex" flexDirection="column" gap={3} width="100%">
         <SelectionQuestionSkeleton />

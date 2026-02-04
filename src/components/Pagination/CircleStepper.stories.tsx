@@ -3,7 +3,7 @@ import { Meta, StoryObj } from '@storybook/nextjs-vite';
 import CircleStepper from './CircleStepper';
 
 const meta = {
-  title: 'Pagination/Circle Stepper Pagination',
+  title: 'Components/Pagination/Circle Stepper Pagination',
   component: CircleStepper,
   tags: ['autodocs'],
   argTypes: {

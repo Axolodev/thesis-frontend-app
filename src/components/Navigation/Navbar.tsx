@@ -1,16 +1,15 @@
 import { Box } from '@mui/material';
 
 import Logo from '../Basic/Logo';
-import AccountMenu from './AccountMenu';
 
-const Navbar = () => {
+const Navbar = ({ children }: React.PropsWithChildren) => {
   return (
     <Box
       display="flex"
       alignItems="center"
       justifyContent="center"
       border="1px solid"
-      borderColor="grey.200"
+      borderColor="greyscale.200"
       py={{ xs: 1, sm: 1.5 }}
       minHeight={64}
     >
@@ -24,7 +23,7 @@ const Navbar = () => {
       >
         <Logo />
         <Box display="flex" alignItems="center">
-          <AccountMenu />
+          {children}
         </Box>
       </Box>
     </Box>

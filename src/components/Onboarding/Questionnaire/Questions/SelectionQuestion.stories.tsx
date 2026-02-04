@@ -5,7 +5,7 @@ import selectionQuestionOptions from '@/lib/testContent/selectionQuestionOptions
 import SelectionQuestion from './SelectionQuestion';
 
 const meta = {
-  title: 'Onboarding/Questionnaire/Selection Question',
+  title: 'Pages/Onboarding/Questionnaire/Selection Question',
   component: SelectionQuestion,
   decorators: [
     (Story) => (
