@@ -1,0 +1,47 @@
+# Patch-Frontend LLMs Documentation Index
+
+> This file aggregates llms.txt references for all major dependencies used in this project.
+> For AI assistants: Use these resources to provide accurate, up-to-date guidance.
+
+## Local Documentation (Downloaded)
+
+These llms.txt files are available locally in the `ai-docs/` folder:
+
+- [Next.js](./nextjs/llms.txt) - React framework with App Router
+- [React](./react/llms.txt) - UI library (v19)
+- [MUI (Material UI) v7](./mui/llms.txt) - Component library
+- [Prettier](./prettier/llms.txt) - Code formatting
+
+## Remote Documentation (No llms.txt available)
+
+These libraries don't have official llms.txt files yet. Use their standard documentation:
+
+### Data Fetching & State
+- [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview) - Server state management
+- [OpenAPI Fetch](https://openapi-ts.dev/openapi-fetch/) - Type-safe API client
+
+### Internationalization
+- [next-intl](https://next-intl.dev/docs/getting-started) - i18n for Next.js
+
+### Forms & Validation
+- [React Hook Form](https://react-hook-form.com/get-started) - Form management
+- [Yup](https://github.com/jquense/yup#readme) - Schema validation
+
+### Charts & Visualization
+- [Recharts](https://recharts.org/en-US/api) - Charting library
+
+### Testing
+- [Jest](https://jestjs.io/docs/getting-started) - Test runner
+- [Testing Library](https://testing-library.com/docs/) - DOM testing utilities
+- [Storybook](https://storybook.js.org/docs) - Component development
+
+### Icons
+- [Lucide React](https://lucide.dev/guide/packages/lucide-react) - Icon library
+
+### Development Tools
+- [TypeScript](https://www.typescriptlang.org/docs/) - Type safety
+- [ESLint](https://eslint.org/docs/latest/) - Linting
+
+## Project-Specific Documentation
+
+- [Copilot Instructions](/.github/copilot-instructions.md) - Project conventions and patterns

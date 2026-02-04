@@ -15,6 +15,7 @@
     "storybook": "storybook dev -p 6006 --ci",
     "build-storybook": "storybook build",
     "get-translations": "tsx utils/getTranslations.ts",
+    "generate:llms-txt": "tsx utils/generateLLMsConfig.ts",
     "generate:api-schema": "openapi-typescript https://patch-backend-i898.onrender.com/api-json -o ./src/api/schemas/patch-backend.d.ts"
   },
   "dependencies": {
