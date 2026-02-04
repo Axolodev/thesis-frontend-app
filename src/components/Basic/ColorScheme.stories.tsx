@@ -57,7 +57,7 @@ const ColorSwatch = ({
 };
 
 const meta = {
-  title: 'Components/Basics/Color Scheme',
+  title: 'Basics/Color Scheme',
   component: ColorSwatch,
   argTypes: {
     title: {

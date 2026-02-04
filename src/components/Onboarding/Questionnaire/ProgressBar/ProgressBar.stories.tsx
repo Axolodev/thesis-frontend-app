@@ -4,7 +4,7 @@ import ProgressBarLayout from '.';
 import ProgressBarSkeleton from './Skeleton';
 
 const meta = {
-  title: 'Pages/Onboarding/Questionnaire/Progress Bar',
+  title: 'Onboarding/Questionnaire/Progress Bar',
   component: ProgressBarLayout,
   decorators: [
     (Story) => (

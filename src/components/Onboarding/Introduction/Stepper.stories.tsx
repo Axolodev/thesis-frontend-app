@@ -3,7 +3,7 @@ import { Meta, StoryObj } from '@storybook/nextjs-vite';
 import Stepper from './Stepper';
 
 const meta = {
-  title: 'Pages/Onboarding/Welcome/Steps',
+  title: 'Onboarding/Welcome/Steps',
   component: Stepper,
 } satisfies Meta<typeof Stepper>;
 

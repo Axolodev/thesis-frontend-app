@@ -22,7 +22,7 @@ const PhasesGridTest = () => {
 };
 
 const meta = {
-  title: 'Pages/Onboarding/Questionnaire/Phases Grid',
+  title: 'Onboarding/Questionnaire/Phases Grid',
   component: PhasesGridTest,
   tags: ['autodocs'],
   decorators: [

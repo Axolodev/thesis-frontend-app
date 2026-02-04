@@ -13,7 +13,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: read #This is required for actions/checkout
 
     steps:
       - uses: actions/checkout@v4
@@ -23,11 +23,16 @@ jobs:
         with:
           node-version: '22.x'
 
-      - name: npm install and build
+      - name: npm install, build, and test
         run: |
-          npm ci
+          npm install
           npm run lint
           npm run build
+          npm run test
+
+      - name: Copy static files
+        run: |
+          cp -R ./.next/static ./.next/standalone/.next/static
 
       - name: Zip artifact for deployment
         run: zip release.zip ./* -r
@@ -39,33 +44,15 @@ jobs:
           path: ./.next/standalone
           include-hidden-files: true
 
-  test:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Node.js version
-        uses: actions/setup-node@v3
-        with:
-          node-version: '22.x'
-
-      - name: npm install and test
-        run: |
-          npm ci
-          npm run test
-
   deploy:
     runs-on: ubuntu-latest
-    needs: [build, test]
+    needs: build
     environment:
       name: 'Production'
       url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
     permissions:
-      id-token: write
-      contents: read
+      id-token: write #This is required for requesting the JWT
+      contents: read #This is required for actions/checkout
 
     steps:
       - name: Download artifact from build job
