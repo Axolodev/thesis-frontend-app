@@ -62,4 +62,4 @@ USER storybook
 EXPOSE 9000
 
 # Start serve on port 9000
-CMD ["serve", "-s", "storybook-static", "-l", "9000"]
+CMD ["serve", "storybook-static", "-l", "9000"]
