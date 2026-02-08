@@ -1,4 +1,4 @@
-# =============================================================================
+git# =============================================================================
 # Dockerfile for Storybook (Static Build)
 # Optimized for Coolify deployment - serves Storybook as a static site
 # =============================================================================
@@ -48,8 +48,8 @@ COPY --from=builder /app/storybook-static /usr/share/nginx/html
 
 # Copy nginx configuration for SPA routing
 RUN echo 'server { \
-    listen 80; \
-    listen [::]:80; \
+    listen 9000; \
+    listen [::]:9000; \
     server_name localhost; \
     root /usr/share/nginx/html; \
     index index.html; \
@@ -62,8 +62,8 @@ RUN echo 'server { \
     } \
 }' > /etc/nginx/conf.d/default.conf
 
-# Expose port 80
-EXPOSE 80
+# Expose port 9000
+EXPOSE 9000
 
 # Start nginx
 CMD ["nginx", "-g", "daemon off;"]
