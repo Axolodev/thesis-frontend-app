@@ -18,6 +18,7 @@ const eslintConfig = [
       'build/**',
       'next-env.d.ts',
       'coverage/**',
+      'storybook-static/**',
     ],
   },
   ...compat.extends('next/core-web-vitals', 'next/typescript'),
