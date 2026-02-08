@@ -19,11 +19,6 @@ coverage
 __tests__
 __mocks__
 
-# Development
-.storybook
-*.stories.tsx
-*.stories.ts
-
 # IDE and Editor
 .vscode
 .idea
