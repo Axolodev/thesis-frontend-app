@@ -1,0 +1,7 @@
+{
+  "AWAITING_ADMIN_APPROVAL": "Awaiting admin approval",
+  "EMAIL_NOT_VERIFIED": "User email hasn't been verified",
+  "INVALID_CREDENTIALS": "Email or password are not valid",
+  "USER_REGISTRATION_REJECTED": "User registration rejected by admin",
+  "UNEXPECTED_ERROR": "An unexpected error occurred. Please try again later."
+}

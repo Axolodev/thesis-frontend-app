@@ -1,61 +1,46 @@
 {
-  "dashboard": {
-    "title": "Geschäftsübersicht",
-    "statusBadge": "Digitaler Geselle",
-    "performanceTitle": "Leistung",
-    "currentLevel": {
-      "title": "Aktuelles Level",
-      "description": "Großartiger Fortschritt! Sie sind nur noch einen Schritt vom Meister-Level entfernt.",
-      "currentLevelName": "Geselle",
-      "progressLabel": "Fortschritt zum Meister:",
-      "levelDescription": "Gesellen-Unternehmen haben strukturierte Prozesse, aber begrenzte Automatisierung.",
-      "ctaButton": "Jetzt verbessern"
+  "auth": {
+    "errors": {
+      "invalidCredentials": "Ungültige E-Mail oder Passwort. Bitte versuchen Sie es erneut.",
+      "registrationFailed": "Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut.",
+      "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut."
     },
-    "progressRadar": {
-      "title": "Fortschritts-Radar"
+    "form": {
+      "emailLabel": "E-Mail-Adresse",
+      "emailPlaceholder": "ihre@email.com...",
+      "passwordLabel": "Passwort",
+      "passwordPlaceholderCreate": "Passwort erstellen...",
+      "passwordPlaceholderEnter": "Passwort eingeben..."
     },
-    "keyInsight": {
-      "header": "Wichtige Erkenntnis"
+    "login": {
+      "leftPanelTitle": "Willkommen[br]zurück bei[br]Patch.",
+      "noAccount": "Noch kein Konto?",
+      "signUpLink": "Registrieren",
+      "submitButton": "Anmelden",
+      "subtitle": "Geben Sie Ihre Anmeldedaten ein, um auf Ihr Konto zuzugreifen",
+      "title": "In Ihr Konto einloggen"
     },
-    "keyInsights": {
-      "viewDetails": "Details anzeigen",
-      "billing": {
-        "title": "Abrechnung ist Ihre größte Wachstumschance",
-        "description": "Die Automatisierung von Rechnungsstellung und Zahlungsverfolgung könnte Ihnen <bold>6-8 Stunden pro Monat</bold> sparen und verspätete Zahlungen reduzieren.",
-        "primaryAction": "Abrechnung verbessern"
+    "roleSelector": {
+      "consultant": "Berater",
+      "craftsman": "Handwerker",
+      "label": "Ich bin:"
+    },
+    "signup": {
+      "alreadyHaveAccount": "Bereits ein Konto?",
+      "confirmation": {
+        "description": "Wir haben eine Bestätigungs-E-Mail an {email} gesendet. Bitte klicken Sie auf den Link, um Ihr Konto zu verifizieren.",
+        "goToLogin": "Zur Anmeldeseite",
+        "hint": "Keine E-Mail erhalten? Überprüfen Sie Ihren Spam-Ordner.",
+        "title": "Überprüfen Sie Ihren Posteingang!"
       },
-      "aftercare": {
-        "title": "Nachbetreuung ist noch unterentwickelt",
-        "description": "Einfache Nachfassaktionen nach einem Auftrag könnten <bold>wiederkehrende Kunden</bold> und Empfehlungen erhöhen.",
-        "primaryAction": "Nachbetreuung stärken"
-      }
+      "leftPanelTitle": "Treten Sie[br]Patch bei[br]und starten Sie[br]Ihre digitale[br]Bewertung.",
+      "signInLink": "Anmelden",
+      "submitButton": "Registrieren",
+      "subtitle": "Registrieren Sie sich, um Ihren Fortschritt bei der digitalen Bewertung zu speichern",
+      "title": "Konto erstellen"
     },
-    "impact": {
-      "header": "Auswirkungen",
-      "period": "Letzte 7 Tage",
-      "title": "Sehen Sie die Auswirkungen Ihres Fortschritts",
-      "timeSaved": "Potenzielle Zeitersparnis pro Woche: 2 Stunden",
-      "reducedWork": "Weniger manuelle Arbeit bei der Abrechnung",
-      "improvedResponse": "Verbesserte Kundenreaktionszeit"
-    },
-    "quickActions": {
-      "title": "Schnellaktionen",
-      "retakeQuestionnaire": "Fragebogen wiederholen",
-      "downloadReport": "Bericht herunterladen",
-      "shareResults": "Ergebnisse teilen"
-    },
-    "upcomingTasks": {
-      "title": "Anstehende Aufgaben",
-      "tasks": {
-        "completePlanning": {
-          "title": "Planung & Logistik abschließen",
-          "subtitle": "Steigern Sie Ihre Punktzahl um 15%"
-        },
-        "levelUp": {
-          "title": "Aufstiegsmöglichkeit",
-          "subtitle": "35% zum digitalen Meister"
-        }
-      }
+    "social": {
+      "dividerText": "Oder fortfahren mit"
     }
   },
   "assessment": {
@@ -87,6 +72,65 @@
       },
       "subtitle": "Verfolgen Sie Ihren Fortschritt in allen Betriebsbereichen",
       "title": "Digitalisierungs-Fortschritt"
+    }
+  },
+  "dashboard": {
+    "currentLevel": {
+      "ctaButton": "Jetzt verbessern",
+      "currentLevelName": "Geselle",
+      "description": "Großartiger Fortschritt! Sie sind nur noch einen Schritt vom Meister-Level entfernt.",
+      "levelDescription": "Gesellen-Unternehmen haben strukturierte Prozesse, aber begrenzte Automatisierung.",
+      "progressLabel": "Fortschritt zum Meister:",
+      "title": "Aktuelles Level"
+    },
+    "impact": {
+      "header": "Auswirkungen",
+      "improvedResponse": "Verbesserte Kundenreaktionszeit",
+      "period": "Letzte 7 Tage",
+      "reducedWork": "Weniger manuelle Arbeit bei der Abrechnung",
+      "timeSaved": "Potenzielle Zeitersparnis pro Woche: 2 Stunden",
+      "title": "Sehen Sie die Auswirkungen Ihres Fortschritts"
+    },
+    "keyInsight": {
+      "header": "Wichtige Erkenntnis"
+    },
+    "keyInsights": {
+      "aftercare": {
+        "description": "Einfache Nachfassaktionen nach einem Auftrag könnten <bold>wiederkehrende Kunden</bold> und Empfehlungen erhöhen.",
+        "primaryAction": "Nachbetreuung stärken",
+        "title": "Nachbetreuung ist noch unterentwickelt"
+      },
+      "billing": {
+        "description": "Die Automatisierung von Rechnungsstellung und Zahlungsverfolgung könnte Ihnen <bold>6-8 Stunden pro Monat</bold> sparen und verspätete Zahlungen reduzieren.",
+        "primaryAction": "Abrechnung verbessern",
+        "title": "Abrechnung ist Ihre größte Wachstumschance"
+      },
+      "viewDetails": "Details anzeigen"
+    },
+    "performanceTitle": "Leistung",
+    "progressRadar": {
+      "title": "Fortschritts-Radar"
+    },
+    "quickActions": {
+      "downloadReport": "Bericht herunterladen",
+      "retakeQuestionnaire": "Fragebogen wiederholen",
+      "shareResults": "Ergebnisse teilen",
+      "title": "Schnellaktionen"
+    },
+    "statusBadge": "Digitaler Geselle",
+    "title": "Geschäftsübersicht",
+    "upcomingTasks": {
+      "tasks": {
+        "completePlanning": {
+          "subtitle": "Steigern Sie Ihre Punktzahl um 15%",
+          "title": "Planung & Logistik abschließen"
+        },
+        "levelUp": {
+          "subtitle": "35% zum digitalen Meister",
+          "title": "Aufstiegsmöglichkeit"
+        }
+      },
+      "title": "Anstehende Aufgaben"
     }
   },
   "homepage": {
@@ -279,63 +323,75 @@
   },
   "settings": {
     "deleteAccount": {
-      "title": "Konto löschen",
       "description": "Löschen Sie Ihr Konto und alle zugehörigen Daten dauerhaft. Diese Aktion kann nicht rückgängig gemacht werden.",
       "modal": {
-        "title": "Wollen Sie Ihr Konto löschen?",
+        "confirmButton": "Löschen",
         "description": "Sind Sie sicher, dass Sie Ihr Konto löschen möchten? Diese Aktion wird Ihre Daten dauerhaft löschen.",
-        "confirmButton": "Löschen"
-      }
+        "title": "Wollen Sie Ihr Konto löschen?"
+      },
+      "title": "Konto löschen"
     },
-    "security": {
-      "title": "Sicherheit",
-      "password": {
-        "title": "Passwort ändern",
-        "currentPassword": "Aktuelles Passwort",
-        "currentPasswordPlaceholder": "Geben Sie Ihr aktuelles Passwort ein",
-        "newPassword": "Neues Passwort",
-        "newPasswordPlaceholder": "Geben Sie Ihr neues Passwort ein",
-        "confirmNewPassword": "Neues Passwort bestätigen",
-        "confirmNewPasswordPlaceholder": "Geben Sie Ihr neues Passwort erneut ein",
-        "button": "Neues Passwort speichern",
-        "successMessage": "Ihr Passwort wurde erfolgreich aktualisiert.",
-        "errorMessage": "Beim Aktualisieren Ihres Passworts ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
-      }
-    },
+    "description": "Verwalten Sie Ihre persönlichen Informationen und Kontoeinstellungen",
     "preferences": {
-      "title": "Einstellungen",
       "languageAndRegion": {
-        "title": "Sprache & Region",
         "languageSwitcher": {
           "label": "Sprache"
         },
         "timezoneSwitcher": {
           "label": "Zeitzone"
-        }
-      }
+        },
+        "title": "Sprache & Region"
+      },
+      "title": "Einstellungen"
     },
     "profile": {
-      "title": "Profil",
-      "firstName": "Vorname",
-      "lastName": "Nachname",
-      "email": "E-Mail-Adresse",
-      "phoneNumber": "Telefonnummer",
       "businessName": "Firmenname",
-      "industry": "Branche",
-      "successMessage": "Ihr Profil wurde erfolgreich aktualisiert.",
+      "changeProfilePhoto": "Profilfoto ändern",
+      "email": "E-Mail-Adresse",
       "errorMessage": "Beim Aktualisieren Ihres Profils ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
-      "changeProfilePhoto": "Profilfoto ändern"
+      "firstName": "Vorname",
+      "industry": "Branche",
+      "lastName": "Nachname",
+      "phoneNumber": "Telefonnummer",
+      "successMessage": "Ihr Profil wurde erfolgreich aktualisiert.",
+      "title": "Profil"
     },
-    "title": "Profil Einstellungen",
-    "description": "Verwalten Sie Ihre persönlichen Informationen und Kontoeinstellungen"
+    "security": {
+      "password": {
+        "button": "Neues Passwort speichern",
+        "confirmNewPassword": "Neues Passwort bestätigen",
+        "confirmNewPasswordPlaceholder": "Geben Sie Ihr neues Passwort erneut ein",
+        "currentPassword": "Aktuelles Passwort",
+        "currentPasswordPlaceholder": "Geben Sie Ihr aktuelles Passwort ein",
+        "errorMessage": "Beim Aktualisieren Ihres Passworts ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+        "newPassword": "Neues Passwort",
+        "newPasswordPlaceholder": "Geben Sie Ihr neues Passwort ein",
+        "successMessage": "Ihr Passwort wurde erfolgreich aktualisiert.",
+        "title": "Passwort ändern"
+      },
+      "title": "Sicherheit"
+    },
+    "title": "Profil Einstellungen"
   },
   "ui": {
     "button": {
+      "accept": "Akzeptieren",
       "back": "Zurück",
-      "next": "Weiter",
       "cancel": "Abbrechen",
-      "submit": "Absenden",
-      "accept": "Akzeptieren"
+      "next": "Weiter",
+      "submit": "Absenden"
+    },
+    "input": {
+      "passwordField": {
+        "hidePassword": "Passwort verbergen",
+        "showPassword": "Passwort anzeigen"
+      },
+      "validation": {
+        "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+        "passwordMinLength": "Das Passwort muss mindestens {length} Zeichen lang sein",
+        "passwordsMustMatch": "Die Passwörter müssen übereinstimmen",
+        "required": "Dieses Feld ist erforderlich"
+      }
     },
     "navigation": {
       "assessment": "Bewertung",
@@ -355,25 +411,14 @@
     "search": {
       "placeholder": "Suchen..."
     },
-    "input": {
-      "passwordField": {
-        "showPassword": "Passwort anzeigen",
-        "hidePassword": "Passwort verbergen"
-      },
-      "validation": {
-        "required": "Dieses Feld ist erforderlich",
-        "passwordMinLength": "Das Passwort muss mindestens {length} Zeichen lang sein",
-        "passwordsMustMatch": "Die Passwörter müssen übereinstimmen"
-      }
-    },
     "userLevels": {
       "beginner": "Lehrling",
       "intermediate": "Geselle",
       "master": "Meister"
     },
     "userRole": {
-      "consultant": "Berater",
-      "businessOwner": "KMU-Inhaber"
+      "businessOwner": "KMU-Inhaber",
+      "consultant": "Berater"
     }
   }
 }

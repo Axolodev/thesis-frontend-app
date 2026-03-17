@@ -7,6 +7,7 @@ import { getTranslations } from 'next-intl/server';
 import { Inter, Lato } from 'next/font/google';
 
 import ReactQueryProvider from '@/components/Providers/ReactQueryProvider';
+import SessionProvider from '@/components/Providers/SessionProvider';
 import theme from '@/theme';
 
 const latoBase = Lato({
@@ -45,11 +46,13 @@ export default async function RootLayout({
         <AppRouterCacheProvider>
           <CssBaseline />
 
-          <ReactQueryProvider>
-            <NextIntlClientProvider>
-              <ThemeProvider theme={theme}>{children}</ThemeProvider>
-            </NextIntlClientProvider>
-          </ReactQueryProvider>
+          <SessionProvider>
+            <ReactQueryProvider>
+              <NextIntlClientProvider>
+                <ThemeProvider theme={theme}>{children}</ThemeProvider>
+              </NextIntlClientProvider>
+            </ReactQueryProvider>
+          </SessionProvider>
         </AppRouterCacheProvider>
       </body>
     </html>

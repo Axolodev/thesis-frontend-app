@@ -1,0 +1,7 @@
+{
+  "AWAITING_ADMIN_APPROVAL": "Wartet auf Administratorgenehmigung",
+  "EMAIL_NOT_VERIFIED": "E-Mail des Benutzers wurde nicht verifiziert",
+  "INVALID_CREDENTIALS": "Email oder Passwort sind ungültig",
+  "USER_REGISTRATION_REJECTED": "Benutzerregistrierung abgelehnt durch Administrator",
+  "UNEXPECTED_ERROR": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es später erneut."
+}

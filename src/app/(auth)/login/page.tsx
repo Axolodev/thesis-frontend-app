@@ -1,77 +1,33 @@
-'use client';
+import { redirect } from 'next/navigation';
 
-import { Box, Button, Paper, TextField, Typography } from '@mui/material';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import LoginForm from '@/components/Auth/LoginForm';
+import { getAuthSession, getLoginRedirectionPath } from '@/lib/auth';
 
-import Logo from '@/components/Basic/Logo';
+interface LoginPageProps {
+  searchParams: Promise<{ callbackUrl?: string }>;
+}
 
-const LoginPage = () => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const router = useRouter();
+const LoginPage = async ({ searchParams }: LoginPageProps) => {
+  const session = await getAuthSession();
+  const { callbackUrl } = await searchParams;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // TODO: handle login logic
-    router.push('/onboarding/welcome');
-  };
+  // Only allow internal paths as callback URLs (must start with a single '/')
+  const safeCallbackUrl =
+    typeof callbackUrl === 'string' &&
+    callbackUrl.startsWith('/') &&
+    !callbackUrl.startsWith('//')
+      ? callbackUrl
+      : undefined;
 
-  return (
-    <Box
-      minHeight="100vh"
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
-      bgcolor="background.default"
-    >
-      <Paper elevation={3} sx={{ p: 4, minWidth: 340, maxWidth: 400 }}>
-        <Box display="flex" flexDirection="column" alignItems="center" mb={2}>
-          <Logo />
-          <Typography variant="h5" fontWeight="bold" mb={1}>
-            Login
-          </Typography>
+  // Redirect authenticated users away from login page
+  if (session) {
+    const redirectPath = getLoginRedirectionPath(session, safeCallbackUrl);
+    redirect(redirectPath);
+  }
 
-          <Typography variant="body2" color="textSecondary" align="center">
-            This is just a visual for testing purposes. There&apos;s no real
-            authentication yet nor is this the final design.
-          </Typography>
-        </Box>
-        <form onSubmit={handleSubmit}>
-          <TextField
-            label="E-Mail"
-            type="email"
-            name="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            fullWidth
-            margin="normal"
-            required
-            autoFocus
-          />
-          <TextField
-            label="Passwort"
-            type="password"
-            name="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            fullWidth
-            margin="normal"
-            required
-          />
-          <Button
-            type="submit"
-            variant="contained"
-            color="primary"
-            fullWidth
-            sx={{ mt: 2 }}
-          >
-            Login
-          </Button>
-        </form>
-      </Paper>
-    </Box>
-  );
+  // For unauthenticated users, default to dashboard after login
+  const defaultRedirectPath = safeCallbackUrl || '/dashboard';
+  return <LoginForm redirectPath={defaultRedirectPath} />;
 };
 
 export default LoginPage;

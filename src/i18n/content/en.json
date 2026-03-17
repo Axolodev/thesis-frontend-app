@@ -1,61 +1,46 @@
 {
-  "dashboard": {
-    "title": "Business Overview",
-    "statusBadge": "Digital Journeyist",
-    "performanceTitle": "Performance",
-    "currentLevel": {
-      "title": "Current Level",
-      "description": "Great progress! You're only one step away from reaching Master level.",
-      "currentLevelName": "Journeyist",
-      "progressLabel": "Progress to Master:",
-      "levelDescription": "Journeyist businesses have structured processes but limited automation.",
-      "ctaButton": "Start improving"
+  "auth": {
+    "errors": {
+      "invalidCredentials": "Invalid email or password. Please try again.",
+      "registrationFailed": "Registration failed. Please try again.",
+      "unexpectedError": "An unexpected error occurred. Please try again."
     },
-    "progressRadar": {
-      "title": "Progress Radar"
+    "form": {
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "your@email.com...",
+      "passwordLabel": "Password",
+      "passwordPlaceholderCreate": "Create a password...",
+      "passwordPlaceholderEnter": "Enter your password..."
     },
-    "keyInsight": {
-      "header": "Key Insight"
+    "login": {
+      "leftPanelTitle": "Welcome[br]back to[br]Patch.",
+      "noAccount": "Don't have an account?",
+      "signUpLink": "Sign up",
+      "submitButton": "Sign in",
+      "subtitle": "Enter your credentials to access your account",
+      "title": "Sign in to your account"
     },
-    "keyInsights": {
-      "viewDetails": "View details",
-      "billing": {
-        "title": "Billing is your biggest growth opportunity",
-        "description": "Automating invoicing and payment tracking could save you <bold>6-8 hours per month</bold> and reduce late payments.",
-        "primaryAction": "Improve billing"
+    "roleSelector": {
+      "consultant": "Consultant",
+      "craftsman": "Craftsman",
+      "label": "I am a:"
+    },
+    "signup": {
+      "alreadyHaveAccount": "Already have an account?",
+      "confirmation": {
+        "description": "We've sent a confirmation email to {email}. Please click the link to verify your account.",
+        "goToLogin": "Go to log in screen",
+        "hint": "Didn't receive the email? Check your spam folder.",
+        "title": "Check your inbox!"
       },
-      "aftercare": {
-        "title": "Aftercare is yet underdeveloped",
-        "description": "Simple follow-ups after doing a job could increase <bold>repeat customers</bold> and referrals.",
-        "primaryAction": "Strengthen aftercare"
-      }
+      "leftPanelTitle": "Join[br]Patch[br]to start[br]your digital[br]assessment.",
+      "signInLink": "Sign in",
+      "submitButton": "Sign up",
+      "subtitle": "Sign-up to save your digital assessment progress",
+      "title": "Create your account"
     },
-    "impact": {
-      "header": "Impact",
-      "period": "Last 7 days",
-      "title": "See the impact of your progress",
-      "timeSaved": "Potential time saved per week: 2 hours",
-      "reducedWork": "Reduced manual work in Billing",
-      "improvedResponse": "Improved customer response time"
-    },
-    "quickActions": {
-      "title": "Quick Actions",
-      "retakeQuestionnaire": "Retake questionnaire",
-      "downloadReport": "Download Report",
-      "shareResults": "Share Results"
-    },
-    "upcomingTasks": {
-      "title": "Upcoming Tasks",
-      "tasks": {
-        "completePlanning": {
-          "title": "Complete Planning & Logistics",
-          "subtitle": "Boost your score by 15%"
-        },
-        "levelUp": {
-          "title": "Level up opportunity",
-          "subtitle": "35% to Digital Master"
-        }
-      }
+    "social": {
+      "dividerText": "Or continue with"
     }
   },
   "assessment": {
@@ -87,6 +72,65 @@
       },
       "subtitle": "Track your progress across all operational areas",
       "title": "Digital Maturity Assessment"
+    }
+  },
+  "dashboard": {
+    "currentLevel": {
+      "ctaButton": "Start improving",
+      "currentLevelName": "Journeyist",
+      "description": "Great progress! You're only one step away from reaching Master level.",
+      "levelDescription": "Journeyist businesses have structured processes but limited automation.",
+      "progressLabel": "Progress to Master:",
+      "title": "Current Level"
+    },
+    "impact": {
+      "header": "Impact",
+      "improvedResponse": "Improved customer response time",
+      "period": "Last 7 days",
+      "reducedWork": "Reduced manual work in Billing",
+      "timeSaved": "Potential time saved per week: 2 hours",
+      "title": "See the impact of your progress"
+    },
+    "keyInsight": {
+      "header": "Key Insight"
+    },
+    "keyInsights": {
+      "aftercare": {
+        "description": "Simple follow-ups after doing a job could increase <bold>repeat customers</bold> and referrals.",
+        "primaryAction": "Strengthen aftercare",
+        "title": "Aftercare is yet underdeveloped"
+      },
+      "billing": {
+        "description": "Automating invoicing and payment tracking could save you <bold>6-8 hours per month</bold> and reduce late payments.",
+        "primaryAction": "Improve billing",
+        "title": "Billing is your biggest growth opportunity"
+      },
+      "viewDetails": "View details"
+    },
+    "performanceTitle": "Performance",
+    "progressRadar": {
+      "title": "Progress Radar"
+    },
+    "quickActions": {
+      "downloadReport": "Download Report",
+      "retakeQuestionnaire": "Retake questionnaire",
+      "shareResults": "Share Results",
+      "title": "Quick Actions"
+    },
+    "statusBadge": "Digital Journeyist",
+    "title": "Business Overview",
+    "upcomingTasks": {
+      "tasks": {
+        "completePlanning": {
+          "subtitle": "Boost your score by 15%",
+          "title": "Complete Planning & Logistics"
+        },
+        "levelUp": {
+          "subtitle": "35% to Digital Master",
+          "title": "Level up opportunity"
+        }
+      },
+      "title": "Upcoming Tasks"
     }
   },
   "homepage": {
@@ -279,63 +323,75 @@
   },
   "settings": {
     "deleteAccount": {
-      "title": "Delete Account",
       "description": "Permanently delete your account and all associated data. This action cannot be undone.",
       "modal": {
-        "title": "Delete Account?",
+        "confirmButton": "Delete",
         "description": "Are you sure you want to delete your account? This action will permanently delete your data.",
-        "confirmButton": "Delete"
-      }
+        "title": "Delete Account?"
+      },
+      "title": "Delete Account"
     },
-    "security": {
-      "title": "Security",
-      "password": {
-        "title": "Change Password",
-        "currentPassword": "Current Password",
-        "currentPasswordPlaceholder": "Enter your current password",
-        "newPassword": "New Password",
-        "newPasswordPlaceholder": "Enter your new password",
-        "confirmNewPassword": "Confirm New Password",
-        "confirmNewPasswordPlaceholder": "Re-enter your new password",
-        "button": "Save new password",
-        "successMessage": "Your password has been successfully updated.",
-        "errorMessage": "There was an error updating your password. Please try again."
-      }
-    },
+    "description": "Manage your personal information and account preferences",
     "preferences": {
-      "title": "Preferences",
       "languageAndRegion": {
-        "title": "Language & Region",
         "languageSwitcher": {
           "label": "Language"
         },
         "timezoneSwitcher": {
           "label": "Timezone"
-        }
-      }
+        },
+        "title": "Language & Region"
+      },
+      "title": "Preferences"
     },
     "profile": {
-      "title": "Profile",
-      "firstName": "First Name",
-      "lastName": "Last Name",
-      "email": "Email Address",
-      "phoneNumber": "Phone Number",
       "businessName": "Business Name",
-      "industry": "Industry",
-      "successMessage": "Your profile has been successfully updated.",
+      "changeProfilePhoto": "Change Profile Photo",
+      "email": "Email Address",
       "errorMessage": "There was an error updating your profile. Please try again.",
-      "changeProfilePhoto": "Change Profile Photo"
+      "firstName": "First Name",
+      "industry": "Industry",
+      "lastName": "Last Name",
+      "phoneNumber": "Phone Number",
+      "successMessage": "Your profile has been successfully updated.",
+      "title": "Profile"
     },
-    "title": "Profile Settings",
-    "description": "Manage your personal information and account preferences"
+    "security": {
+      "password": {
+        "button": "Save new password",
+        "confirmNewPassword": "Confirm New Password",
+        "confirmNewPasswordPlaceholder": "Re-enter your new password",
+        "currentPassword": "Current Password",
+        "currentPasswordPlaceholder": "Enter your current password",
+        "errorMessage": "There was an error updating your password. Please try again.",
+        "newPassword": "New Password",
+        "newPasswordPlaceholder": "Enter your new password",
+        "successMessage": "Your password has been successfully updated.",
+        "title": "Change Password"
+      },
+      "title": "Security"
+    },
+    "title": "Profile Settings"
   },
   "ui": {
     "button": {
+      "accept": "Accept",
       "back": "Back",
-      "next": "Next",
       "cancel": "Cancel",
-      "submit": "Submit",
-      "accept": "Accept"
+      "next": "Next",
+      "submit": "Submit"
+    },
+    "input": {
+      "passwordField": {
+        "hidePassword": "Hide Password",
+        "showPassword": "Show Password"
+      },
+      "validation": {
+        "invalidEmail": "Please enter a valid email address",
+        "passwordMinLength": "Password must be at least {length} characters",
+        "passwordsMustMatch": "Passwords must match",
+        "required": "This field is required"
+      }
     },
     "navigation": {
       "assessment": "Assessment",
@@ -355,25 +411,14 @@
     "search": {
       "placeholder": "Search..."
     },
-    "input": {
-      "passwordField": {
-        "showPassword": "Show Password",
-        "hidePassword": "Hide Password"
-      },
-      "validation": {
-        "required": "This field is required",
-        "passwordMinLength": "Password must be at least {length} characters",
-        "passwordsMustMatch": "Passwords must match"
-      }
-    },
     "userLevels": {
       "beginner": "Apprentice",
       "intermediate": "Journeyist",
       "master": "Master"
     },
     "userRole": {
-      "consultant": "Consultant",
-      "businessOwner": "SME Owner"
+      "businessOwner": "SME Owner",
+      "consultant": "Consultant"
     }
   }
 }

@@ -164,6 +164,146 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/auth/google': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Initiate Google OAuth login
+     * @description Redirects user to Google login page. Pass the selected role (consultant/craftsman) as a query parameter.
+     */
+    get: operations['AuthController_googleAuth'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/auth/google/callback': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Google OAuth callback
+     * @description Handles the callback from Google after user authenticates. Creates or updates user and redirects to frontend with tokens.
+     */
+    get: operations['AuthController_googleAuthCallback'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/auth/linkedin': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Initiate LinkedIn OAuth login
+     * @description Redirects user to LinkedIn login page. Pass the selected role (consultant/craftsman) as a query parameter.
+     */
+    get: operations['AuthController_linkedinAuth'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/auth/linkedin/callback': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * LinkedIn OAuth callback
+     * @description Handles the callback from LinkedIn after user authenticates. Creates or updates user and redirects to frontend with tokens.
+     */
+    get: operations['AuthController_linkedinAuthCallback'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/auth/callback': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * OAuth callback handler
+     * @description Receives OAuth tokens after successful authentication. For testing purposes - in production, handle this in your frontend.
+     */
+    get: operations['AuthController_oauthCallback'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/auth/github': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Initiate GitHub OAuth login
+     * @description Redirects user to GitHub login page. Pass the selected role (consultant/craftsman) as a query parameter.
+     */
+    get: operations['AuthController_githubAuth'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/auth/github/callback': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * GitHub OAuth callback
+     * @description Handles the callback from GitHub after user authenticates. Creates or updates user and redirects to frontend with tokens.
+     */
+    get: operations['AuthController_githubAuthCallback'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/admin/users': {
     parameters: {
       query?: never;
@@ -450,7 +590,11 @@ export interface components {
       createdAt: string;
     };
     LoginResponseDto: {
-      user: components['schemas']['UserResponseDto'];
+      /** @example success */
+      status: string;
+      /** @example User logged in successfully */
+      message: string;
+      publicUser: components['schemas']['UserResponseDto'];
       /**
        * @description JWT access token for API authentication
        * @example eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImlhdCI6MTYzMDM5MzQzNCwiZXhwIjoxNjMwMzk3MDM0fQ.example
@@ -460,7 +604,17 @@ export interface components {
        * @description JWT refresh token for getting new access tokens
        * @example eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImlhdCI6MTYzMDM5MzQzNCwiZXhwIjoxNjMwNDU4MjM0fQ.example
        */
-      refreshToken: string;
+      refresh_token: string;
+    };
+    ErrorResponseDto: {
+      /** @example false */
+      success: boolean;
+      /** @example Error message */
+      message: string;
+      /** @example 401 */
+      statusCode: number;
+      /** @example Unauthorized */
+      translationCode: string;
     };
     ForgotPasswordDto: {
       /**
@@ -691,12 +845,14 @@ export interface operations {
           'application/json': components['schemas']['LoginResponseDto'];
         };
       };
-      /** @description Invalid email or password */
+      /** @description Authentication failed */
       401: {
         headers: {
           [name: string]: unknown;
         };
-        content?: never;
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
       };
     };
   };
@@ -843,6 +999,147 @@ export interface operations {
       };
       /** @description Unauthorized - Invalid or missing JWT token */
       401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AuthController_googleAuth: {
+    parameters: {
+      query?: {
+        /** @description User role: consultant or craftsman */
+        role?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AuthController_googleAuthCallback: {
+    parameters: {
+      query: {
+        state: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AuthController_linkedinAuth: {
+    parameters: {
+      query?: {
+        /** @description User role: consultant or craftsman */
+        role?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AuthController_linkedinAuthCallback: {
+    parameters: {
+      query: {
+        state: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AuthController_oauthCallback: {
+    parameters: {
+      query?: {
+        /** @description JWT access token */
+        token?: string;
+        /** @description JWT refresh token */
+        refreshToken?: string;
+        /** @description User role */
+        role?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AuthController_githubAuth: {
+    parameters: {
+      query?: {
+        /** @description User role: consultant or craftsman */
+        role?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AuthController_githubAuthCallback: {
+    parameters: {
+      query: {
+        state: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
         headers: {
           [name: string]: unknown;
         };

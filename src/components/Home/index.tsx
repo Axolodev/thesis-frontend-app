@@ -6,15 +6,17 @@ import Hero from './Hero';
 import HowItWorks from './HowItWorks';
 import Testimonial from './Testimonial';
 
+const ctaURL = '/signup';
+
 const Homepage = () => {
   return (
     <>
-      <Hero />
+      <Hero ctaURL={ctaURL} />
       <Features />
       <HowItWorks />
       <FAQ />
       <Testimonial />
-      <CallToAction />
+      <CallToAction ctaURL={ctaURL} />
       <Footer />
     </>
   );

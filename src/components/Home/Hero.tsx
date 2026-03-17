@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 import { ContentTypography, TitleTypography } from '../Basic';
 
-const Hero = () => {
+const Hero = ({ ctaURL }: { ctaURL: string }) => {
   const t = useTranslations('homepage.sections.hero');
 
   return (
@@ -29,7 +29,7 @@ const Hero = () => {
         </ContentTypography>
       </Box>
 
-      <Link href={'/onboarding/welcome'} passHref>
+      <Link href={ctaURL} passHref>
         <Button variant="contained" color="primary" size="small">
           {t('buttonPrimary')}
         </Button>

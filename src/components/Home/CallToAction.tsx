@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 import Layout from './Components/layout';
 
-const CallToAction = () => {
+const CallToAction = ({ ctaURL }: { ctaURL: string }) => {
   const t = useTranslations('homepage.sections.callToAction');
   return (
     <Layout
@@ -17,7 +17,7 @@ const CallToAction = () => {
         maxWidth: 'none',
       }}
     >
-      <Link href={'/onboarding/welcome'} passHref>
+      <Link href={ctaURL} passHref>
         <Button
           variant="contained"
           color="primary"

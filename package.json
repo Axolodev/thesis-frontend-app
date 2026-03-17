@@ -16,7 +16,8 @@
     "build-storybook": "storybook build",
     "get-translations": "tsx utils/getTranslations.ts",
     "generate:llms-txt": "tsx utils/generateLLMsConfig.ts",
-    "generate:api-schema": "openapi-typescript https://patch-backend-i898.onrender.com/api-json -o ./src/api/schemas/patch-backend.d.ts"
+    "generate:api-schema": "openapi-typescript https://patch-backend-i898.onrender.com/api-json -o ./src/api/schemas/patch-backend.d.ts",
+    "generate:api-schema-local": "openapi-typescript http://localhost:3002/api-json -o ./src/api/schemas/patch-backend.d.ts"
   },
   "dependencies": {
     "@emotion/cache": "11.14.0",
@@ -33,6 +34,7 @@
     "cookies-next": "^6.1.1",
     "lucide-react": "0.543.0",
     "next": "15.5.2",
+    "next-auth": "^4.24.13",
     "next-intl": "4.3.7",
     "openapi-fetch": "0.14.1",
     "openapi-react-query": "0.5.0",

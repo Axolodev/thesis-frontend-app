@@ -25,34 +25,52 @@ const requestOptions: RequestInit = {
   redirect: 'follow',
 };
 
-async function fetchTranslations(lang: string) {
+async function fetchTranslations(lang: string, namespaces: string[]) {
   console.log(`Fetching translations for language: ${lang}`);
+
   try {
-    const response = await fetch(
-      `https://app.tolgee.io/v2/projects/${PROJECT_ID}/export?languages=${lang}&format=JSON&filterState=TRANSLATED,REVIEWED&zip=false&supportArrays=false`,
-      requestOptions,
-    );
-    if (!response.ok) {
-      console.error(
-        `Failed to fetch translations for language ${lang}:`,
-        response.statusText,
+    const promises = namespaces.map(async (namespace) => {
+      const response = await fetch(
+        `https://app.tolgee.io/v2/projects/${PROJECT_ID}/export?languages=${lang}&format=JSON&filterState=TRANSLATED,REVIEWED&zip=false&supportArrays=false&filterNamespace=${namespace}`,
+        requestOptions,
       );
-      return;
-    }
+      if (!response.ok) {
+        console.error(
+          `Failed to fetch translations for language ${lang} and namespace ${namespace}:`,
+          response.statusText,
+        );
+        return;
+      }
 
-    const textResponse = await response.text();
+      const textResponse = await response.text();
 
-    const fileToWrite = path.join(__dirname, exportingRoute, `${lang}.json`);
+      let fileToWrite = path.join(__dirname, exportingRoute, `${lang}.json`);
 
-    fs.writeFileSync(fileToWrite, textResponse);
-    console.log(`Translations for ${lang} written to ${fileToWrite}`);
+      if (namespace !== 'default') {
+        fileToWrite = path.join(
+          __dirname,
+          exportingRoute,
+          `${namespace}.${lang}.json`,
+        );
+      }
+
+      fs.writeFileSync(fileToWrite, textResponse);
+      console.log(
+        `Translations for ${lang} with namespace ${namespace} written to ${fileToWrite}`,
+      );
+    });
+    await Promise.all(promises);
   } catch (error) {
     console.error(`Error fetching translations for language ${lang}:`, error);
   }
 }
 
 (async () => {
-  await Promise.all(availableLanguages.map((lang) => fetchTranslations(lang)));
+  const namespaces = ['default', 'errors'];
+
+  await Promise.all(
+    availableLanguages.map((lang) => fetchTranslations(lang, namespaces)),
+  );
 
   console.log('All translations fetched successfully.');
 })();
