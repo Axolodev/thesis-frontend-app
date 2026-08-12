@@ -133,6 +133,85 @@
       "title": "Anstehende Aufgaben"
     }
   },
+  "digitalisation": {
+    "title": "Digitalisierungspfade",
+    "description": "Entdecken Sie verschiedene Wege zur Digitalisierung und Automatisierung. Wählen Sie unsere Empfehlungen oder beginnen Sie, wo Sie möchten.",
+    "progressLabel": "Fortschritt",
+    "cta": {
+      "improveArea": "Bereich verbessern",
+      "startDigitalising": "Digitalisierung starten",
+      "reviewArea": "Bereich überprüfen"
+    },
+    "captions": {
+      "resumeTasks": "Aufgaben fortsetzen",
+      "startDigitalisingArea": "Bereich digitalisieren",
+      "completed": "Abgeschlossen"
+    },
+    "pathDetail": {
+      "breadcrumbRoot": "Pfade",
+      "currentLevelLabel": "Sie befinden sich derzeit auf Level {level}",
+      "lastSessionLabel": "In Ihrer letzten Arbeitssitzung haben Sie abgeschlossen:",
+      "continueLabel": "Weiter mit Level {level}, {task}",
+      "durationLabel": "Dauer:",
+      "seeMore": "Mehr anzeigen",
+      "seeLevel": "Level ansehen",
+      "whatYoullLearn": "Was Sie lernen werden",
+      "status": {
+        "completed": "Abgeschlossen",
+        "currentlyDoing": "In Bearbeitung",
+        "locked": "Gesperrt",
+        "unlocked": "Freigeschaltet",
+        "summary": "Zusammenfassung",
+        "inDevelopment": "In Entwicklung",
+        "incomplete": "Nicht abgeschlossen"
+      },
+      "dividers": {
+        "startHere": "Hier starten",
+        "comingUp": "Demnächst",
+        "locked": "Gesperrt",
+        "goal": "Ziel"
+      },
+      "levelLabel": "Level {level}",
+      "currentTaskLabel": "Sie befinden sich derzeit auf Aufgabe {task}",
+      "continueWithLabel": "Weiter mit",
+      "continueTaskLabel": "Weiter mit Aufgabe {task}",
+      "tableOfTasks": "Aufgabenübersicht",
+      "taskTypes": {
+        "text": "Text",
+        "video": "Video",
+        "textAndQuestionnaire": "Text und Fragebogen",
+        "multimedia": "Multimedia"
+      },
+      "markAsCompleted": "Als abgeschlossen markieren",
+      "markedAsComplete": "Als abgeschlossen markiert",
+      "markingAsComplete": "Wird als abgeschlossen markiert",
+      "removeCompleted": "Markierung entfernen",
+      "removingComplete": "Markierung wird entfernt",
+      "previousTask": "Vorherige Aufgabe",
+      "nextTask": "Nächste Aufgabe",
+      "goToSummary": "Zur Zusammenfassung",
+      "goToMainLevelPage": "Zur Level-Übersicht",
+      "taskNotFoundTitle": "Aufgabe nicht gefunden",
+      "taskNotFoundDescription": "Wir konnten die gesuchte Aufgabe nicht finden. Möglicherweise wurde sie verschoben oder existiert nicht mehr.",
+      "backToLevel": "Zurück zur Level-Übersicht",
+      "evaluation": {
+        "verifyAnswer": "Antwort überprüfen",
+        "saveAnswer": "Antwort speichern",
+        "selectOptionError": "Bitte wählen Sie eine Option aus",
+        "provideAnswerError": "Bitte geben Sie eine Antwort ein",
+        "answerSaved": "Antwort gespeichert",
+        "typeYourAnswer": "Geben Sie hier Ihre Antwort ein..."
+      }
+    },
+    "paths": {
+      "materialProcurement": {
+        "title": "Materialbeschaffung",
+        "description": "Digitalisieren und transformieren Sie Prozesse rund um die Suche neuer Lieferanten, deren Vergleich und die automatische Bestellabwicklung.",
+        "lastFinishedTask": "Aufgabe 3: Dateien anhängen & E-Mails formatieren",
+        "continueTask": "Aufgabe 3"
+      }
+    }
+  },
   "homepage": {
     "footer": {
       "links": {
@@ -395,6 +474,7 @@
     },
     "navigation": {
       "assessment": "Bewertung",
+      "digitalisation": "Digitalisierung",
       "dashboard": "Dashboard",
       "logout": "Abmelden",
       "notifications": "Benachrichtigungen",

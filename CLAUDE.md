@@ -91,6 +91,8 @@ Each component folder typically contains:
 - `ComponentName.stories.tsx` — Storybook story
 - `index.ts` — re-export
 
+**One component per file.** Each `.tsx` file must export exactly one React component. If a component needs a helper subcomponent (e.g. a row/item renderer used only by a list), give that subcomponent its own file and, if it's local to a single parent, its own folder alongside it (e.g. `TableOfContents/TableOfContents.tsx` + `TableOfContents/TaskListRow.tsx` + `TableOfContents/index.ts`).
+
 ### Testing
 
 Jest + React Testing Library. Use `setupTests()` from `@/lib/testing/setup`. A `next-intl` mock is available at `__mocks__/next-intl/index.ts` — no manual mocking needed.

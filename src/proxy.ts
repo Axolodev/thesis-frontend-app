@@ -2,12 +2,12 @@ import { withAuth } from 'next-auth/middleware';
 import { NextResponse } from 'next/server';
 
 /**
- * NextAuth middleware for route protection
+ * NextAuth proxy for route protection
  * Protects routes matching the config.matcher patterns
  * See: https://next-auth.js.org/configuration/nextjs#middleware
  */
 export default withAuth(
-  function middleware() {
+  function proxy() {
     return NextResponse.next();
   },
   {

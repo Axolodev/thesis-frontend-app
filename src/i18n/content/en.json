@@ -133,6 +133,85 @@
       "title": "Upcoming Tasks"
     }
   },
+  "digitalisation": {
+    "title": "Digitalisation paths",
+    "description": "Explore different paths to digitalisation and automation. Choose our recommendations or start where you prefer.",
+    "progressLabel": "Progress",
+    "cta": {
+      "improveArea": "Improve this area",
+      "startDigitalising": "Start digitalising",
+      "reviewArea": "Review Area"
+    },
+    "captions": {
+      "resumeTasks": "Resume Tasks",
+      "startDigitalisingArea": "Start Digitalising Area",
+      "completed": "Completed"
+    },
+    "pathDetail": {
+      "breadcrumbRoot": "Paths",
+      "currentLevelLabel": "You are currently on Level {level}",
+      "lastSessionLabel": "On your last work session you finished",
+      "continueLabel": "Continue from Level {level}, {task}",
+      "durationLabel": "Duration:",
+      "seeMore": "See More",
+      "seeLevel": "See Level",
+      "whatYoullLearn": "What you'll learn",
+      "status": {
+        "completed": "Completed",
+        "currentlyDoing": "Currently doing",
+        "locked": "Locked",
+        "unlocked": "Unlocked",
+        "summary": "Summary",
+        "inDevelopment": "In Development",
+        "incomplete": "Incomplete"
+      },
+      "dividers": {
+        "startHere": "Start here",
+        "comingUp": "Coming up",
+        "locked": "Locked",
+        "goal": "Goal"
+      },
+      "levelLabel": "Level {level}",
+      "currentTaskLabel": "You are currently on Task {task}",
+      "continueWithLabel": "Continue with",
+      "continueTaskLabel": "Continue with Task {task}",
+      "tableOfTasks": "Table of Tasks",
+      "taskTypes": {
+        "text": "Text",
+        "video": "Video",
+        "textAndQuestionnaire": "Text and Questionnaire",
+        "multimedia": "Multimedia"
+      },
+      "markAsCompleted": "Mark as Completed",
+      "markedAsComplete": "Marked as Complete",
+      "markingAsComplete": "Marking as Complete",
+      "removeCompleted": "Remove Completed",
+      "removingComplete": "Removing Complete",
+      "previousTask": "Previous Task",
+      "nextTask": "Next Task",
+      "goToSummary": "Go to Summary",
+      "goToMainLevelPage": "Go to main level page",
+      "taskNotFoundTitle": "Task not found",
+      "taskNotFoundDescription": "We couldn't find the task you were looking for. It may have moved or no longer exists.",
+      "backToLevel": "Back to level overview",
+      "evaluation": {
+        "verifyAnswer": "Verify Answer",
+        "saveAnswer": "Save Answer",
+        "selectOptionError": "Please select an option",
+        "provideAnswerError": "Please provide an answer",
+        "answerSaved": "Answer Saved",
+        "typeYourAnswer": "Type your answer here..."
+      }
+    },
+    "paths": {
+      "materialProcurement": {
+        "title": "Material Procurement",
+        "description": "Digitise and transform processes related to finding new providers, comparing them, and handling automatic orders.",
+        "lastFinishedTask": "Task 3: Attaching Files & Formatting Emails",
+        "continueTask": "Task 3"
+      }
+    }
+  },
   "homepage": {
     "footer": {
       "links": {
@@ -395,6 +474,7 @@
     },
     "navigation": {
       "assessment": "Assessment",
+      "digitalisation": "Digitalisation",
       "dashboard": "Dashboard",
       "logout": "Logout",
       "notifications": "Notifications",

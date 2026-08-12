@@ -1,0 +1,80 @@
+---
+title: 'Dateien anhängen und E-Mails formatieren'
+navLabel: 'Aufgabe 3: Dateien anhängen und E-Mails formatieren'
+breadcrumbLabel: 'Aufgabe 3: Anhänge und Formatierung'
+duration: '10 Minuten'
+type: textAndQuestionnaire
+status: unlocked
+order: 3
+---
+
+Eine saubere Formatierung und ein sorgfältiger Umgang mit Dateien sorgen dafür, dass Ihre digitale Kommunikation professionell wirkt, gängige technische Stolperfallen vermeidet und für Empfänger leicht zu lesen und zu verarbeiten bleibt.
+
+### Schritt 1: Ihre E-Mail für gute Lesbarkeit formatieren
+
+Vielbeschäftigte Empfänger überfliegen E-Mails oft nur kurz. Eine klare Struktur macht wichtige Details leicht auffindbar:
+
+- **Nutzen Sie eine visuelle Hierarchie**: Halten Sie Absätze kurz (max. 2–3 Sätze) und heben Sie wichtige Fristen, Teilenummern oder Beträge fett hervor.
+- **Nutzen Sie Listen bei mehreren Punkten**: Wenn Sie mehrere Fragen stellen oder mehrere Materialien bestellen, listen Sie diese als Aufzählungspunkte auf, statt sie in lange Sätze einzubetten.
+- **Vereinheitlichen Sie die Formatierung**: Verwenden Sie eine klare, gut lesbare Schriftart (z. B. Arial oder Helvetica, 11–12pt) und eine einheitliche Textfarbe (dunkelgrau oder schwarz). Vermeiden Sie übermäßige Farben oder dekorative Schriftarten.
+- **Halten Sie Signaturen schlicht**: Geben Sie Ihre grundlegenden Angaben an – vollständiger Name, Position, Unternehmensname und direkte Telefonnummer – ohne aufwendige Bilder oder unnötige Grafiklogos, die das Laden verzögern können.
+
+### Schritt 2: Dateien korrekt anhängen
+
+Das Versenden von Dateianhängen erfordert Sorgfalt bei Format, Dateigröße und Sicherheit:
+
+Wählen Sie das richtige Dateiformat:
+
+- Verwenden Sie PDF für finalisierte Dokumente (Rechnungen, Datenblätter, Angebote), damit die Formatierung nicht versehentlich verändert werden kann.
+- Verwenden Sie bearbeitbare Formate (Word, Excel) nur dann, wenn der Empfänger das Dokument direkt bearbeiten muss.
+- Achten Sie auf eine korrekte Dateibenennung: Geben Sie Anhängen klare, aussagekräftige Namen, bevor Sie sie versenden (z. B. Bestellung_Holz_Projekt104_2026-07-26.pdf statt Scan_0012.pdf).
+- Achten Sie auf die Dateigröße: Halten Sie Anhänge nach Möglichkeit unter 10 MB. Große Dateien können Spamfilter auslösen oder zurückgewiesen werden. Nutzen Sie bei sehr großen Dateien Cloud-Speicher-Links (z. B. Google Drive oder OneDrive).
+- Erwähnen Sie Anhänge im Text: Verweisen Sie im E-Mail-Text stets direkt auf angehängte Dateien (z. B. "Anbei finden Sie die Rechnung als PDF..."). Das hilft sowohl dem Empfänger als auch automatisierten E-Mail-Prüfungen, den Zweck der Datei zu erkennen.
+
+### Wichtige Erkenntnisse
+
+- Wandeln Sie Bestellscheine und offizielle Dokumente vor dem Anhängen in PDF um.
+- Halten Sie die Formatierung minimal, sauber und mit Aufzählungspunkten und Fettdruck gut überschaubar.
+- Benennen Sie Dateien stets klar mit Kontext und Datum, bevor Sie sie versenden.
+
+<Questionnaire
+  title="Bewertung"
+  questions={[
+    {
+      id: 'file-format',
+      kind: 'single',
+      prompt:
+        'Sie müssen einem Lieferanten einen offiziellen Bestellschein zusenden, möchten aber nicht, dass er Ihre Bestellung verändert. Welches Dateiformat sollten Sie anhängen?',
+      options: [
+        '.docx (Microsoft Word)',
+        '.pdf (Portable Document Format)',
+        '.png (Bilddatei)',
+      ],
+    },
+    {
+      id: 'two-factor-auth',
+      kind: 'multiple',
+      prompt:
+        'Warum wird empfohlen, die Zwei-Faktor-Authentifizierung (2FA) für ein geschäftliches E-Mail-Konto zu aktivieren?',
+      options: [
+        'Sie beschleunigt die Zustellung von E-Mails.',
+        'Sie formatiert ausgehende Anhänge automatisch.',
+        'Sie bietet über das Passwort hinaus eine zusätzliche Sicherheitsebene gegen unbefugten Zugriff.',
+      ],
+    },
+    {
+      id: 'implement-first',
+      kind: 'text',
+      prompt:
+        'Welches in dieser Lektion behandelte Werkzeug oder welche Vorgehensweise werden Sie zuerst in Ihrem täglichen Beschaffungsablauf umsetzen?',
+    },
+  ]}
+/>
+
+<AdditionalLinks
+  title="Weiterführende Links"
+  links={[
+    'https://www.bmz.de/en/issues/digital-transformation',
+    'https://digital-strategy.ec.europa.eu/en/activities/digital-programme',
+  ]}
+/>

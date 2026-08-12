@@ -13,6 +13,7 @@ import {
 import {
   CompassIcon,
   LogOutIcon,
+  MonitorSmartphoneIcon,
   SettingsIcon,
   UserRoundSearchIcon,
 } from 'lucide-react';
@@ -31,6 +32,11 @@ const inactiveLinkColor = 'greyscale.600';
 
 const sidebarLinks = [
   { textContentKey: 'dashboard', Icon: CompassIcon, path: '/dashboard' },
+  {
+    textContentKey: 'digitalisation',
+    Icon: MonitorSmartphoneIcon,
+    path: '/digitalisation',
+  },
   {
     textContentKey: 'assessment',
     Icon: UserRoundSearchIcon,

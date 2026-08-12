@@ -1,0 +1,273 @@
+# SveltiaCMS configuration for the digitalisation section.
+#
+# `backend` targets the real GitHub repo so this config is ready for a
+# hosted deployment once GitHub OAuth is wired up (see project docs).
+# `local_backend: true` lets you run this entirely locally today: start
+# `npm run cms:proxy` alongside `npm run dev`, open /admin, and choose
+# "Work with Local Repository" to skip auth completely. Edits are written
+# straight to content/ on disk and committed to your local git repo.
+backend:
+  name: github
+  repo: Patch-Handwerk/Patch-Frontend
+  branch: main
+
+local_backend: true
+
+media_folder: 'public/digitalisation/uploads'
+public_folder: '/digitalisation/uploads'
+
+collections:
+  # --- Tasks (one page per task under /digitalisation/path/level/[task]) ---
+  - name: digitalisation_tasks_en
+    label: 'Digitalisation Tasks (EN)'
+    folder: 'content/digitalisation/material-procurement/en/tasks'
+    extension: mdx
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    fields: &task_fields
+      - { label: 'Title', name: 'title', widget: 'string' }
+      - { label: 'Nav Label', name: 'navLabel', widget: 'string' }
+      - { label: 'Breadcrumb Label', name: 'breadcrumbLabel', widget: 'string' }
+      - {
+          label: 'Duration',
+          name: 'duration',
+          widget: 'string',
+          required: false,
+        }
+      - label: 'Type'
+        name: 'type'
+        widget: 'select'
+        required: false
+        hint: "Only used as a badge on the level's task table. Never changes how this task's own page renders — that's driven entirely by the body below."
+        options: ['text', 'video', 'textAndQuestionnaire', 'multimedia']
+      - label: 'Status'
+        name: 'status'
+        widget: 'select'
+        options:
+          [
+            'completed',
+            'currentlyDoing',
+            'locked',
+            'unlocked',
+            'summary',
+            'inDevelopment',
+            'incomplete',
+          ]
+      - { label: 'Order', name: 'order', widget: 'number' }
+      - label: 'Slug override'
+        name: 'slug'
+        widget: 'string'
+        required: false
+        hint: "Leave blank for normal tasks. Only the placeholder 'In Development' entry sets this (to an empty value) to mark that it has no real page."
+      - label: 'Body'
+        name: 'body'
+        widget: 'markdown'
+        required: false
+        hint: 'The full page content. Use the custom components from the toolbar (VideoPlayer, KeyTakeaways, ImageWithAttribution, Questionnaire, AdditionalLinks) to add rich task content — see README for usage.'
+
+  - name: digitalisation_tasks_de
+    label: 'Digitalisation Tasks (DE)'
+    folder: 'content/digitalisation/material-procurement/de/tasks'
+    extension: mdx
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    fields: *task_fields
+
+  # --- Level heading shown on /digitalisation/path/level ---
+  - name: digitalisation_levels_en
+    label: 'Level Pages (EN)'
+    files:
+      - name: level2
+        label: 'Level 2'
+        file: 'content/digitalisation/material-procurement/en/levels/level2.mdx'
+        fields: &level_meta_fields
+          - { label: 'Title', name: 'title', widget: 'string' }
+          - { label: 'Description', name: 'description', widget: 'string' }
+
+  - name: digitalisation_levels_de
+    label: 'Level Pages (DE)'
+    files:
+      - name: level2
+        label: 'Level 2'
+        file: 'content/digitalisation/material-procurement/de/levels/level2.mdx'
+        fields: *level_meta_fields
+
+  # --- Tiers shown on /digitalisation/path (apprentice/journeyist/master, each with its levels) ---
+  - name: digitalisation_tiers_en
+    label: 'Tiers & Levels (EN)'
+    files:
+      - name: apprentice_index
+        label: 'Apprentice — Tier Info'
+        file: 'content/digitalisation/material-procurement/en/tiers/apprentice/index.mdx'
+        fields: &tier_meta_fields
+          - { label: 'Title', name: 'title', widget: 'string' }
+          - { label: 'Description', name: 'description', widget: 'string' }
+      - name: apprentice_level1
+        label: 'Apprentice — Level 1'
+        file: 'content/digitalisation/material-procurement/en/tiers/apprentice/level1.mdx'
+        fields: &tier_level_fields
+          - { label: 'Title', name: 'title', widget: 'string' }
+          - { label: 'Duration', name: 'duration', widget: 'string' }
+          - { label: 'Order', name: 'order', widget: 'number' }
+          - {
+              label: 'Learning Points',
+              name: 'learningPoints',
+              widget: 'list',
+              field: { label: 'Point', name: 'point', widget: 'string' },
+            }
+      - name: apprentice_level2
+        label: 'Apprentice — Level 2'
+        file: 'content/digitalisation/material-procurement/en/tiers/apprentice/level2.mdx'
+        fields: *tier_level_fields
+      - name: apprentice_level3
+        label: 'Apprentice — Level 3'
+        file: 'content/digitalisation/material-procurement/en/tiers/apprentice/level3.mdx'
+        fields: *tier_level_fields
+      - name: journeyist_index
+        label: 'Journeyist — Tier Info'
+        file: 'content/digitalisation/material-procurement/en/tiers/journeyist/index.mdx'
+        fields: *tier_meta_fields
+      - name: journeyist_level4
+        label: 'Journeyist — Level 4'
+        file: 'content/digitalisation/material-procurement/en/tiers/journeyist/level4.mdx'
+        fields: *tier_level_fields
+      - name: journeyist_level5
+        label: 'Journeyist — Level 5'
+        file: 'content/digitalisation/material-procurement/en/tiers/journeyist/level5.mdx'
+        fields: *tier_level_fields
+      - name: master_index
+        label: 'Master — Tier Info'
+        file: 'content/digitalisation/material-procurement/en/tiers/master/index.mdx'
+        fields: *tier_meta_fields
+      - name: master_level6
+        label: 'Master — Level 6'
+        file: 'content/digitalisation/material-procurement/en/tiers/master/level6.mdx'
+        fields: *tier_level_fields
+      - name: master_level7
+        label: 'Master — Level 7'
+        file: 'content/digitalisation/material-procurement/en/tiers/master/level7.mdx'
+        fields: *tier_level_fields
+
+  - name: digitalisation_tiers_de
+    label: 'Tiers & Levels (DE)'
+    files:
+      - name: apprentice_index
+        label: 'Apprentice — Tier Info'
+        file: 'content/digitalisation/material-procurement/de/tiers/apprentice/index.mdx'
+        fields: *tier_meta_fields
+      - name: apprentice_level1
+        label: 'Apprentice — Level 1'
+        file: 'content/digitalisation/material-procurement/de/tiers/apprentice/level1.mdx'
+        fields: *tier_level_fields
+      - name: apprentice_level2
+        label: 'Apprentice — Level 2'
+        file: 'content/digitalisation/material-procurement/de/tiers/apprentice/level2.mdx'
+        fields: *tier_level_fields
+      - name: apprentice_level3
+        label: 'Apprentice — Level 3'
+        file: 'content/digitalisation/material-procurement/de/tiers/apprentice/level3.mdx'
+        fields: *tier_level_fields
+      - name: journeyist_index
+        label: 'Journeyist — Tier Info'
+        file: 'content/digitalisation/material-procurement/de/tiers/journeyist/index.mdx'
+        fields: *tier_meta_fields
+      - name: journeyist_level4
+        label: 'Journeyist — Level 4'
+        file: 'content/digitalisation/material-procurement/de/tiers/journeyist/level4.mdx'
+        fields: *tier_level_fields
+      - name: journeyist_level5
+        label: 'Journeyist — Level 5'
+        file: 'content/digitalisation/material-procurement/de/tiers/journeyist/level5.mdx'
+        fields: *tier_level_fields
+      - name: master_index
+        label: 'Master — Tier Info'
+        file: 'content/digitalisation/material-procurement/de/tiers/master/index.mdx'
+        fields: *tier_meta_fields
+      - name: master_level6
+        label: 'Master — Level 6'
+        file: 'content/digitalisation/material-procurement/de/tiers/master/level6.mdx'
+        fields: *tier_level_fields
+      - name: master_level7
+        label: 'Master — Level 7'
+        file: 'content/digitalisation/material-procurement/de/tiers/master/level7.mdx'
+        fields: *tier_level_fields
+
+  # --- Landing page course cards (/digitalisation) ---
+  - name: digitalisation_landing_cards_en
+    label: 'Landing Cards (EN)'
+    folder: 'content/digitalisation/landing/en/cards'
+    extension: mdx
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    fields: &landing_card_fields
+      - label: 'Icon'
+        name: 'icon'
+        widget: 'select'
+        options:
+          ['ScanSearch', 'SquarePen', 'UserPlus', 'UserSearch', 'Volume2']
+      - { label: 'Title', name: 'title', widget: 'string' }
+      - { label: 'Description', name: 'description', widget: 'string' }
+      - {
+          label: 'Progress (%)',
+          name: 'progress',
+          widget: 'number',
+          required: false,
+          min: 0,
+          max: 100,
+        }
+      - label: 'Status'
+        name: 'status'
+        widget: 'select'
+        options: ['inProgress', 'notStarted', 'completed']
+      - { label: 'CTA Link', name: 'ctaHref', widget: 'string' }
+
+  - name: digitalisation_landing_cards_de
+    label: 'Landing Cards (DE)'
+    folder: 'content/digitalisation/landing/de/cards'
+    extension: mdx
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    fields: *landing_card_fields
+
+  # --- Landing page category groupings (/digitalisation) ---
+  - name: digitalisation_landing_categories_en
+    label: 'Landing Categories (EN)'
+    folder: 'content/digitalisation/landing/en/categories'
+    extension: mdx
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    fields: &landing_category_fields
+      - { label: 'Title', name: 'title', widget: 'string' }
+      - { label: 'Order', name: 'order', widget: 'number' }
+      - label: 'Cards'
+        name: 'cardSlugs'
+        widget: 'relation'
+        collection: 'digitalisation_landing_cards_en'
+        search_fields: ['title']
+        display_fields: ['title']
+        value_field: '{{slug}}'
+        multiple: true
+
+  - name: digitalisation_landing_categories_de
+    label: 'Landing Categories (DE)'
+    folder: 'content/digitalisation/landing/de/categories'
+    extension: mdx
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: 'Title', name: 'title', widget: 'string' }
+      - { label: 'Order', name: 'order', widget: 'number' }
+      - label: 'Cards'
+        name: 'cardSlugs'
+        widget: 'relation'
+        collection: 'digitalisation_landing_cards_de'
+        search_fields: ['title']
+        display_fields: ['title']
+        value_field: '{{slug}}'
+        multiple: true
