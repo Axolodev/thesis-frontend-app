@@ -93,6 +93,12 @@ const TaskListRow: React.FC<TaskListRowProps> = ({
               color: 'success.800',
             }
           : {}),
+        ...(!isClickable
+          ? {
+              opacity: 0.6,
+              cursor: 'not-allowed',
+            }
+          : {}),
       }}
     >
       <Box width={22} height={22}>

@@ -2,6 +2,7 @@
 
 import { Box, Button } from '@mui/material';
 import { ChevronDown, CircleArrowRight, DiamondIcon } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import React, { useState } from 'react';
 
@@ -15,6 +16,7 @@ interface LevelDetailRowProps {
   statusLabel: string;
   durationLabel: string;
   duration: string;
+  image?: string;
   seeMoreLabel: string;
   seeMoreContent: string;
   learningPoints: string[];
@@ -28,6 +30,7 @@ const LevelDetailRow: React.FC<LevelDetailRowProps> = ({
   statusLabel,
   durationLabel,
   duration,
+  image,
   seeMoreLabel,
   seeMoreContent,
   learningPoints,
@@ -35,6 +38,10 @@ const LevelDetailRow: React.FC<LevelDetailRowProps> = ({
   levelHref = '#',
 }) => {
   const [open, setOpen] = useState(false);
+  // Locked and in-development levels aren't backed by navigable content yet —
+  // keep them visible in the list but not clickable, with a dimmed treatment
+  // that signals "not available yet".
+  const isDisabled = status === 'locked' || status === 'inDevelopment';
 
   return (
     <Box
@@ -48,17 +55,31 @@ const LevelDetailRow: React.FC<LevelDetailRowProps> = ({
       pt={2}
       pb={1}
       sx={{
+        opacity: isDisabled ? 0.6 : 1,
+        cursor: isDisabled ? 'not-allowed' : undefined,
         '&:hover .see-level-button': { opacity: 1 },
       }}
     >
       <Box display="flex" gap={2} alignItems="center" width="100%">
         <Box
+          position="relative"
           flexShrink={0}
           width={90}
           height={60}
           borderRadius={0.75}
           bgcolor="greyscale.200"
-        />
+          overflow="hidden"
+        >
+          {image && (
+            <Image
+              src={image}
+              alt={title}
+              fill
+              sizes="90px"
+              style={{ objectFit: 'cover' }}
+            />
+          )}
+        </Box>
         <Box
           display="flex"
           flexDirection="column"
@@ -67,16 +88,26 @@ const LevelDetailRow: React.FC<LevelDetailRowProps> = ({
           flex={1}
           minWidth={0}
         >
-          <Link href={levelHref}>
+          {isDisabled ? (
             <TitleTypography
               variant="title2"
               fontWeight="bold"
               color="greyscale.black"
-              sx={{ textDecoration: 'underline' }}
             >
               {title}
             </TitleTypography>
-          </Link>
+          ) : (
+            <Link href={levelHref}>
+              <TitleTypography
+                variant="title2"
+                fontWeight="bold"
+                color="greyscale.black"
+                sx={{ textDecoration: 'underline' }}
+              >
+                {title}
+              </TitleTypography>
+            </Link>
+          )}
           <Box display="flex" alignItems="center" gap={1.5}>
             <LevelStatusPill status={status} label={statusLabel} />
 
@@ -91,36 +122,38 @@ const LevelDetailRow: React.FC<LevelDetailRowProps> = ({
             </Box>
           </Box>
         </Box>
-        <Button
-          component={Link}
-          href={levelHref}
-          className="see-level-button"
-          endIcon={<CircleArrowRight size={16} />}
-          sx={{
-            flexShrink: 0,
-            alignItems: 'center',
-            gap: 1,
-            color: 'primary.500',
-            fontFamily: 'Inter, sans-serif',
-            fontWeight: 'bold',
-            fontSize: 14,
-            textTransform: 'none',
-            px: 2,
-            py: 1,
-            transition: `opacity 300ms ease-in-out, 
+        {!isDisabled && (
+          <Button
+            component={Link}
+            href={levelHref}
+            className="see-level-button"
+            endIcon={<CircleArrowRight size={16} />}
+            sx={{
+              flexShrink: 0,
+              alignItems: 'center',
+              gap: 1,
+              color: 'primary.500',
+              fontFamily: 'Inter, sans-serif',
+              fontWeight: 'bold',
+              fontSize: 14,
+              textTransform: 'none',
+              px: 2,
+              py: 1,
+              transition: `opacity 300ms ease-in-out,
                           border-color 300ms ease-in-out`,
-            borderRadius: 3,
-            opacity: 0,
-            border: '2px solid transparent',
-            '&:active, &:focus': {
-              opacity: 1,
-              border: (theme) => `2px solid ${theme.palette.primary.main}`,
-            },
-            '&:hover': { bgcolor: 'primary.50' },
-          }}
-        >
-          {seeLevelLabel}
-        </Button>
+              borderRadius: 3,
+              opacity: 0,
+              border: '2px solid transparent',
+              '&:active, &:focus': {
+                opacity: 1,
+                border: (theme) => `2px solid ${theme.palette.primary.main}`,
+              },
+              '&:hover': { bgcolor: 'primary.50' },
+            }}
+          >
+            {seeLevelLabel}
+          </Button>
+        )}
       </Box>
 
       {open && (

@@ -9,9 +9,9 @@ import type { TaskContent } from '@/types/digitalisation';
  * it a stub (rather than importing `content.ts`, which uses `fs`) keeps
  * filesystem access out of the client bundle.
  */
-export const taskQueryOptions = (slug: string) =>
+export const taskQueryOptions = (pathSlug: string, slug: string) =>
   queryOptions<TaskContent | null>({
-    queryKey: ['digitalisation', 'material-procurement', 'task', slug],
+    queryKey: ['digitalisation', pathSlug, 'task', slug],
     queryFn: () => {
       throw new Error(
         'taskQueryOptions queryFn should never run on the client — data must be hydrated from the server.',

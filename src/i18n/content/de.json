@@ -193,7 +193,11 @@
       "goToMainLevelPage": "Zur Level-Übersicht",
       "taskNotFoundTitle": "Aufgabe nicht gefunden",
       "taskNotFoundDescription": "Wir konnten die gesuchte Aufgabe nicht finden. Möglicherweise wurde sie verschoben oder existiert nicht mehr.",
-      "backToLevel": "Zurück zur Level-Übersicht",
+      "levelNotFoundTitle": "Level nicht gefunden",
+      "levelNotFoundDescription": "Wir konnten das gesuchte Level nicht finden. Möglicherweise wurde es verschoben oder existiert nicht mehr.",
+      "pathNotFoundTitle": "Pfad nicht gefunden",
+      "pathNotFoundDescription": "Wir konnten den gesuchten Pfad nicht finden. Möglicherweise wurde er verschoben oder existiert nicht mehr.",
+      "backToDigitalisation": "Zurück zur Digitalisierung",
       "evaluation": {
         "verifyAnswer": "Antwort überprüfen",
         "saveAnswer": "Antwort speichern",

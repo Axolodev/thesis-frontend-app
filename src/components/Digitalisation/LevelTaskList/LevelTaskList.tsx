@@ -10,10 +10,16 @@ import TaskDetailRow from '../TaskDetailRow';
 import TierSection from '../TierSection';
 
 interface LevelTaskListProps {
+  pathSlug: string;
+  levelSlug: string;
   tasks: TaskIndexEntry[];
 }
 
-const LevelTaskList: React.FC<LevelTaskListProps> = ({ tasks }) => {
+const LevelTaskList: React.FC<LevelTaskListProps> = ({
+  pathSlug,
+  levelSlug,
+  tasks,
+}) => {
   const t = useTranslations('digitalisation.pathDetail');
   const completed = useTaskProgressStore((state) => state.completed);
 
@@ -27,7 +33,9 @@ const LevelTaskList: React.FC<LevelTaskListProps> = ({ tasks }) => {
           <TaskDetailRow
             key={task.title}
             href={
-              task.slug ? `/digitalisation/path/level/${task.slug}` : undefined
+              task.slug
+                ? `/digitalisation/${pathSlug}/${levelSlug}/${task.slug}`
+                : undefined
             }
             title={task.title}
             status={status}

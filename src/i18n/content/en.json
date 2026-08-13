@@ -193,7 +193,11 @@
       "goToMainLevelPage": "Go to main level page",
       "taskNotFoundTitle": "Task not found",
       "taskNotFoundDescription": "We couldn't find the task you were looking for. It may have moved or no longer exists.",
-      "backToLevel": "Back to level overview",
+      "levelNotFoundTitle": "Level not found",
+      "levelNotFoundDescription": "We couldn't find the level you were looking for. It may have moved or no longer exists.",
+      "pathNotFoundTitle": "Path not found",
+      "pathNotFoundDescription": "We couldn't find the path you were looking for. It may have moved or no longer exists.",
+      "backToDigitalisation": "Back to digitalisation",
       "evaluation": {
         "verifyAnswer": "Verify Answer",
         "saveAnswer": "Save Answer",

@@ -26,6 +26,11 @@ const TaskDetailRow: React.FC<TaskDetailRowProps> = ({
   taskType,
   href,
 }) => {
+  // Locked and in-development tasks aren't backed by navigable content yet —
+  // keep them visible in the list but not clickable, with a dimmed treatment
+  // that signals "not available yet".
+  const isDisabled = status === 'locked' || status === 'inDevelopment';
+
   const row = (
     <Box
       display="flex"
@@ -36,12 +41,16 @@ const TaskDetailRow: React.FC<TaskDetailRowProps> = ({
       borderRadius={1}
       px={3}
       py={2}
+      sx={{
+        opacity: isDisabled ? 0.6 : 1,
+        cursor: isDisabled ? 'not-allowed' : undefined,
+      }}
     >
       <TitleTypography
         variant="title2"
         fontWeight="bold"
         color="greyscale.black"
-        sx={{ textDecoration: 'underline' }}
+        sx={{ textDecoration: isDisabled ? 'none' : 'underline' }}
       >
         {title}
       </TitleTypography>
@@ -76,7 +85,7 @@ const TaskDetailRow: React.FC<TaskDetailRowProps> = ({
     </Box>
   );
 
-  if (href) {
+  if (href && !isDisabled) {
     return (
       <Link href={href} style={{ textDecoration: 'none', width: '100%' }}>
         {row}

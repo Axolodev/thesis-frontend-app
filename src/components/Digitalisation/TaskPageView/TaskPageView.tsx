@@ -17,19 +17,24 @@ import TaskNavigationButtons from './TaskNavigationButtons';
 import TaskTableOfContents from './TaskTableOfContents';
 
 interface TaskPageViewProps {
+  pathSlug: string;
+  levelSlug: string;
+  pathTitle: string;
   slug: string;
   taskIndex: TaskIndexEntry[];
   bodyContent?: React.ReactNode;
 }
 
 const TaskPageView: React.FC<TaskPageViewProps> = ({
+  pathSlug,
+  levelSlug,
+  pathTitle,
   slug,
   taskIndex,
   bodyContent,
 }) => {
-  const { data } = useSuspenseQuery(taskQueryOptions(slug));
+  const { data } = useSuspenseQuery(taskQueryOptions(pathSlug, slug));
   const t = useTranslations('digitalisation.pathDetail');
-  const p = useTranslations('digitalisation.paths.materialProcurement');
   const completed = useIsTaskComplete(slug);
 
   if (!data) {
@@ -37,6 +42,7 @@ const TaskPageView: React.FC<TaskPageViewProps> = ({
   }
 
   const effectiveStatus: LevelStatus = completed ? 'completed' : data.status;
+  const levelNumber = Number(levelSlug.replace(/\D/g, '')) || levelSlug;
 
   return (
     <Box
@@ -50,10 +56,10 @@ const TaskPageView: React.FC<TaskPageViewProps> = ({
       <PathBreadcrumb
         items={[
           { label: t('breadcrumbRoot'), href: '/digitalisation' },
-          { label: p('title'), href: '/digitalisation/path' },
+          { label: pathTitle, href: `/digitalisation/${pathSlug}` },
           {
-            label: t('levelLabel', { level: 2 }),
-            href: '/digitalisation/path/level',
+            label: t('levelLabel', { level: levelNumber }),
+            href: `/digitalisation/${pathSlug}/${levelSlug}`,
           },
           { label: data.breadcrumbLabel },
         ]}
@@ -117,6 +123,8 @@ const TaskPageView: React.FC<TaskPageViewProps> = ({
           </Box>
 
           <TaskNavigationButtons
+            pathSlug={pathSlug}
+            levelSlug={levelSlug}
             currentSlug={slug}
             taskIndex={taskIndex}
             previousTaskLabel={t('previousTask')}
@@ -132,6 +140,8 @@ const TaskPageView: React.FC<TaskPageViewProps> = ({
         </Box>
 
         <TaskTableOfContents
+          pathSlug={pathSlug}
+          levelSlug={levelSlug}
           title={t('tableOfTasks')}
           taskIndex={taskIndex}
           currentSlug={slug}

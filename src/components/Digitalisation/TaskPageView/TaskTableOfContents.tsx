@@ -9,6 +9,8 @@ import type { LevelStatus } from '../LevelStatusPill';
 import TableOfContents, { TaskListStatus } from '../TableOfContents';
 
 interface TaskTableOfContentsProps {
+  pathSlug: string;
+  levelSlug: string;
   title: string;
   taskIndex: TaskIndexEntry[];
   currentSlug: string;
@@ -25,6 +27,8 @@ const LEVEL_TO_LIST_STATUS: Record<LevelStatus, TaskListStatus> = {
 };
 
 const TaskTableOfContents: React.FC<TaskTableOfContentsProps> = ({
+  pathSlug,
+  levelSlug,
   title,
   taskIndex,
   currentSlug,
@@ -40,7 +44,9 @@ const TaskTableOfContents: React.FC<TaskTableOfContentsProps> = ({
     return {
       title: entry.navLabel,
       status,
-      href: entry.slug ? `/digitalisation/path/level/${entry.slug}` : '#',
+      href: entry.slug
+        ? `/digitalisation/${pathSlug}/${levelSlug}/${entry.slug}`
+        : '#',
       current: entry.slug === currentSlug,
     };
   });

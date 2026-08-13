@@ -10,6 +10,7 @@ export { default as TaskDetailRow } from './TaskDetailRow';
 export { default as TierSection } from './TierSection';
 export { default as TierDivider } from './TierDivider';
 export { default as MarkAsCompleteButton } from './MarkAsCompleteButton';
+export { default as NotFoundState } from './NotFoundState';
 export { default as TableOfContents } from './TableOfContents';
 export { TaskListStatus } from './TableOfContents';
 export type { TaskListEntry } from './TableOfContents';

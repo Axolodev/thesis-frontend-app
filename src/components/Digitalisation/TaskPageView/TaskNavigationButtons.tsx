@@ -15,6 +15,8 @@ import MarkAsCompleteButton from '../MarkAsCompleteButton';
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 interface TaskNavigationButtonsProps {
+  pathSlug: string;
+  levelSlug: string;
   currentSlug: string;
   taskIndex: TaskIndexEntry[];
   previousTaskLabel: string;
@@ -43,6 +45,8 @@ const buttonSx = {
 } as const;
 
 const TaskNavigationButtons: React.FC<TaskNavigationButtonsProps> = ({
+  pathSlug,
+  levelSlug,
   currentSlug,
   taskIndex,
   previousTaskLabel,
@@ -72,9 +76,8 @@ const TaskNavigationButtons: React.FC<TaskNavigationButtonsProps> = ({
       ? linkableTasks[currentPos + 1]
       : undefined;
 
-  const nextHref = nextTask
-    ? `/digitalisation/path/level/${nextTask.slug}`
-    : '/digitalisation/path/level';
+  const levelHref = `/digitalisation/${pathSlug}/${levelSlug}`;
+  const nextHref = nextTask ? `${levelHref}/${nextTask.slug}` : levelHref;
   const nextLabel = nextTask
     ? nextTask.slug === 'summary'
       ? goToSummaryLabel
@@ -102,11 +105,7 @@ const TaskNavigationButtons: React.FC<TaskNavigationButtonsProps> = ({
         disabled={!previousTask}
         startIcon={<CircleArrowLeft size={16} />}
         component={previousTask ? Link : 'button'}
-        href={
-          previousTask
-            ? `/digitalisation/path/level/${previousTask.slug}`
-            : undefined
-        }
+        href={previousTask ? `${levelHref}/${previousTask.slug}` : undefined}
         sx={{
           ...buttonSx,
           visibility: previousTask ? 'visible' : 'hidden',

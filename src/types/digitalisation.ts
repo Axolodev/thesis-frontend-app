@@ -31,6 +31,7 @@ export type TaskContent = Omit<TaskIndexEntry, 'slug'> & {
 export interface TierLevel {
   title: string;
   duration: string;
+  image: string;
   learningPoints: string[];
 }
 
