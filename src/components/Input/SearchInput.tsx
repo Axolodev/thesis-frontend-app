@@ -35,6 +35,7 @@ const SearchInput: React.FunctionComponent<SearchInputProps> = ({
       onChange={onChange}
       label={label}
       size="small"
+      fullWidth
       sx={(theme) => ({
         '& .MuiInputBase-root': {
           height: 32,

@@ -19,12 +19,14 @@ const RightPanelLayout = ({
       flexDirection="column"
       gap={'20px'}
       alignItems="center"
-      size={6}
+      size={{ xs: 12, md: 6 }}
       height="100%"
+      px={{ xs: 3, md: 0 }}
       position="relative"
     >
       <Box
-        width={416}
+        width="100%"
+        maxWidth={416}
         height="100%"
         flex={1}
         gap={2.5}

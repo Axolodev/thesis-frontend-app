@@ -13,6 +13,7 @@ const TableOfContentsSkeleton = () => (
     gap={3}
     width={265}
     flexShrink={0}
+    sx={{ display: { xs: 'none', lg: 'flex' } }}
   >
     <Skeleton variant="text" width="60%" height={28} />
     <Box display="flex" flexDirection="column" gap={2}>

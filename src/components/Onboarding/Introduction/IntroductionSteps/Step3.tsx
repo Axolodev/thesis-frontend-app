@@ -67,11 +67,12 @@ const Step3RightPanelContent = ({ handleNext, handlePrevious }: Step3Props) => {
         <Box
           display="flex"
           flexDirection="row"
+          flexWrap="wrap"
           alignItems="center"
           justifyContent="center"
           gap={3}
           pt={1.5}
-          sx={{ minWidth: 445 }}
+          sx={{ minWidth: { xs: 0, sm: 445 } }}
         >
           <Metadata Icon={Clock2} text={t('captionDuration')} />
           <Metadata Icon={List} text={t('captionCategories')} />

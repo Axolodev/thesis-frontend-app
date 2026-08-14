@@ -35,6 +35,9 @@ const CustomLabel = styled('label')<CustomRadioButtonProps>`
   cursor: pointer;
   border-radius: ${({ theme }) => theme.spacing(8)};
   display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
 
   input[type='radio'] {
     opacity: 0;

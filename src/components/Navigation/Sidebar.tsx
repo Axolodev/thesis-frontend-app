@@ -3,6 +3,7 @@
 import {
   Box,
   Drawer,
+  IconButton,
   List,
   ListItem,
   ListItemButton,
@@ -16,6 +17,7 @@ import {
   MonitorSmartphoneIcon,
   SettingsIcon,
   UserRoundSearchIcon,
+  XIcon,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -45,7 +47,14 @@ const sidebarLinks = [
   { textContentKey: 'settings', Icon: SettingsIcon, path: '/settings' },
 ];
 
-const Sidebar = () => {
+interface SidebarProps {
+  /** Whether the mobile (temporary) drawer is open. Ignored on desktop. */
+  mobileOpen?: boolean;
+  /** Called when the mobile drawer should close (backdrop click, Esc, link tap, close button). */
+  onCloseMobile?: () => void;
+}
+
+const Sidebar = ({ mobileOpen = false, onCloseMobile }: SidebarProps) => {
   const currentPath = usePathname();
   const activeLinkIndex = sidebarLinks.findIndex(
     (link) => currentPath === link.path,
@@ -60,26 +69,19 @@ const Sidebar = () => {
     [activeLinkIndex],
   );
 
-  return (
-    <Drawer
-      sx={{
-        width: drawerWidth,
-        flexShrink: 0,
-        '& .MuiDrawer-paper': {
-          width: drawerWidth,
-          boxSizing: 'border-box',
-          backgroundColor: 'white',
-          border: 1,
-          borderColor: 'greyscale.100',
-        },
-      }}
-      variant="permanent"
-      anchor="left"
-    >
-      <Toolbar>
+  const sidebarContent = (
+    <>
+      <Toolbar sx={{ justifyContent: 'space-between' }}>
         <Box pt={4} pb={2} px={1}>
           <Logo />
         </Box>
+        <IconButton
+          aria-label={t('closeMenu')}
+          onClick={onCloseMobile}
+          sx={{ display: { xs: 'inline-flex', md: 'none' }, mt: 1 }}
+        >
+          <XIcon size={20} />
+        </IconButton>
       </Toolbar>
       <Box
         display={'flex'}
@@ -93,6 +95,7 @@ const Sidebar = () => {
               <ListItemButton
                 LinkComponent={Link}
                 href={link.path}
+                onClick={onCloseMobile}
                 sx={{
                   gap: 1,
                   px: 1,
@@ -128,6 +131,7 @@ const Sidebar = () => {
           <ListItemButton
             sx={{ gap: 1, px: 1, borderRadius: 1 }}
             onClick={() => {
+              onCloseMobile?.();
               router.push('/');
             }}
           >
@@ -149,7 +153,52 @@ const Sidebar = () => {
           </ListItemButton>
         </Box>
       </Box>
-    </Drawer>
+    </>
+  );
+
+  return (
+    <Box
+      component="nav"
+      sx={{ width: { md: drawerWidth }, flexShrink: { md: 0 } }}
+    >
+      {/* Mobile: temporary drawer that floats over content and closes on backdrop/Esc/link tap */}
+      <Drawer
+        variant="temporary"
+        anchor="left"
+        open={mobileOpen}
+        onClose={onCloseMobile}
+        ModalProps={{ keepMounted: true }}
+        sx={{
+          display: { xs: 'block', md: 'none' },
+          '& .MuiDrawer-paper': {
+            width: drawerWidth,
+            boxSizing: 'border-box',
+            backgroundColor: 'white',
+          },
+        }}
+      >
+        {sidebarContent}
+      </Drawer>
+      {/* Desktop: permanent, always-visible drawer */}
+      <Drawer
+        sx={{
+          display: { xs: 'none', md: 'block' },
+          width: drawerWidth,
+          flexShrink: 0,
+          '& .MuiDrawer-paper': {
+            width: drawerWidth,
+            boxSizing: 'border-box',
+            backgroundColor: 'white',
+            border: 1,
+            borderColor: 'greyscale.100',
+          },
+        }}
+        variant="permanent"
+        anchor="left"
+      >
+        {sidebarContent}
+      </Drawer>
+    </Box>
   );
 };
 

@@ -154,6 +154,17 @@ const theme = createTheme({
         }),
       },
     },
+    MuiIconButton: {
+      styleOverrides: {
+        root: {
+          // Guarantee a touch-friendly hit area (WCAG 2.5.5 / Apple HIG) even
+          // when a button explicitly sets a smaller visual width/height —
+          // min-width/min-height always win over width/height in CSS.
+          minWidth: 44,
+          minHeight: 44,
+        },
+      },
+    },
     MuiTypography: {
       defaultProps: {
         variantMapping: {

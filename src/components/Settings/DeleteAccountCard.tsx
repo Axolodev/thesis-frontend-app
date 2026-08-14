@@ -132,10 +132,10 @@ const DeleteAccountCard: React.FC<DeleteAccountProps> = ({
             {t('description')}
           </ContentTypography>
         </Box>
-        <Box width="40px">
+        <Box flexShrink={0}>
           <IconButton
             onClick={handleOpenModal}
-            sx={{ color: 'error.600', width: '40px', height: '40px' }}
+            sx={{ color: 'error.600' }}
             aria-label={t('title')}
           >
             <Trash2Icon />

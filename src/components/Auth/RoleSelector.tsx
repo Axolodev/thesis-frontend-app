@@ -47,7 +47,9 @@ const RoleButton = ({
         </Box>
       }
       sx={{
-        width: 160,
+        width: { xs: '100%', sm: 160 },
+        minWidth: 0,
+        flex: { xs: 1, sm: 'initial' },
         height: 48,
         color: selected ? 'primary.500' : 'greyscale.700',
         borderColor: selected ? 'primary.500' : 'greyscale.300',
@@ -62,7 +64,7 @@ const RoleSelector = ({ value, onChange, disabled }: RoleSelectorProps) => {
   const t = useTranslations('auth.roleSelector');
 
   return (
-    <Box display="flex" gap={1}>
+    <Box display="flex" flexWrap="wrap" width="100%" gap={1}>
       <RoleButton
         label={t('consultant')}
         icon={<User size={24} />}

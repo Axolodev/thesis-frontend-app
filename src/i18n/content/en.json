@@ -491,7 +491,9 @@
       "notifications": "Notifications",
       "profile": "Profile",
       "settings": "Settings",
-      "todo": "To-do"
+      "todo": "To-do",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
     },
     "page": {
       "title": {

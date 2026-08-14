@@ -12,9 +12,9 @@ const LeftPanelLayout = ({ children }: LeftPanelLayoutProps) => {
   return (
     <Grid
       size={6}
-      sx={{ bgcolor: 'primary.500' }}
+      sx={{ bgcolor: 'primary.500', display: { xs: 'none', md: 'block' } }}
       height="100%"
-      pl={15}
+      pl={{ md: 7, lg: 15 }}
       py={7}
       position={'relative'}
     >

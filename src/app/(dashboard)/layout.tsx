@@ -1,8 +1,7 @@
-import { Box } from '@mui/material';
 import { redirect } from 'next/navigation';
 import React from 'react';
 
-import { FullNavbar, Sidebar } from '@/components/Navigation';
+import { DashboardShell } from '@/components/Navigation';
 import { getAuthSession, hasUserDoneOnboarding } from '@/lib/auth';
 import { isAuthEnabled } from '@/lib/featureFlags';
 
@@ -16,20 +15,7 @@ const Layout = async ({ children }: React.PropsWithChildren) => {
     redirect('/onboarding/welcome');
   }
 
-  return (
-    <Box display="flex" width="100%">
-      <Sidebar />
-      <Box
-        display="flex"
-        flexDirection={'column'}
-        width="100%"
-        bgcolor="greyscale.50"
-      >
-        <FullNavbar />
-        {children}
-      </Box>
-    </Box>
-  );
+  return <DashboardShell>{children}</DashboardShell>;
 };
 
 export default Layout;

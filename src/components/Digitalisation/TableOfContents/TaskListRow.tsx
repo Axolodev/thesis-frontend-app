@@ -79,6 +79,8 @@ const TaskListRow: React.FC<TaskListRowProps> = ({
       alignItems="center"
       py={1}
       px={1}
+      minHeight={44}
+      boxSizing="border-box"
       borderRadius={2}
       sx={{
         color: 'greyscale.800',
