@@ -27,7 +27,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ title, tasks }) => {
       borderRadius={1}
       p={2}
       flexDirection="column"
-      gap={3}
+      gap={2}
       component="nav"
       width={265}
       flexShrink={0}
@@ -36,12 +36,12 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ title, tasks }) => {
       <TitleTypography variant="title2" fontWeight="bold" color="greyscale.900">
         {title}
       </TitleTypography>
-      <Box display="flex" flexDirection="column" gap={1} width="100%">
+      <Box display="flex" flexDirection="column" gap={0.5} width="100%">
         {tasks.map((task) => (
           <React.Fragment key={task.title}>
             {(task.status === TaskListStatus.Project ||
               task.status === TaskListStatus.InDevelopment) && (
-              <Box display="flex" justifyContent="center" width="100%">
+              <Box display="flex" justifyContent="center" width="100%" py={1}>
                 <Box
                   width="80%"
                   height="2px"

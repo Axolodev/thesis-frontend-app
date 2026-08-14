@@ -31,17 +31,17 @@ const activeLinkColor = 'greyscale.800';
 const inactiveLinkColor = 'greyscale.600';
 
 const sidebarLinks = [
-  { textContentKey: 'dashboard', Icon: CompassIcon, path: '/dashboard' },
+  /* { textContentKey: 'dashboard', Icon: CompassIcon, path: '/dashboard' }, */
   {
     textContentKey: 'digitalisation',
     Icon: MonitorSmartphoneIcon,
     path: '/digitalisation',
   },
-  {
+  /*   {
     textContentKey: 'assessment',
     Icon: UserRoundSearchIcon,
     path: '/assessment',
-  },
+  }, */
   { textContentKey: 'settings', Icon: SettingsIcon, path: '/settings' },
 ];
 
