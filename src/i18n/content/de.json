@@ -479,6 +479,10 @@
         "required": "Dieses Feld ist erforderlich"
       }
     },
+    "languageSelector": {
+      "label": "Sprache ändern",
+      "optionLabel": "Zu {language} wechseln"
+    },
     "navigation": {
       "assessment": "Bewertung",
       "digitalisation": "Digitalisierung",

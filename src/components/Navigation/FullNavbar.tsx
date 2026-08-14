@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 
 import SearchInput from '../Input/SearchInput';
 import AccountMenu from './AccountMenu';
+import LanguageSelector from './LanguageSelector';
 
 const Navbar = () => {
   const t = useTranslations('ui');
@@ -36,6 +37,7 @@ const Navbar = () => {
           />
         </Box>
         <Box display="flex" alignItems="center">
+          <LanguageSelector />
           <Box>
             <IconButton
               aria-label={t('navigation.notifications')}

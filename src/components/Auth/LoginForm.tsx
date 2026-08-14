@@ -19,6 +19,7 @@ import {
 import { ContentTypography, TitleTypography } from '@/components/Basic';
 import Field from '@/components/Input/Field';
 import PasswordField from '@/components/Input/PasswordField';
+import { LanguageSelector } from '@/components/Navigation';
 
 interface LoginFormInput {
   email: string;
@@ -174,6 +175,8 @@ const LoginForm = ({ redirectPath }: LoginFormProps) => {
             )}
           </Button>
         </Box>
+
+        <LanguageSelector />
 
         <SocialLoginButtons disabled={isLoading} callbackUrl={redirectPath} />
 

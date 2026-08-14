@@ -19,6 +19,7 @@ import {
 import { ContentTypography, TitleTypography } from '@/components/Basic';
 import Field from '@/components/Input/Field';
 import PasswordField from '@/components/Input/PasswordField';
+import { LanguageSelector } from '@/components/Navigation';
 
 type Role = 'consultant' | 'craftsman';
 
@@ -192,6 +193,8 @@ const SignupRegistrationForm = ({ onSuccess }: SignupRegistrationFormProps) => {
             )}
           </Button>
         </Box>
+
+        <LanguageSelector />
 
         <SocialLoginButtons disabled={isLoading} />
 

@@ -11,3 +11,5 @@ export const useTranslations = (namespace = 'namespace') => {
 
   return t;
 };
+
+export const useLocale = () => 'en';

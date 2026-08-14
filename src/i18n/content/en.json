@@ -479,6 +479,10 @@
         "required": "This field is required"
       }
     },
+    "languageSelector": {
+      "label": "Change language",
+      "optionLabel": "Switch to {language}"
+    },
     "navigation": {
       "assessment": "Assessment",
       "digitalisation": "Digitalisation",

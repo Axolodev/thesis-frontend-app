@@ -1,5 +1,5 @@
 import Homepage from '@/components/Home';
-import { Navbar } from '@/components/Navigation';
+import { LanguageSelector, Navbar } from '@/components/Navigation';
 import { generateDefaultPageMetadata } from '@/lib';
 
 export async function generateMetadata() {
@@ -11,7 +11,9 @@ export async function generateMetadata() {
 export default function Home() {
   return (
     <>
-      <Navbar />
+      <Navbar>
+        <LanguageSelector />
+      </Navbar>
       <Homepage />
     </>
   );
