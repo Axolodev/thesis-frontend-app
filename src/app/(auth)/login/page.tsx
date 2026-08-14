@@ -25,8 +25,8 @@ const LoginPage = async ({ searchParams }: LoginPageProps) => {
     redirect(redirectPath);
   }
 
-  // For unauthenticated users, default to dashboard after login
-  const defaultRedirectPath = safeCallbackUrl || '/dashboard';
+  // For unauthenticated users, default to the digitalisation section after login
+  const defaultRedirectPath = safeCallbackUrl || '/digitalisation';
   return <LoginForm redirectPath={defaultRedirectPath} />;
 };
 

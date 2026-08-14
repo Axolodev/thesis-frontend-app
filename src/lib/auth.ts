@@ -199,7 +199,7 @@ export function getLoginRedirectionPath(
 
   // Check if user has completed onboarding (placeholder logic for now)
   if (hasUserDoneOnboarding(session)) {
-    return '/dashboard';
+    return '/digitalisation';
   }
 
   // Unverified users go to onboarding

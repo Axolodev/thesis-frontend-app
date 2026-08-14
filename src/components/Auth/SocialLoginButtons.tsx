@@ -94,7 +94,7 @@ const SocialButton = ({
 // TODO: Add A11Y features like aria-labels to the social buttons. ASAP.
 const SocialLoginButtons = ({
   disabled,
-  callbackUrl = '/dashboard',
+  callbackUrl = '/digitalisation',
 }: SocialLoginButtonsProps) => {
   const t = useTranslations('auth.social');
 
