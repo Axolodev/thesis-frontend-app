@@ -19,7 +19,7 @@ interface LevelDetailRowProps {
   image?: string;
   seeMoreLabel: string;
   seeMoreContent: string;
-  learningPoints: string[];
+  learningOutcomes: React.ReactNode;
   seeLevelLabel: string;
   levelHref?: string;
 }
@@ -33,7 +33,7 @@ const LevelDetailRow: React.FC<LevelDetailRowProps> = ({
   image,
   seeMoreLabel,
   seeMoreContent,
-  learningPoints,
+  learningOutcomes,
   seeLevelLabel,
   levelHref = '#',
 }) => {
@@ -174,15 +174,7 @@ const LevelDetailRow: React.FC<LevelDetailRowProps> = ({
           >
             {seeMoreContent}
           </TitleTypography>
-          <Box component="ul" m={0} pl={2}>
-            {learningPoints.map((point) => (
-              <Box component="li" key={point}>
-                <ContentTypography variant="body" color="greyscale.black">
-                  {point}
-                </ContentTypography>
-              </Box>
-            ))}
-          </Box>
+          <Box color="greyscale.black">{learningOutcomes}</Box>
         </Box>
       )}
 

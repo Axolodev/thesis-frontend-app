@@ -19,11 +19,11 @@ interface TaskTableOfContentsProps {
 const LEVEL_TO_LIST_STATUS: Record<LevelStatus, TaskListStatus> = {
   completed: TaskListStatus.Completed,
   currentlyDoing: TaskListStatus.Incomplete,
+  comingNext: TaskListStatus.Incomplete,
   unlocked: TaskListStatus.Incomplete,
   locked: TaskListStatus.Locked,
   summary: TaskListStatus.Summary,
   inDevelopment: TaskListStatus.InDevelopment,
-  incomplete: TaskListStatus.Incomplete,
 };
 
 const TaskTableOfContents: React.FC<TaskTableOfContentsProps> = ({
@@ -36,17 +36,15 @@ const TaskTableOfContents: React.FC<TaskTableOfContentsProps> = ({
   const completedMap = useTaskProgressStore((state) => state.completed);
 
   const tasks = taskIndex.map((entry) => {
-    const isCompleted = entry.slug ? Boolean(completedMap[entry.slug]) : false;
+    const isCompleted = Boolean(completedMap[entry.slug]);
     const status = isCompleted
       ? TaskListStatus.Completed
       : LEVEL_TO_LIST_STATUS[entry.status];
 
     return {
-      title: entry.navLabel,
+      title: entry.title,
       status,
-      href: entry.slug
-        ? `/digitalisation/${pathSlug}/${levelSlug}/${entry.slug}`
-        : '#',
+      href: `/digitalisation/${pathSlug}/${levelSlug}/${entry.slug}`,
       current: entry.slug === currentSlug,
     };
   });

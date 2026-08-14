@@ -22,6 +22,7 @@ interface TaskPageViewProps {
   pathTitle: string;
   slug: string;
   taskIndex: TaskIndexEntry[];
+  descriptionContent?: React.ReactNode;
   bodyContent?: React.ReactNode;
 }
 
@@ -31,6 +32,7 @@ const TaskPageView: React.FC<TaskPageViewProps> = ({
   pathTitle,
   slug,
   taskIndex,
+  descriptionContent,
   bodyContent,
 }) => {
   const { data } = useSuspenseQuery(taskQueryOptions(pathSlug, slug));
@@ -61,7 +63,7 @@ const TaskPageView: React.FC<TaskPageViewProps> = ({
             label: t('levelLabel', { level: levelNumber }),
             href: `/digitalisation/${pathSlug}/${levelSlug}`,
           },
-          { label: data.breadcrumbLabel },
+          { label: data.title },
         ]}
       />
 
@@ -106,6 +108,11 @@ const TaskPageView: React.FC<TaskPageViewProps> = ({
                   </>
                 )}
               </Box>
+              {descriptionContent && (
+                <Box color="greyscale.700" fontSize={18}>
+                  {descriptionContent}
+                </Box>
+              )}
             </Box>
 
             <Box

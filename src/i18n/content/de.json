@@ -156,14 +156,19 @@
       "seeMore": "Mehr anzeigen",
       "seeLevel": "Level ansehen",
       "whatYoullLearn": "Was Sie lernen werden",
+      "tiers": {
+        "apprentice": "Lehrling",
+        "journeyist": "Geselle",
+        "master": "Meister"
+      },
       "status": {
         "completed": "Abgeschlossen",
         "currentlyDoing": "In Bearbeitung",
+        "comingNext": "Demnächst",
         "locked": "Gesperrt",
         "unlocked": "Freigeschaltet",
         "summary": "Zusammenfassung",
-        "inDevelopment": "In Entwicklung",
-        "incomplete": "Nicht abgeschlossen"
+        "inDevelopment": "In Entwicklung"
       },
       "dividers": {
         "startHere": "Hier starten",
@@ -177,10 +182,10 @@
       "continueTaskLabel": "Weiter mit Aufgabe {task}",
       "tableOfTasks": "Aufgabenübersicht",
       "taskTypes": {
-        "text": "Text",
         "video": "Video",
-        "textAndQuestionnaire": "Text und Fragebogen",
-        "multimedia": "Multimedia"
+        "article": "Artikel",
+        "quiz": "Quiz",
+        "mixed": "Gemischt"
       },
       "markAsCompleted": "Als abgeschlossen markieren",
       "markedAsComplete": "Als abgeschlossen markiert",
@@ -209,8 +214,6 @@
     },
     "paths": {
       "materialProcurement": {
-        "title": "Materialbeschaffung",
-        "description": "Digitalisieren und transformieren Sie Prozesse rund um die Suche neuer Lieferanten, deren Vergleich und die automatische Bestellabwicklung.",
         "lastFinishedTask": "Aufgabe 3: Dateien anhängen & E-Mails formatieren",
         "continueTask": "Aufgabe 3"
       }

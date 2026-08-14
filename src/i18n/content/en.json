@@ -156,14 +156,19 @@
       "seeMore": "See More",
       "seeLevel": "See Level",
       "whatYoullLearn": "What you'll learn",
+      "tiers": {
+        "apprentice": "Apprentice",
+        "journeyist": "Journeyist",
+        "master": "Master"
+      },
       "status": {
         "completed": "Completed",
         "currentlyDoing": "Currently doing",
+        "comingNext": "Coming next",
         "locked": "Locked",
         "unlocked": "Unlocked",
         "summary": "Summary",
-        "inDevelopment": "In Development",
-        "incomplete": "Incomplete"
+        "inDevelopment": "In Development"
       },
       "dividers": {
         "startHere": "Start here",
@@ -177,10 +182,10 @@
       "continueTaskLabel": "Continue with Task {task}",
       "tableOfTasks": "Table of Tasks",
       "taskTypes": {
-        "text": "Text",
         "video": "Video",
-        "textAndQuestionnaire": "Text and Questionnaire",
-        "multimedia": "Multimedia"
+        "article": "Article",
+        "quiz": "Quiz",
+        "mixed": "Mixed"
       },
       "markAsCompleted": "Mark as Completed",
       "markedAsComplete": "Marked as Complete",
@@ -209,8 +214,6 @@
     },
     "paths": {
       "materialProcurement": {
-        "title": "Material Procurement",
-        "description": "Digitise and transform processes related to finding new providers, comparing them, and handling automatic orders.",
         "lastFinishedTask": "Task 3: Attaching Files & Formatting Emails",
         "continueTask": "Task 3"
       }

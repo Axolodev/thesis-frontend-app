@@ -9,8 +9,8 @@ import {
   PathContinueCard,
 } from '@/components/Digitalisation';
 import {
-  getLevelMeta,
-  getTaskIndex,
+  getLevelDetail,
+  getPathTitle,
   pathSlugToTranslationKey,
 } from '@/lib/digitalisation/content';
 
@@ -23,12 +23,12 @@ export default async function DigitalisationLevelPage({
 }: DigitalisationLevelPageProps) {
   const { path: pathSlug, level: levelSlug } = await params;
 
-  const [level, tasks] = await Promise.all([
-    getLevelMeta(pathSlug, levelSlug),
-    getTaskIndex(pathSlug),
+  const [level, pathTitle] = await Promise.all([
+    getLevelDetail(pathSlug, levelSlug),
+    getPathTitle(pathSlug),
   ]);
 
-  if (!level) {
+  if (!level || !pathTitle) {
     notFound();
   }
 
@@ -52,7 +52,7 @@ export default async function DigitalisationLevelPage({
       <PathBreadcrumb
         items={[
           { label: t('breadcrumbRoot'), href: '/digitalisation' },
-          { label: p('title'), href: `/digitalisation/${pathSlug}` },
+          { label: pathTitle, href: `/digitalisation/${pathSlug}` },
           { label: t('levelLabel', { level: currentTask }) },
         ]}
       />
@@ -78,7 +78,7 @@ export default async function DigitalisationLevelPage({
         <LevelTaskList
           pathSlug={pathSlug}
           levelSlug={levelSlug}
-          tasks={tasks}
+          tasks={level.tasks}
         />
       </Box>
     </Box>

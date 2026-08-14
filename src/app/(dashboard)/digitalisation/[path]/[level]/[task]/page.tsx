@@ -1,13 +1,12 @@
 import { HydrationBoundary, dehydrate } from '@tanstack/react-query';
-import { getTranslations } from 'next-intl/server';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { notFound } from 'next/navigation';
 
 import { TaskPageView, mdxComponents } from '@/components/Digitalisation';
 import {
-  getTaskBySlug,
-  getTaskIndex,
-  pathSlugToTranslationKey,
+  getPathTitle,
+  getTaskDetail,
+  getTaskIndexForLevel,
 } from '@/lib/digitalisation/content';
 import { taskQueryOptions } from '@/lib/digitalisation/queries';
 import { getServerQueryClient } from '@/lib/queryClient';
@@ -21,19 +20,15 @@ export default async function DigitalisationTaskPage({
 }: DigitalisationTaskPageProps) {
   const { path: pathSlug, level: levelSlug, task: slug } = await params;
 
-  const [data, taskIndex] = await Promise.all([
-    getTaskBySlug(pathSlug, slug),
-    getTaskIndex(pathSlug),
+  const [data, taskIndex, pathTitle] = await Promise.all([
+    getTaskDetail(pathSlug, levelSlug, slug),
+    getTaskIndexForLevel(pathSlug, levelSlug),
+    getPathTitle(pathSlug),
   ]);
 
-  if (!data) {
+  if (!data || !pathTitle) {
     notFound();
   }
-
-  const p = await getTranslations(
-    `digitalisation.paths.${pathSlugToTranslationKey(pathSlug)}`,
-  );
-  const pathTitle = p('title');
 
   // Seed the query cache with the data already fetched above so the client
   // shell's useSuspenseQuery hydrates instantly instead of re-fetching.
@@ -45,6 +40,14 @@ export default async function DigitalisationTaskPage({
   // custom MDX components rely on for array/object props (e.g. `points={[...]}`)
   // — next-mdx-remote strips those by default as an XSS precaution for
   // untrusted MDX.
+  const descriptionContent = data.description ? (
+    <MDXRemote
+      source={data.description}
+      components={mdxComponents}
+      options={{ blockJS: false }}
+    />
+  ) : undefined;
+
   const bodyContent = (
     <MDXRemote
       source={data.body}
@@ -61,6 +64,7 @@ export default async function DigitalisationTaskPage({
         pathTitle={pathTitle}
         slug={slug}
         taskIndex={taskIndex}
+        descriptionContent={descriptionContent}
         bodyContent={bodyContent}
       />
     </HydrationBoundary>

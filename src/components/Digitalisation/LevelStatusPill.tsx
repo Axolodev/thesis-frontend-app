@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
 import {
   Check,
-  Circle,
+  Clock,
   Construction,
   Lightbulb,
   LockKeyhole,
@@ -13,14 +13,18 @@ import React from 'react';
 
 import { ContentTypography } from '@/components/Basic';
 
+// The full set of statuses either a Level or a Task can be in. Levels use
+// completed/currentlyDoing/comingNext/locked/inDevelopment/unlocked; tasks
+// use completed/currentlyDoing/locked/unlocked/summary/inDevelopment — the
+// union covers both, since this pill renders either entity's status.
 export type LevelStatus =
   | 'completed'
   | 'currentlyDoing'
+  | 'comingNext'
   | 'locked'
   | 'unlocked'
   | 'summary'
-  | 'inDevelopment'
-  | 'incomplete';
+  | 'inDevelopment';
 
 interface LevelStatusPillProps {
   status: LevelStatus;
@@ -48,6 +52,12 @@ const STATUS_CONFIG: Record<
     color: 'primary.700',
     fontWeight: 'bold',
   },
+  comingNext: {
+    icon: Clock,
+    bgcolor: 'greyscale.100',
+    color: 'greyscale.800',
+    fontWeight: 'normal',
+  },
   locked: {
     icon: LockKeyhole,
     bgcolor: 'greyscale.100',
@@ -70,12 +80,6 @@ const STATUS_CONFIG: Record<
     icon: Construction,
     bgcolor: 'greyscale.100',
     color: 'greyscale.800',
-    fontWeight: 'normal',
-  },
-  incomplete: {
-    icon: Circle,
-    bgcolor: 'greyscale.100',
-    color: 'greyscale.700',
     fontWeight: 'normal',
   },
 };

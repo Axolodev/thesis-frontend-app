@@ -1,14 +1,22 @@
 import type { LevelStatus } from '@/components/Digitalisation/LevelStatusPill';
 
-export type TaskType = 'text' | 'video' | 'textAndQuestionnaire' | 'multimedia';
+/** The three fixed learning tiers every path is organised into. */
+export type TierId = 'apprentice' | 'journeyist' | 'master';
+
+/** Sveltia CMS `visibility` field shared by all four digitalisation content types. */
+export type Visibility = 'hidden' | 'unlisted' | 'public';
+
+/** What kind of thing a task is, distinct from its `status` (progress state). */
+export type TaskType = 'inSummary' | 'project' | 'task';
+
+/** The medium a task's content is delivered in — drives the level-table row badge only. */
+export type MediaType = 'video' | 'article' | 'quiz' | 'mixed';
 
 export interface TaskIndexEntry {
-  slug: string | null;
+  slug: string;
   title: string;
-  navLabel: string;
-  breadcrumbLabel: string;
   duration?: string;
-  taskType?: TaskType;
+  mediaType?: MediaType;
   status: LevelStatus;
   order: number;
 }
@@ -19,53 +27,67 @@ export type EvaluationQuestion =
   | { id: string; kind: 'text'; prompt: string };
 
 /**
- * TaskIndexEntry metadata plus the task's raw MDX body. `taskType` only
- * drives the level-table row badge — the task detail page renders `body`
- * unconditionally and never branches on it.
+ * TaskIndexEntry metadata plus the task's short `description` and its raw
+ * MDX `body`. `mediaType` only drives the level-table row badge — the task
+ * detail page renders `description`/`body` unconditionally and never
+ * branches on it.
  */
-export type TaskContent = Omit<TaskIndexEntry, 'slug'> & {
-  slug: string;
+export type TaskContent = TaskIndexEntry & {
+  description?: string;
+  taskType: TaskType;
   body: string;
 };
 
-export interface TierLevel {
+export interface LevelSummary {
+  slug: string;
   title: string;
+  status: LevelStatus;
   duration: string;
-  image: string;
-  learningPoints: string[];
+  image?: string;
+  /** Markdown. Rendered into the path page's "What you'll learn" section. */
+  learningOutcomes: string;
+  order: number;
 }
 
-export interface Tier {
-  title: string;
+export interface TierDetail {
   description: string;
-  levels: Record<string, TierLevel>;
+  levels: LevelSummary[];
 }
 
-export interface TiersData {
-  apprentice: Tier;
-  journeyist: Tier;
-  master: Tier;
-}
+export type PathTiers = Record<TierId, TierDetail>;
 
-export interface LevelMeta {
+export interface LevelDetail {
+  slug: string;
   title: string;
+  /** Subtitle shown on this level's own page. Empty if it has none authored yet. */
   description: string;
+  tasks: TaskIndexEntry[];
 }
 
-export type LandingCardStatus = 'inProgress' | 'notStarted' | 'completed';
+/** Derived from `progress` (never stored): 0 → notStarted, 100 → completed, else inProgress. */
+export type PathStatus = 'notStarted' | 'inProgress' | 'completed';
 
-export interface LandingCard {
+export interface PathSummary {
   slug: string;
   icon: string;
   title: string;
   description: string;
   progress?: number;
-  status: LandingCardStatus;
+  status: PathStatus;
   ctaHref: string;
 }
 
-export interface LandingCategory {
+export interface PathDetail {
+  slug: string;
+  title: string;
+  fullDescription: string;
+  progress?: number;
+  status: PathStatus;
+  tiers: PathTiers;
+}
+
+export interface Phase {
   title: string;
   order: number;
-  cards: LandingCard[];
+  paths: PathSummary[];
 }

@@ -63,17 +63,11 @@ const TaskNavigationButtons: React.FC<TaskNavigationButtonsProps> = ({
   const markComplete = useTaskProgressStore((state) => state.markComplete);
   const markIncomplete = useTaskProgressStore((state) => state.markIncomplete);
 
-  const linkableTasks = taskIndex.filter(
-    (task): task is TaskIndexEntry & { slug: string } => task.slug !== null,
-  );
-  const currentPos = linkableTasks.findIndex(
-    (task) => task.slug === currentSlug,
-  );
-  const previousTask =
-    currentPos > 0 ? linkableTasks[currentPos - 1] : undefined;
+  const currentPos = taskIndex.findIndex((task) => task.slug === currentSlug);
+  const previousTask = currentPos > 0 ? taskIndex[currentPos - 1] : undefined;
   const nextTask =
-    currentPos >= 0 && currentPos < linkableTasks.length - 1
-      ? linkableTasks[currentPos + 1]
+    currentPos >= 0 && currentPos < taskIndex.length - 1
+      ? taskIndex[currentPos + 1]
       : undefined;
 
   const levelHref = `/digitalisation/${pathSlug}/${levelSlug}`;

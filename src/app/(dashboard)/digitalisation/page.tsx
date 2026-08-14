@@ -6,11 +6,11 @@ import {
   CourseCard,
   DigitalisationBanner,
 } from '@/components/Digitalisation';
-import { getLandingCategories } from '@/lib/digitalisation/content';
-import type { LandingCardStatus } from '@/types/digitalisation';
+import { getPhases } from '@/lib/digitalisation/content';
+import type { PathStatus } from '@/types/digitalisation';
 
 const cardPresentationByStatus: Record<
-  LandingCardStatus,
+  PathStatus,
   { captionKey: string; ctaKey: string }
 > = {
   inProgress: {
@@ -29,7 +29,7 @@ const cardPresentationByStatus: Record<
 
 export default async function DigitalisationPage() {
   const t = await getTranslations('digitalisation');
-  const categories = await getLandingCategories();
+  const phases = await getPhases();
 
   return (
     <Box component="main" display="flex" flexDirection="column">
@@ -42,22 +42,22 @@ export default async function DigitalisationPage() {
         gap={4}
         p={{ xs: 3, md: 6 }}
       >
-        {categories.map((category) => (
-          <CategoryList key={category.title} title={category.title}>
-            {category.cards.map((card) => {
-              const presentation = cardPresentationByStatus[card.status];
+        {phases.map((phase) => (
+          <CategoryList key={phase.title} title={phase.title}>
+            {phase.paths.map((path) => {
+              const presentation = cardPresentationByStatus[path.status];
               return (
                 <CourseCard
-                  key={card.slug}
-                  icon={card.icon}
-                  title={card.title}
-                  description={card.description}
-                  progress={card.progress}
+                  key={path.slug}
+                  icon={path.icon}
+                  title={path.title}
+                  description={path.description}
+                  progress={path.progress}
                   progressLabel={t('progressLabel')}
-                  status={card.status}
+                  status={path.status}
                   ctaLabel={t(presentation.ctaKey)}
                   captionLabel={t(presentation.captionKey)}
-                  ctaHref={card.ctaHref}
+                  ctaHref={path.ctaHref}
                 />
               );
             })}

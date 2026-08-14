@@ -30,24 +30,232 @@ i18n:
   default_locale: en
 
 collections:
+  # --- Phases: landing page category groupings (/digitalisation) ---
+  - name: digitalisation_phases
+    label: 'Digitalisation Phases'
+    i18n: true
+    folder: 'content/digitalisation/phases'
+    extension: mdx
+    format: frontmatter
+    create: true
+    fields:
+      - { label: 'Title', name: 'title', widget: 'string', i18n: true }
+      - { label: 'Order', name: 'order', widget: 'number', i18n: duplicate }
+      - label: 'Paths'
+        name: 'paths'
+        widget: 'relation'
+        collection: 'digitalisation_paths'
+        search_fields: ['title']
+        display_fields: ['title']
+        value_field: '{{slug}}'
+        multiple: true
+        i18n: duplicate
+      # `visibility` is shared by every collection in this file: `hidden` and
+      # `unlisted` entries exist in the CMS but the app never renders them (in
+      # any listing or on their own page) — `unlisted` is meant for content
+      # reachable only via a direct, deliberately-shared link in the future,
+      # `hidden` for drafts/WIP. Only `public` entries are ever read by the
+      # frontend.
+      - &visibility_field
+        label: 'Visibility'
+        name: 'visibility'
+        widget: 'select'
+        i18n: duplicate
+        options: ['hidden', 'unlisted', 'public']
+        default: 'public'
+        hint: 'Only `public` entries are shown anywhere on the site.'
+
+  # --- Paths: /digitalisation/[path] ---
+  - name: digitalisation_paths
+    label: 'Digitalisation Paths'
+    i18n: true
+    folder: 'content/digitalisation/paths'
+    extension: mdx
+    format: frontmatter
+    create: true
+    fields:
+      - label: 'Title'
+        name: 'title'
+        widget: 'string'
+        i18n: true
+        hint: 'Names the path; used on its own page, breadcrumbs, and the page title.'
+      - label: 'Slug'
+        name: 'slug'
+        widget: 'string'
+        i18n: duplicate
+        hint: 'Drives the route, e.g. material-procurement → /digitalisation/material-procurement. Must be unique across all paths.'
+      - label: 'Short Description'
+        name: 'short_description'
+        widget: 'string'
+        i18n: true
+        hint: 'Shown on the main /digitalisation page.'
+      - label: 'Full Description'
+        name: 'full_description'
+        widget: 'string'
+        required: false
+        i18n: true
+        hint: "Shown on this path's own page. Leave blank if this path doesn't have a dedicated page yet — it will 404 until this (and the tiers below) are filled in."
+      - label: 'Icon'
+        name: 'icon'
+        widget: 'select'
+        i18n: duplicate
+        options:
+          ['ScanSearch', 'SquarePen', 'UserPlus', 'UserSearch', 'Volume2']
+      - label: 'Progress (%)'
+        name: 'progress'
+        widget: 'number'
+        required: false
+        min: 0
+        max: 100
+        i18n: duplicate
+        hint: 'Status (not started / in progress / completed) is derived from this, not stored: 0 → not started, 100 → completed, anything in between → in progress.'
+      - label: 'Tiers'
+        name: 'tiers'
+        widget: 'object'
+        required: false
+        collapsed: true
+        fields:
+          - label: 'Apprentice (Lehrling)'
+            name: 'apprentice'
+            widget: 'object'
+            required: false
+            fields: &tier_fields
+              - {
+                  label: 'Description',
+                  name: 'description',
+                  widget: 'string',
+                  i18n: true,
+                }
+              - label: 'Levels'
+                name: 'levels'
+                widget: 'list'
+                i18n: duplicate
+                fields:
+                  - label: 'Level'
+                    name: 'level'
+                    widget: 'relation'
+                    collection: 'digitalisation_levels'
+                    search_fields: ['title']
+                    display_fields: ['title']
+                    value_field: '{{slug}}'
+                  - { label: 'Order', name: 'order', widget: 'number' }
+          - label: 'Journeyist (Geselle)'
+            name: 'journeyist'
+            widget: 'object'
+            required: false
+            fields: *tier_fields
+          - label: 'Master (Meister)'
+            name: 'master'
+            widget: 'object'
+            required: false
+            fields: *tier_fields
+      - *visibility_field
+
+  # --- Levels: shown on the path page (LevelDetailRow) and, once they have a
+  #     Description, on their own /digitalisation/[path]/[level] page ---
+  - name: digitalisation_levels
+    label: 'Digitalisation Levels'
+    i18n: true
+    folder: 'content/digitalisation/levels'
+    extension: mdx
+    format: frontmatter
+    create: true
+    fields:
+      - label: 'Title'
+        name: 'title'
+        widget: 'string'
+        i18n: true
+        hint: 'Names the level on the path page, its own page, and breadcrumbs/page title.'
+      - label: 'Slug'
+        name: 'slug'
+        widget: 'string'
+        i18n: duplicate
+        hint: "Drives the level's route, e.g. level2 → /digitalisation/{path}/level2. Only needs to be unique among the levels of the same path."
+      - label: 'Description'
+        name: 'description'
+        widget: 'string'
+        required: false
+        i18n: true
+        hint: "Subtitle shown on this level's own page. Leave blank if this level doesn't have a dedicated page yet — it will 404 until this is filled in."
+      - label: 'Learning Outcomes'
+        name: 'learning_outcomes'
+        widget: 'markdown'
+        i18n: true
+        hint: 'Shown in the "See more" / "What you''ll learn" section for this level on the path page.'
+      - label: 'Status'
+        name: 'status'
+        widget: 'select'
+        i18n: duplicate
+        options:
+          [
+            'completed',
+            'currentlyDoing',
+            'comingNext',
+            'locked',
+            'inDevelopment',
+            'unlocked',
+          ]
+      - { label: 'Duration', name: 'duration', widget: 'string', i18n: true }
+      - {
+          label: 'Image',
+          name: 'image',
+          widget: 'image',
+          required: false,
+          i18n: duplicate,
+        }
+      - label: 'Tasks'
+        name: 'tasks'
+        widget: 'list'
+        i18n: duplicate
+        required: false
+        fields:
+          - label: 'Task'
+            name: 'task'
+            widget: 'relation'
+            collection: 'digitalisation_tasks'
+            search_fields: ['title']
+            display_fields: ['title']
+            value_field: '{{slug}}'
+          - { label: 'Order', name: 'order', widget: 'number' }
+      - *visibility_field
+
   # --- Tasks (one page per task under /digitalisation/[path]/[level]/[task]) ---
   - name: digitalisation_tasks
     label: 'Digitalisation Tasks'
     i18n: true
-    folder: 'content/digitalisation/material-procurement/tasks'
+    folder: 'content/digitalisation/tasks'
     extension: mdx
     format: frontmatter
     create: true
-    slug: '{{slug}}'
     fields:
-      - { label: 'Title', name: 'title', widget: 'string', i18n: true }
-      - { label: 'Nav Label', name: 'navLabel', widget: 'string', i18n: true }
-      - {
-          label: 'Breadcrumb Label',
-          name: 'breadcrumbLabel',
-          widget: 'string',
-          i18n: true,
-        }
+      - label: 'Title'
+        name: 'title'
+        widget: 'string'
+        i18n: true
+        hint: 'Used for the page h1, nav label, breadcrumb, task item on the level page, and page title.'
+      - label: 'Slug'
+        name: 'slug'
+        widget: 'string'
+        i18n: duplicate
+        hint: "Drives the task's route, e.g. task-2 → /digitalisation/{path}/{level}/task-2. Only needs to be unique among the tasks of the same level."
+      - label: 'Description'
+        name: 'description'
+        widget: 'markdown'
+        required: false
+        i18n: true
+        hint: 'Shown as the short task description on the task page, above the full content.'
+      - label: 'Type'
+        name: 'type'
+        widget: 'select'
+        i18n: duplicate
+        options: ['inSummary', 'project', 'task']
+      - label: 'Media Type'
+        name: 'media_type'
+        widget: 'select'
+        required: false
+        i18n: duplicate
+        hint: "Only used as a badge on the level's task table. Never changes how this task's own page renders — that's driven entirely by the content below."
+        options: ['video', 'article', 'quiz', 'mixed']
       - {
           label: 'Duration',
           name: 'duration',
@@ -55,13 +263,6 @@ collections:
           required: false,
           i18n: true,
         }
-      - label: 'Type'
-        name: 'type'
-        widget: 'select'
-        required: false
-        i18n: duplicate
-        hint: "Only used as a badge on the level's task table. Never changes how this task's own page renders — that's driven entirely by the body below."
-        options: ['text', 'video', 'textAndQuestionnaire', 'multimedia']
       - label: 'Status'
         name: 'status'
         widget: 'select'
@@ -74,175 +275,11 @@ collections:
             'unlocked',
             'summary',
             'inDevelopment',
-            'incomplete',
           ]
-      - { label: 'Order', name: 'order', widget: 'number', i18n: duplicate }
-      - label: 'Slug override'
-        name: 'slug'
-        widget: 'string'
-        required: false
-        i18n: duplicate
-        hint: "Leave blank for normal tasks. Only the placeholder 'In Development' entry sets this (to an empty value) to mark that it has no real page."
-      - label: 'Body'
+      - label: 'Content'
         name: 'body'
         widget: 'markdown'
         required: false
         i18n: true
-        hint: 'The full page content. Use the custom components from the toolbar (VideoPlayer, KeyTakeaways, ImageWithAttribution, Questionnaire, AdditionalLinks) to add rich task content — see README for usage.'
-
-  # --- Level heading shown on /digitalisation/[path]/[level] ---
-  - name: digitalisation_levels
-    label: 'Level Pages'
-    i18n: true
-    files:
-      - name: level2
-        label: 'Level 2'
-        file: 'content/digitalisation/material-procurement/levels/{{locale}}/level2.mdx'
-        i18n: true
-        fields:
-          - { label: 'Title', name: 'title', widget: 'string', i18n: true }
-          - {
-              label: 'Description',
-              name: 'description',
-              widget: 'string',
-              i18n: true,
-            }
-
-  # --- Tiers shown on /digitalisation/[path] (apprentice/journeyist/master, each with its levels) ---
-  - name: digitalisation_tiers
-    label: 'Tiers & Levels'
-    i18n: true
-    files:
-      - name: apprentice_index
-        label: 'Apprentice — Tier Info'
-        file: 'content/digitalisation/material-procurement/tiers/{{locale}}/apprentice/index.mdx'
-        i18n: true
-        fields: &tier_meta_fields
-          - { label: 'Title', name: 'title', widget: 'string', i18n: true }
-          - {
-              label: 'Description',
-              name: 'description',
-              widget: 'string',
-              i18n: true,
-            }
-      - name: apprentice_level1
-        label: 'Apprentice — Level 1'
-        file: 'content/digitalisation/material-procurement/tiers/{{locale}}/apprentice/level1.mdx'
-        i18n: true
-        fields: &tier_level_fields
-          - { label: 'Title', name: 'title', widget: 'string', i18n: true }
-          - {
-              label: 'Duration',
-              name: 'duration',
-              widget: 'string',
-              i18n: true,
-            }
-          - { label: 'Order', name: 'order', widget: 'number', i18n: duplicate }
-          - { label: 'Image', name: 'image', widget: 'image', i18n: duplicate }
-          - {
-              label: 'Learning Points',
-              name: 'learningPoints',
-              widget: 'list',
-              i18n: true,
-              field: { label: 'Point', name: 'point', widget: 'string' },
-            }
-      - name: apprentice_level2
-        label: 'Apprentice — Level 2'
-        file: 'content/digitalisation/material-procurement/tiers/{{locale}}/apprentice/level2.mdx'
-        i18n: true
-        fields: *tier_level_fields
-      - name: apprentice_level3
-        label: 'Apprentice — Level 3'
-        file: 'content/digitalisation/material-procurement/tiers/{{locale}}/apprentice/level3.mdx'
-        i18n: true
-        fields: *tier_level_fields
-      - name: journeyist_index
-        label: 'Journeyist — Tier Info'
-        file: 'content/digitalisation/material-procurement/tiers/{{locale}}/journeyist/index.mdx'
-        i18n: true
-        fields: *tier_meta_fields
-      - name: journeyist_level4
-        label: 'Journeyist — Level 4'
-        file: 'content/digitalisation/material-procurement/tiers/{{locale}}/journeyist/level4.mdx'
-        i18n: true
-        fields: *tier_level_fields
-      - name: journeyist_level5
-        label: 'Journeyist — Level 5'
-        file: 'content/digitalisation/material-procurement/tiers/{{locale}}/journeyist/level5.mdx'
-        i18n: true
-        fields: *tier_level_fields
-      - name: master_index
-        label: 'Master — Tier Info'
-        file: 'content/digitalisation/material-procurement/tiers/{{locale}}/master/index.mdx'
-        i18n: true
-        fields: *tier_meta_fields
-      - name: master_level6
-        label: 'Master — Level 6'
-        file: 'content/digitalisation/material-procurement/tiers/{{locale}}/master/level6.mdx'
-        i18n: true
-        fields: *tier_level_fields
-      - name: master_level7
-        label: 'Master — Level 7'
-        file: 'content/digitalisation/material-procurement/tiers/{{locale}}/master/level7.mdx'
-        i18n: true
-        fields: *tier_level_fields
-
-  # --- Landing page course cards (/digitalisation) ---
-  - name: digitalisation_landing_cards
-    label: 'Landing Cards'
-    i18n: true
-    folder: 'content/digitalisation/landing/cards'
-    extension: mdx
-    format: frontmatter
-    create: true
-    slug: '{{slug}}'
-    fields:
-      - label: 'Icon'
-        name: 'icon'
-        widget: 'select'
-        i18n: duplicate
-        options:
-          ['ScanSearch', 'SquarePen', 'UserPlus', 'UserSearch', 'Volume2']
-      - { label: 'Title', name: 'title', widget: 'string', i18n: true }
-      - {
-          label: 'Description',
-          name: 'description',
-          widget: 'string',
-          i18n: true,
-        }
-      - {
-          label: 'Progress (%)',
-          name: 'progress',
-          widget: 'number',
-          required: false,
-          min: 0,
-          max: 100,
-          i18n: duplicate,
-        }
-      - label: 'Status'
-        name: 'status'
-        widget: 'select'
-        i18n: duplicate
-        options: ['inProgress', 'notStarted', 'completed']
-
-  # --- Landing page category groupings (/digitalisation) ---
-  - name: digitalisation_landing_categories
-    label: 'Landing Categories'
-    i18n: true
-    folder: 'content/digitalisation/landing/categories'
-    extension: mdx
-    format: frontmatter
-    create: true
-    slug: '{{slug}}'
-    fields:
-      - { label: 'Title', name: 'title', widget: 'string', i18n: true }
-      - { label: 'Order', name: 'order', widget: 'number', i18n: duplicate }
-      - label: 'Cards'
-        name: 'cardSlugs'
-        widget: 'relation'
-        collection: 'digitalisation_landing_cards'
-        search_fields: ['title']
-        display_fields: ['title']
-        value_field: '{{slug}}'
-        multiple: true
-        i18n: duplicate
+        hint: "The full page content. Leave blank for a placeholder task that has no real page yet — its own page will 404 and it won't be clickable in lists. Use the custom components from the toolbar (VideoPlayer, KeyTakeaways, ImageWithAttribution, Questionnaire, AdditionalLinks) to add rich task content — see README for usage."
+      - *visibility_field

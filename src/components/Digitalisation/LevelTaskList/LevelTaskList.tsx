@@ -26,24 +26,20 @@ const LevelTaskList: React.FC<LevelTaskListProps> = ({
   return (
     <TierSection title={t('tableOfTasks')}>
       {tasks.map((task) => {
-        const isCompleted = task.slug ? Boolean(completed[task.slug]) : false;
+        const isCompleted = Boolean(completed[task.slug]);
         const status = isCompleted ? 'completed' : task.status;
 
         return (
           <TaskDetailRow
-            key={task.title}
-            href={
-              task.slug
-                ? `/digitalisation/${pathSlug}/${levelSlug}/${task.slug}`
-                : undefined
-            }
+            key={task.slug}
+            href={`/digitalisation/${pathSlug}/${levelSlug}/${task.slug}`}
             title={task.title}
             status={status}
             statusLabel={t(`status.${status}`)}
             durationLabel={task.duration ? t('durationLabel') : undefined}
             duration={task.duration}
             taskType={
-              task.taskType ? t(`taskTypes.${task.taskType}`) : undefined
+              task.mediaType ? t(`taskTypes.${task.mediaType}`) : undefined
             }
           />
         );
