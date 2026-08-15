@@ -25,6 +25,7 @@ const DashboardShell = ({ children }: React.PropsWithChildren) => {
         display="flex"
         flexDirection={'column'}
         width="100%"
+        minHeight={'100vh'}
         minWidth={0}
         bgcolor="greyscale.50"
       >
