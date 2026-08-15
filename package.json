@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && npm run copy-static-files",
+    "build": "next build",
     "copy-static-files": "cp -r public .next/standalone/public && mkdir -p .next/standalone/content && cp -r content/. .next/standalone/content/ && cp -R ./.next/static ./.next/standalone/.next/static",
-    "start": "PORT=8080 node ./server.js",
+    "start": "next start",
     "lint": "eslint .",
     "prepare": "husky",
     "test": "jest",
