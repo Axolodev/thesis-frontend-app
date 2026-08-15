@@ -14,7 +14,7 @@ const mdxComponents: MDXComponents = {
     <TitleTypography
       variant="title1"
       color="greyscale.900"
-      sx={{ mt: 2, mb: 0.5, '&:first-of-type': { mt: 0 } }}
+      sx={{ '&:first-of-type': { mt: 0 } }}
     >
       {children}
     </TitleTypography>
@@ -24,13 +24,13 @@ const mdxComponents: MDXComponents = {
       variant="title2"
       fontWeight="bold"
       color="greyscale.black"
-      sx={{ mt: 2, mb: 0.5 }}
+      sx={{}}
     >
       {children}
     </TitleTypography>
   ),
   p: ({ children }) => (
-    <ContentTypography variant="body" color="greyscale.900" sx={{ mb: 2 }}>
+    <ContentTypography variant="body" color="greyscale.900">
       {children}
     </ContentTypography>
   ),
@@ -49,7 +49,7 @@ const mdxComponents: MDXComponents = {
       component="li"
       variant="body"
       color="greyscale.900"
-      sx={{ mb: 0.5 }}
+      sx={{ mb: 0 }}
     >
       {children}
     </ContentTypography>
