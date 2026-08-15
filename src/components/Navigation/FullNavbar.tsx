@@ -49,10 +49,10 @@ const Navbar = ({ onMenuClick }: FullNavbarProps) => {
             <MenuIcon size={22} />
           </IconButton>
           <Box minWidth={0} flex={1} maxWidth={{ xs: '100%', sm: 320 }}>
-            <SearchInput
+            {/* <SearchInput
               placeholder={t('search.placeholder')}
               id="search-input"
-            />
+            /> */}
           </Box>
         </Box>
         <Box display="flex" alignItems="center" flexShrink={0}>
