@@ -6,6 +6,7 @@ import path from 'path';
 import type { LevelStatus } from '@/components/Digitalisation/LevelStatusPill';
 import type { appLocalesType } from '@/i18n/config';
 import type {
+  LevelCongratulations,
   LevelDetail,
   LevelSummary,
   MediaType,
@@ -311,6 +312,39 @@ export async function getLevelDetail(
     title: levelEntry.data.title as string,
     description: levelEntry.data.description as string,
     tasks: buildTaskIndex(levelEntry, taskEntries),
+  };
+}
+
+/**
+ * Data for a level's congratulations page (`/digitalisation/[path]/[level]/congratulations`),
+ * reached only via the last task's "Finish Level" button — not gated on
+ * `description` like `getLevelDetail`, since it isn't a listed/navigable
+ * level page.
+ */
+export async function getLevelCongratulations(
+  pathSlug: string,
+  levelSlug: string,
+): Promise<LevelCongratulations | null> {
+  const locale = await resolveLocale();
+
+  const [pathEntry, levelEntries] = await Promise.all([
+    findPathEntry(pathSlug, locale),
+    loadPublicEntries('levels', locale),
+  ]);
+  if (!pathEntry) return null;
+
+  const levelEntry = await resolveScopedLevelEntry(
+    pathEntry,
+    levelSlug,
+    levelEntries,
+  );
+  if (!levelEntry) return null;
+
+  return {
+    slug: levelEntry.data.slug as string,
+    title: levelEntry.data.title as string,
+    congratulationsLearningOutcomes:
+      (levelEntry.data.congratulations_learning_outcomes as string) ?? '',
   };
 }
 

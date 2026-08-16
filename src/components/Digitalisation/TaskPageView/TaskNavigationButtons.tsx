@@ -1,11 +1,12 @@
 'use client';
 
 import { Box, Button } from '@mui/material';
-import { CircleArrowLeft, CircleArrowRight } from 'lucide-react';
+import { CircleArrowLeft, CircleArrowRight, Goal } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
 
 import useTaskProgressStore, {
+  useAreAllTasksComplete,
   useIsTaskComplete,
 } from '@/store/useTaskProgressStore';
 import type { TaskIndexEntry } from '@/types/digitalisation';
@@ -22,7 +23,7 @@ interface TaskNavigationButtonsProps {
   previousTaskLabel: string;
   nextTaskLabel: string;
   goToSummaryLabel: string;
-  goToMainLevelPageLabel: string;
+  finishLevelLabel: string;
   markAsCompleteLabel: string;
   markedAsCompleteLabel: string;
   markingAsCompleteLabel: string;
@@ -52,7 +53,7 @@ const TaskNavigationButtons: React.FC<TaskNavigationButtonsProps> = ({
   previousTaskLabel,
   nextTaskLabel,
   goToSummaryLabel,
-  goToMainLevelPageLabel,
+  finishLevelLabel,
   markAsCompleteLabel,
   markedAsCompleteLabel,
   markingAsCompleteLabel,
@@ -62,6 +63,9 @@ const TaskNavigationButtons: React.FC<TaskNavigationButtonsProps> = ({
   const completed = useIsTaskComplete(currentSlug);
   const markComplete = useTaskProgressStore((state) => state.markComplete);
   const markIncomplete = useTaskProgressStore((state) => state.markIncomplete);
+  const allTasksComplete = useAreAllTasksComplete(
+    taskIndex.map((task) => task.slug),
+  );
 
   const currentPos = taskIndex.findIndex((task) => task.slug === currentSlug);
   const previousTask = currentPos > 0 ? taskIndex[currentPos - 1] : undefined;
@@ -69,14 +73,15 @@ const TaskNavigationButtons: React.FC<TaskNavigationButtonsProps> = ({
     currentPos >= 0 && currentPos < taskIndex.length - 1
       ? taskIndex[currentPos + 1]
       : undefined;
+  // Only the level's last task offers a way onward from here — everywhere
+  // else falls back to "next task" navigation.
+  const isLastTask = !nextTask;
 
   const levelHref = `/digitalisation/${pathSlug}/${levelSlug}`;
-  const nextHref = nextTask ? `${levelHref}/${nextTask.slug}` : levelHref;
-  const nextLabel = nextTask
-    ? nextTask.slug === 'summary'
-      ? goToSummaryLabel
-      : nextTaskLabel
-    : goToMainLevelPageLabel;
+  const nextHref = nextTask ? `${levelHref}/${nextTask.slug}` : undefined;
+  const nextLabel =
+    nextTask?.slug === 'summary' ? goToSummaryLabel : nextTaskLabel;
+  const finishLevelHref = `${levelHref}/congratulations`;
 
   const handleMarkComplete = async () => {
     await wait(400);
@@ -119,14 +124,26 @@ const TaskNavigationButtons: React.FC<TaskNavigationButtonsProps> = ({
         removingCompleteLabel={removingCompleteLabel}
       />
 
-      <Button
-        component={Link}
-        href={nextHref}
-        endIcon={<CircleArrowRight size={16} />}
-        sx={buttonSx}
-      >
-        {nextLabel}
-      </Button>
+      {isLastTask ? (
+        <Button
+          disabled={!allTasksComplete}
+          component={allTasksComplete ? Link : 'button'}
+          href={allTasksComplete ? finishLevelHref : undefined}
+          endIcon={<Goal size={16} />}
+          sx={buttonSx}
+        >
+          {finishLevelLabel}
+        </Button>
+      ) : (
+        <Button
+          component={Link}
+          href={nextHref}
+          endIcon={<CircleArrowRight size={16} />}
+          sx={buttonSx}
+        >
+          {nextLabel}
+        </Button>
+      )}
     </Box>
   );
 };

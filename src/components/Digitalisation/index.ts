@@ -15,3 +15,7 @@ export { default as TableOfContents } from './TableOfContents';
 export { TaskListStatus } from './TableOfContents';
 export type { TaskListEntry } from './TableOfContents';
 export { default as TaskPageView, mdxComponents } from './TaskPageView';
+export {
+  default as CongratulationsPageView,
+  congratulationsMarkdownComponents,
+} from './CongratulationsPageView';
