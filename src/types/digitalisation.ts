@@ -64,6 +64,16 @@ export interface LevelDetail {
   tasks: TaskIndexEntry[];
 }
 
+export interface LevelCongratulations {
+  slug: string;
+  title: string;
+  /**
+   * Standard markdown (no MDX components) — the "You can now..." skills list
+   * on this level's congratulations page.
+   */
+  congratulationsLearningOutcomes: string;
+}
+
 /** Derived from `progress` (never stored): 0 → notStarted, 100 → completed, else inProgress. */
 export type PathStatus = 'notStarted' | 'inProgress' | 'completed';
 

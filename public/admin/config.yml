@@ -182,6 +182,12 @@ collections:
         widget: 'markdown'
         i18n: true
         hint: 'Shown in the "See more" / "What you''ll learn" section for this level on the path page.'
+      - label: 'Congratulations Screen Learning Outcomes'
+        name: 'congratulations_learning_outcomes'
+        widget: 'markdown'
+        required: false
+        i18n: true
+        hint: 'The list of skills shown under "You can now..." on this level''s congratulations screen (reached from the last task''s "Finish Level" button). Rendered as plain markdown — no custom MDX components here.'
       - label: 'Status'
         name: 'status'
         widget: 'select'
