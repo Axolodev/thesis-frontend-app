@@ -337,6 +337,46 @@ export async function getTaskIndexForLevel(
   return buildTaskIndex(levelEntry, taskEntries);
 }
 
+/**
+ * The slug of the level that comes right after `levelSlug` in the path's
+ * tier ordering (apprentice → journeyist → master, each sorted by its
+ * relation `order`), or `null` if `levelSlug` is the last level in the path
+ * (or isn't found). Used by the "continue" CTAs to know where to send the
+ * user once every task in the current level is complete.
+ */
+export async function getNextLevelSlug(
+  pathSlug: string,
+  levelSlug: string,
+): Promise<string | null> {
+  const locale = await resolveLocale();
+
+  const [pathEntry, levelEntries] = await Promise.all([
+    findPathEntry(pathSlug, locale),
+    loadPublicEntries('levels', locale),
+  ]);
+  if (!pathEntry) return null;
+
+  const levelsByFileSlug = new Map(levelEntries.map((l) => [l.fileSlug, l]));
+  const tiersData = pathEntry.data.tiers as
+    | Record<TierId, RawTierData>
+    | undefined;
+
+  const orderedSlugs = TIER_IDS.flatMap(
+    (tierId) => tiersData?.[tierId]?.levels ?? [],
+  )
+    .sort((a, b) => a.order - b.order)
+    .map(
+      (ref) => levelsByFileSlug.get(ref.level)?.data.slug as string | undefined,
+    )
+    .filter((slug): slug is string => Boolean(slug));
+
+  const currentIndex = orderedSlugs.indexOf(levelSlug);
+  if (currentIndex === -1 || currentIndex === orderedSlugs.length - 1) {
+    return null;
+  }
+  return orderedSlugs[currentIndex + 1];
+}
+
 export async function getTaskDetail(
   pathSlug: string,
   levelSlug: string,

@@ -5,15 +5,17 @@ import { notFound } from 'next/navigation';
 
 import { ContentTypography, TitleTypography } from '@/components/Basic';
 import {
+  ContinueTaskCard,
   LevelDetailRow,
   PathBreadcrumb,
-  PathContinueCard,
   TierDivider,
   TierSection,
   mdxComponents,
 } from '@/components/Digitalisation';
 import {
+  getNextLevelSlug,
   getPathDetail,
+  getTaskIndexForLevel,
   pathSlugToTranslationKey,
 } from '@/lib/digitalisation/content';
 import type { LevelSummary, TierId } from '@/types/digitalisation';
@@ -38,6 +40,18 @@ export default async function DigitalisationPathPage({
   );
 
   const currentLevel = 2;
+  const currentLevelSlug = `level${currentLevel}`;
+  const [currentLevelTasks, nextLevelSlug] = await Promise.all([
+    getTaskIndexForLevel(pathSlug, currentLevelSlug),
+    getNextLevelSlug(pathSlug, currentLevelSlug),
+  ]);
+  // Once every task in the current level is complete, send the user to the
+  // next level in the path's tier ordering. If there's no next level (this
+  // is the last one), there's nowhere further to "continue" to — fall back
+  // to the path page itself.
+  const onLevelCompleteHref = nextLevelSlug
+    ? `/digitalisation/${pathSlug}/${nextLevelSlug}`
+    : `/digitalisation/${pathSlug}`;
   const continueTask = p('continueTask');
   const seeMoreLabel = t('seeMore');
   const seeLevelLabel = t('seeLevel');
@@ -92,7 +106,11 @@ export default async function DigitalisationPathPage({
       </Box>
 
       <Box display="flex" flexDirection="column" gap={3} width="100%" pt={2}>
-        <PathContinueCard
+        <ContinueTaskCard
+          pathSlug={pathSlug}
+          levelSlug={currentLevelSlug}
+          tasks={currentLevelTasks}
+          onCompleteHref={onLevelCompleteHref}
           statusLabel={t('currentLevelLabel', { level: currentLevel })}
           lastSessionLabel={t('lastSessionLabel')}
           lastFinishedTask={p('lastFinishedTask')}
@@ -100,7 +118,6 @@ export default async function DigitalisationPathPage({
             level: currentLevel,
             task: continueTask,
           })}
-          ctaHref={`/digitalisation/${pathSlug}/level2/task-2`}
         />
 
         <TierDivider variant="startHere" label={t('dividers.startHere')} />

@@ -4,12 +4,13 @@ import { notFound } from 'next/navigation';
 
 import { ContentTypography, TitleTypography } from '@/components/Basic';
 import {
+  ContinueTaskCard,
   LevelTaskList,
   PathBreadcrumb,
-  PathContinueCard,
 } from '@/components/Digitalisation';
 import {
   getLevelDetail,
+  getNextLevelSlug,
   getPathTitle,
   pathSlugToTranslationKey,
 } from '@/lib/digitalisation/content';
@@ -23,9 +24,10 @@ export default async function DigitalisationLevelPage({
 }: DigitalisationLevelPageProps) {
   const { path: pathSlug, level: levelSlug } = await params;
 
-  const [level, pathTitle] = await Promise.all([
+  const [level, pathTitle, nextLevelSlug] = await Promise.all([
     getLevelDetail(pathSlug, levelSlug),
     getPathTitle(pathSlug),
+    getNextLevelSlug(pathSlug, levelSlug),
   ]);
 
   if (!level || !pathTitle) {
@@ -38,6 +40,12 @@ export default async function DigitalisationLevelPage({
   );
 
   const currentTask = 2;
+  // Once every task in this level is complete, send the user to the next
+  // level in the path's tier ordering. If this is the last level, there's
+  // no well-defined "next" — fall back to the path page.
+  const onLevelCompleteHref = nextLevelSlug
+    ? `/digitalisation/${pathSlug}/${nextLevelSlug}`
+    : `/digitalisation/${pathSlug}`;
 
   return (
     <Box
@@ -67,12 +75,15 @@ export default async function DigitalisationLevelPage({
       </Box>
 
       <Box display="flex" flexDirection="column" gap={3} width="100%" pt={1}>
-        <PathContinueCard
+        <ContinueTaskCard
+          pathSlug={pathSlug}
+          levelSlug={levelSlug}
+          tasks={level.tasks}
+          onCompleteHref={onLevelCompleteHref}
           statusLabel={t('currentTaskLabel', { task: currentTask })}
           lastSessionLabel={t('continueWithLabel')}
           lastFinishedTask={p('lastFinishedTask')}
           ctaLabel={t('continueTaskLabel', { task: currentTask })}
-          ctaHref={`/digitalisation/${pathSlug}/${levelSlug}/task-2`}
         />
 
         <LevelTaskList
