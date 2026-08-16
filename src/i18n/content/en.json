@@ -178,6 +178,8 @@
       "currentTaskLabel": "You are currently on Task {task}",
       "continueWithLabel": "Continue with",
       "continueToLabel": "Continue to",
+      "continueWithTaskLabel": "Task {task}",
+      "continueWithLevelTaskLabel": "Level {level} Task {task}",
       "tableOfTasks": "Table of Tasks",
       "taskTypes": {
         "video": "Video",

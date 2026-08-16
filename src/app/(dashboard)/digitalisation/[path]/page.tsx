@@ -112,6 +112,7 @@ export default async function DigitalisationPathPage({
           onCompleteHref={onLevelCompleteHref}
           nextLevelTitle={nextLevelTitle}
           pathTitle={pathDetail.title}
+          levelNumber={currentLevel}
           statusLabel={t('currentLevelLabel', { level: currentLevel })}
         />
 
