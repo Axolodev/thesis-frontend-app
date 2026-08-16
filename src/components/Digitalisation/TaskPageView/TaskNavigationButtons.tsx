@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, Button } from '@mui/material';
+import { Box, Button, Tooltip } from '@mui/material';
 import { CircleArrowLeft, CircleArrowRight, Goal } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
@@ -24,6 +24,7 @@ interface TaskNavigationButtonsProps {
   nextTaskLabel: string;
   goToSummaryLabel: string;
   finishLevelLabel: string;
+  finishLevelDisabledTooltipLabel: string;
   markAsCompleteLabel: string;
   markedAsCompleteLabel: string;
   markingAsCompleteLabel: string;
@@ -54,6 +55,7 @@ const TaskNavigationButtons: React.FC<TaskNavigationButtonsProps> = ({
   nextTaskLabel,
   goToSummaryLabel,
   finishLevelLabel,
+  finishLevelDisabledTooltipLabel,
   markAsCompleteLabel,
   markedAsCompleteLabel,
   markingAsCompleteLabel,
@@ -125,15 +127,21 @@ const TaskNavigationButtons: React.FC<TaskNavigationButtonsProps> = ({
       />
 
       {isLastTask ? (
-        <Button
-          disabled={!allTasksComplete}
-          component={allTasksComplete ? Link : 'button'}
-          href={allTasksComplete ? finishLevelHref : undefined}
-          endIcon={<Goal size={16} />}
-          sx={buttonSx}
+        <Tooltip
+          title={allTasksComplete ? '' : finishLevelDisabledTooltipLabel}
         >
-          {finishLevelLabel}
-        </Button>
+          <span>
+            <Button
+              disabled={!allTasksComplete}
+              component={allTasksComplete ? Link : 'button'}
+              href={allTasksComplete ? finishLevelHref : undefined}
+              endIcon={<Goal size={16} />}
+              sx={buttonSx}
+            >
+              {finishLevelLabel}
+            </Button>
+          </span>
+        </Tooltip>
       ) : (
         <Button
           component={Link}

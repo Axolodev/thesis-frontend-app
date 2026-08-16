@@ -196,6 +196,7 @@
       "nextTask": "Nächste Aufgabe",
       "goToSummary": "Zur Zusammenfassung",
       "finishLevel": "Level abschließen",
+      "finishLevelDisabledTooltip": "Schließe alle Aufgaben in diesem Level ab, um es abzuschließen.",
       "congratulationsTitle": "Glückwunsch!",
       "congratulationsSubtitle": "Sie haben {path} Level {level} abgeschlossen!",
       "congratulationsYouCanNow": "Sie können jetzt...",

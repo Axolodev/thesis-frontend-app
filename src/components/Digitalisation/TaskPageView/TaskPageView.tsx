@@ -138,6 +138,7 @@ const TaskPageView: React.FC<TaskPageViewProps> = ({
             nextTaskLabel={t('nextTask')}
             goToSummaryLabel={t('goToSummary')}
             finishLevelLabel={t('finishLevel')}
+            finishLevelDisabledTooltipLabel={t('finishLevelDisabledTooltip')}
             markAsCompleteLabel={t('markAsCompleted')}
             markedAsCompleteLabel={t('markedAsComplete')}
             markingAsCompleteLabel={t('markingAsComplete')}
