@@ -10,9 +10,9 @@ import {
 } from '@/components/Digitalisation';
 import {
   getLevelDetail,
+  getLevelTitle,
   getNextLevelSlug,
   getPathTitle,
-  pathSlugToTranslationKey,
 } from '@/lib/digitalisation/content';
 
 interface DigitalisationLevelPageProps {
@@ -35,9 +35,6 @@ export default async function DigitalisationLevelPage({
   }
 
   const t = await getTranslations('digitalisation.pathDetail');
-  const p = await getTranslations(
-    `digitalisation.paths.${pathSlugToTranslationKey(pathSlug)}`,
-  );
 
   const currentTask = 2;
   // Once every task in this level is complete, send the user to the next
@@ -46,6 +43,9 @@ export default async function DigitalisationLevelPage({
   const onLevelCompleteHref = nextLevelSlug
     ? `/digitalisation/${pathSlug}/${nextLevelSlug}`
     : `/digitalisation/${pathSlug}`;
+  const nextLevelTitle = nextLevelSlug
+    ? await getLevelTitle(pathSlug, nextLevelSlug)
+    : null;
 
   return (
     <Box
@@ -80,10 +80,9 @@ export default async function DigitalisationLevelPage({
           levelSlug={levelSlug}
           tasks={level.tasks}
           onCompleteHref={onLevelCompleteHref}
+          nextLevelTitle={nextLevelTitle}
+          pathTitle={pathTitle}
           statusLabel={t('currentTaskLabel', { task: currentTask })}
-          lastSessionLabel={t('continueWithLabel')}
-          lastFinishedTask={p('lastFinishedTask')}
-          ctaLabel={t('continueTaskLabel', { task: currentTask })}
         />
 
         <LevelTaskList

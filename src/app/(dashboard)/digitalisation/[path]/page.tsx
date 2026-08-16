@@ -13,10 +13,10 @@ import {
   mdxComponents,
 } from '@/components/Digitalisation';
 import {
+  getLevelTitle,
   getNextLevelSlug,
   getPathDetail,
   getTaskIndexForLevel,
-  pathSlugToTranslationKey,
 } from '@/lib/digitalisation/content';
 import type { LevelSummary, TierId } from '@/types/digitalisation';
 
@@ -35,9 +35,6 @@ export default async function DigitalisationPathPage({
   }
 
   const t = await getTranslations('digitalisation.pathDetail');
-  const p = await getTranslations(
-    `digitalisation.paths.${pathSlugToTranslationKey(pathSlug)}`,
-  );
 
   const currentLevel = 2;
   const currentLevelSlug = `level${currentLevel}`;
@@ -52,7 +49,9 @@ export default async function DigitalisationPathPage({
   const onLevelCompleteHref = nextLevelSlug
     ? `/digitalisation/${pathSlug}/${nextLevelSlug}`
     : `/digitalisation/${pathSlug}`;
-  const continueTask = p('continueTask');
+  const nextLevelTitle = nextLevelSlug
+    ? await getLevelTitle(pathSlug, nextLevelSlug)
+    : null;
   const seeMoreLabel = t('seeMore');
   const seeLevelLabel = t('seeLevel');
   const seeMoreContent = t('whatYoullLearn');
@@ -111,13 +110,9 @@ export default async function DigitalisationPathPage({
           levelSlug={currentLevelSlug}
           tasks={currentLevelTasks}
           onCompleteHref={onLevelCompleteHref}
+          nextLevelTitle={nextLevelTitle}
+          pathTitle={pathDetail.title}
           statusLabel={t('currentLevelLabel', { level: currentLevel })}
-          lastSessionLabel={t('lastSessionLabel')}
-          lastFinishedTask={p('lastFinishedTask')}
-          ctaLabel={t('continueLabel', {
-            level: currentLevel,
-            task: continueTask,
-          })}
         />
 
         <TierDivider variant="startHere" label={t('dividers.startHere')} />

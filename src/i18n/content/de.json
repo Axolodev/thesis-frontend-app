@@ -150,8 +150,6 @@
     "pathDetail": {
       "breadcrumbRoot": "Pfade",
       "currentLevelLabel": "Sie befinden sich derzeit auf Level {level}",
-      "lastSessionLabel": "In Ihrer letzten Arbeitssitzung haben Sie abgeschlossen:",
-      "continueLabel": "Weiter mit Level {level}, {task}",
       "durationLabel": "Dauer:",
       "seeMore": "Mehr anzeigen",
       "seeLevel": "Level ansehen",
@@ -179,7 +177,7 @@
       "levelLabel": "Level {level}",
       "currentTaskLabel": "Sie befinden sich derzeit auf Aufgabe {task}",
       "continueWithLabel": "Weiter mit",
-      "continueTaskLabel": "Weiter mit Aufgabe {task}",
+      "continueToLabel": "Weiter zu",
       "tableOfTasks": "Aufgabenübersicht",
       "taskTypes": {
         "video": "Video",
@@ -210,12 +208,6 @@
         "provideAnswerError": "Bitte geben Sie eine Antwort ein",
         "answerSaved": "Antwort gespeichert",
         "typeYourAnswer": "Geben Sie hier Ihre Antwort ein..."
-      }
-    },
-    "paths": {
-      "materialProcurement": {
-        "lastFinishedTask": "Aufgabe 3: Dateien anhängen & E-Mails formatieren",
-        "continueTask": "Aufgabe 3"
       }
     }
   },

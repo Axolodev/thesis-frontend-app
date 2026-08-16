@@ -8,17 +8,20 @@ import { ContentTypography, TitleTypography } from '@/components/Basic';
 
 interface PathContinueCardProps {
   statusLabel: string;
-  lastSessionLabel: string;
-  lastFinishedTask: string;
-  ctaLabel: string;
+  /** Static verb phrase in front of `nextTargetLabel` (e.g. "Continue
+   * with") — combined with it to form both the inline link's surrounding
+   * sentence and the button's label. */
+  ctaPrefixLabel: string;
+  /** Name of whatever `ctaHref` actually points to (a task, the next
+   * level, or the path itself), resolved by the caller. */
+  nextTargetLabel: string;
   ctaHref?: string;
 }
 
 const PathContinueCard: React.FC<PathContinueCardProps> = ({
   statusLabel,
-  lastSessionLabel,
-  lastFinishedTask,
-  ctaLabel,
+  ctaPrefixLabel,
+  nextTargetLabel,
   ctaHref = '#',
 }) => {
   return (
@@ -45,7 +48,7 @@ const PathContinueCard: React.FC<PathContinueCardProps> = ({
         </TitleTypography>
         <Box display="flex" gap={0.5}>
           <ContentTypography variant="title1" color="greyscale.700">
-            {lastSessionLabel}{' '}
+            {ctaPrefixLabel}{' '}
             <Link href={ctaHref}>
               <ContentTypography
                 variant="title1"
@@ -53,7 +56,7 @@ const PathContinueCard: React.FC<PathContinueCardProps> = ({
                 sx={{ textDecoration: 'underline' }}
                 component="span"
               >
-                {lastFinishedTask}
+                {nextTargetLabel}
               </ContentTypography>
             </Link>
           </ContentTypography>
@@ -65,7 +68,7 @@ const PathContinueCard: React.FC<PathContinueCardProps> = ({
         href={ctaHref}
         sx={{ whiteSpace: 'nowrap', flexShrink: 0 }}
       >
-        {ctaLabel}
+        {ctaPrefixLabel} {nextTargetLabel}
       </Button>
     </Box>
   );

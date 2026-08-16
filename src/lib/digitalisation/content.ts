@@ -156,17 +156,6 @@ function buildTaskIndex(
     .sort((a, b) => a.order - b.order);
 }
 
-/**
- * Converts a URL-safe, language-invariant path slug (e.g. `material-procurement`,
- * matching the `Path.slug` field and the `[path]` route segment) into the
- * camelCase key used for the `digitalisation.paths.*` translation namespace
- * (e.g. `materialProcurement`) — still used there for the "continue where you
- * left off" copy, which isn't authored content.
- */
-export function pathSlugToTranslationKey(slug: string): string {
-  return slug.replace(/-([a-z0-9])/g, (_, char: string) => char.toUpperCase());
-}
-
 /** 0 → not started, 100 → completed, anything in between → in progress. */
 function derivePathStatus(progress: number | undefined): PathStatus {
   const value = progress ?? 0;
@@ -312,6 +301,30 @@ export async function getLevelDetail(
     description: levelEntry.data.description as string,
     tasks: buildTaskIndex(levelEntry, taskEntries),
   };
+}
+
+/** The title of a level (e.g. for the "continue to next level" CTA once
+ * every task in the current level is complete) — cheaper than
+ * `getLevelDetail` when the tasks/description data isn't needed, and unlike
+ * `getLevelDetail` doesn't require a `description` to be authored. */
+export async function getLevelTitle(
+  pathSlug: string,
+  levelSlug: string,
+): Promise<string | null> {
+  const locale = await resolveLocale();
+
+  const [pathEntry, levelEntries] = await Promise.all([
+    findPathEntry(pathSlug, locale),
+    loadPublicEntries('levels', locale),
+  ]);
+  if (!pathEntry) return null;
+
+  const levelEntry = await resolveScopedLevelEntry(
+    pathEntry,
+    levelSlug,
+    levelEntries,
+  );
+  return levelEntry ? (levelEntry.data.title as string) : null;
 }
 
 export async function getTaskIndexForLevel(
