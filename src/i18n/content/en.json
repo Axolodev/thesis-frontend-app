@@ -150,8 +150,6 @@
     "pathDetail": {
       "breadcrumbRoot": "Paths",
       "currentLevelLabel": "You are currently on Level {level}",
-      "lastSessionLabel": "On your last work session you finished",
-      "continueLabel": "Continue from Level {level}, {task}",
       "durationLabel": "Duration:",
       "seeMore": "See More",
       "seeLevel": "See Level",
@@ -179,7 +177,9 @@
       "levelLabel": "Level {level}",
       "currentTaskLabel": "You are currently on Task {task}",
       "continueWithLabel": "Continue with",
-      "continueTaskLabel": "Continue with Task {task}",
+      "continueToLabel": "Continue to",
+      "continueWithTaskLabel": "Task {task}",
+      "continueWithLevelTaskLabel": "Level {level} Task {task}",
       "tableOfTasks": "Table of Tasks",
       "taskTypes": {
         "video": "Video",
@@ -216,12 +216,6 @@
         "provideAnswerError": "Please provide an answer",
         "answerSaved": "Answer Saved",
         "typeYourAnswer": "Type your answer here..."
-      }
-    },
-    "paths": {
-      "materialProcurement": {
-        "lastFinishedTask": "Task 3: Attaching Files & Formatting Emails",
-        "continueTask": "Task 3"
       }
     }
   },

@@ -157,17 +157,6 @@ function buildTaskIndex(
     .sort((a, b) => a.order - b.order);
 }
 
-/**
- * Converts a URL-safe, language-invariant path slug (e.g. `material-procurement`,
- * matching the `Path.slug` field and the `[path]` route segment) into the
- * camelCase key used for the `digitalisation.paths.*` translation namespace
- * (e.g. `materialProcurement`) — still used there for the "continue where you
- * left off" copy, which isn't authored content.
- */
-export function pathSlugToTranslationKey(slug: string): string {
-  return slug.replace(/-([a-z0-9])/g, (_, char: string) => char.toUpperCase());
-}
-
 /** 0 → not started, 100 → completed, anything in between → in progress. */
 function derivePathStatus(progress: number | undefined): PathStatus {
   const value = progress ?? 0;
@@ -315,6 +304,30 @@ export async function getLevelDetail(
   };
 }
 
+/** The title of a level (e.g. for the "continue to next level" CTA once
+ * every task in the current level is complete) — cheaper than
+ * `getLevelDetail` when the tasks/description data isn't needed, and unlike
+ * `getLevelDetail` doesn't require a `description` to be authored. */
+export async function getLevelTitle(
+  pathSlug: string,
+  levelSlug: string,
+): Promise<string | null> {
+  const locale = await resolveLocale();
+
+  const [pathEntry, levelEntries] = await Promise.all([
+    findPathEntry(pathSlug, locale),
+    loadPublicEntries('levels', locale),
+  ]);
+  if (!pathEntry) return null;
+
+  const levelEntry = await resolveScopedLevelEntry(
+    pathEntry,
+    levelSlug,
+    levelEntries,
+  );
+  return levelEntry ? (levelEntry.data.title as string) : null;
+}
+
 /**
  * Data for a level's congratulations page (`/digitalisation/[path]/[level]/congratulations`),
  * reached only via the last task's "Finish Level" button — not gated on
@@ -369,6 +382,46 @@ export async function getTaskIndexForLevel(
   if (!levelEntry) return [];
 
   return buildTaskIndex(levelEntry, taskEntries);
+}
+
+/**
+ * The slug of the level that comes right after `levelSlug` in the path's
+ * tier ordering (apprentice → journeyist → master, each sorted by its
+ * relation `order`), or `null` if `levelSlug` is the last level in the path
+ * (or isn't found). Used by the "continue" CTAs to know where to send the
+ * user once every task in the current level is complete.
+ */
+export async function getNextLevelSlug(
+  pathSlug: string,
+  levelSlug: string,
+): Promise<string | null> {
+  const locale = await resolveLocale();
+
+  const [pathEntry, levelEntries] = await Promise.all([
+    findPathEntry(pathSlug, locale),
+    loadPublicEntries('levels', locale),
+  ]);
+  if (!pathEntry) return null;
+
+  const levelsByFileSlug = new Map(levelEntries.map((l) => [l.fileSlug, l]));
+  const tiersData = pathEntry.data.tiers as
+    | Record<TierId, RawTierData>
+    | undefined;
+
+  const orderedSlugs = TIER_IDS.flatMap(
+    (tierId) => tiersData?.[tierId]?.levels ?? [],
+  )
+    .sort((a, b) => a.order - b.order)
+    .map(
+      (ref) => levelsByFileSlug.get(ref.level)?.data.slug as string | undefined,
+    )
+    .filter((slug): slug is string => Boolean(slug));
+
+  const currentIndex = orderedSlugs.indexOf(levelSlug);
+  if (currentIndex === -1 || currentIndex === orderedSlugs.length - 1) {
+    return null;
+  }
+  return orderedSlugs[currentIndex + 1];
 }
 
 export async function getTaskDetail(

@@ -3,6 +3,7 @@ export { default as CategoryList } from './CategoryList';
 export { default as CourseCard } from './CourseCard';
 export { default as PathBreadcrumb } from './PathBreadcrumb';
 export { default as PathContinueCard } from './PathContinueCard';
+export { default as ContinueTaskCard } from './ContinueTaskCard';
 export { default as LevelStatusPill } from './LevelStatusPill';
 export { default as LevelDetailRow } from './LevelDetailRow';
 export { default as LevelTaskList } from './LevelTaskList';
