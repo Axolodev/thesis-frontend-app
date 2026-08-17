@@ -8,20 +8,27 @@ import { ContentTypography, TitleTypography } from '@/components/Basic';
 
 interface PathContinueCardProps {
   statusLabel: string;
-  /** Static verb phrase in front of `nextTargetLabel` (e.g. "Continue
-   * with") — combined with it to form both the inline link's surrounding
-   * sentence and the button's label. */
+  /** Static verb phrase in front of the target labels (e.g. "Continue
+   * with") — combined with each to form both the inline link's
+   * surrounding sentence and the button's label. */
   ctaPrefixLabel: string;
-  /** Name of whatever `ctaHref` actually points to (a task, the next
-   * level, or the path itself), resolved by the caller. */
-  nextTargetLabel: string;
+  /** Name of whatever `ctaHref` actually points to, shown in the inline
+   * link below `statusLabel` — per design, this is always the full name
+   * (e.g. a task's full title "Task 3: Attaching Files & Formatting
+   * Emails"), never a shortened form. */
+  linkTargetLabel: string;
+  /** Name of whatever `ctaHref` actually points to, shown on the button —
+   * per design, this is the shortened form for tasks (e.g. "Task 3")
+   * while `linkTargetLabel` next to it spells out the full title. */
+  buttonTargetLabel: string;
   ctaHref?: string;
 }
 
 const PathContinueCard: React.FC<PathContinueCardProps> = ({
   statusLabel,
   ctaPrefixLabel,
-  nextTargetLabel,
+  linkTargetLabel,
+  buttonTargetLabel,
   ctaHref = '#',
 }) => {
   return (
@@ -56,7 +63,7 @@ const PathContinueCard: React.FC<PathContinueCardProps> = ({
                 sx={{ textDecoration: 'underline' }}
                 component="span"
               >
-                {nextTargetLabel}
+                {linkTargetLabel}
               </ContentTypography>
             </Link>
           </ContentTypography>
@@ -68,7 +75,7 @@ const PathContinueCard: React.FC<PathContinueCardProps> = ({
         href={ctaHref}
         sx={{ whiteSpace: 'nowrap', flexShrink: 0 }}
       >
-        {ctaPrefixLabel} {nextTargetLabel}
+        {ctaPrefixLabel} {buttonTargetLabel}
       </Button>
     </Box>
   );

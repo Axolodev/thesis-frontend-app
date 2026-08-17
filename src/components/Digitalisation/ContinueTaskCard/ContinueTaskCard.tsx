@@ -41,11 +41,14 @@ interface ContinueTaskCardProps {
  * ordered task in `tasks` that isn't complete. Once every task is complete,
  * it falls back to `onCompleteHref` (the next level, or the path page).
  *
- * The CTA's displayed text always names whatever it actually links to.
- * While a task is next, that's its 1-based position within `tasks` (e.g.
- * "Task 3", or "Level 2 Task 3" when `levelNumber` is given) rather than
- * the task's own title — once every task is done, it's the next level's
- * title, or the path's title as a final fallback.
+ * The CTA's displayed text always names whatever it actually links to, but
+ * the button and the inline status link next to it use different formats
+ * for a task target, per design: the button shows the task's 1-based
+ * position within `tasks` (e.g. "Task 3", or "Level 2 Task 3" when
+ * `levelNumber` is given), while the inline link spells out the task's
+ * full title (e.g. "Task 3: Attaching Files & Formatting Emails"). Once
+ * every task is done, both use the same text — the next level's title, or
+ * the path's title as a final fallback.
  */
 const ContinueTaskCard: React.FC<ContinueTaskCardProps> = ({
   pathSlug,
@@ -66,11 +69,13 @@ const ContinueTaskCard: React.FC<ContinueTaskCardProps> = ({
     ? `/digitalisation/${pathSlug}/${levelSlug}/${nextTask.slug}`
     : onCompleteHref;
 
-  // The CTA always names its actual target: while a task is next, that's
-  // just its order of appearance in the level (never its full title) — the
-  // next level's title once every task here is done, or (once the whole
-  // path is done) the path's title.
-  const nextTaskLabel =
+  // The button always names its target by the short form: while a task is
+  // next, that's just its order of appearance in the level (never its full
+  // title) — the next level's title once every task here is done, or
+  // (once the whole path is done) the path's title. The inline status link
+  // next to it uses the same fallback wording, but spells out a task's
+  // full title instead of shortening it, per design.
+  const nextTaskShortLabel =
     levelNumber != null
       ? t('continueWithLevelTaskLabel', {
           level: levelNumber,
@@ -78,17 +83,18 @@ const ContinueTaskCard: React.FC<ContinueTaskCardProps> = ({
         })
       : t('continueWithTaskLabel', { task: nextTaskIndex + 1 });
 
-  const [ctaPrefixLabel, nextTargetLabel] = nextTask
-    ? [t('continueWithLabel'), nextTaskLabel]
+  const [ctaPrefixLabel, linkTargetLabel, buttonTargetLabel] = nextTask
+    ? [t('continueWithLabel'), nextTask.title, nextTaskShortLabel]
     : nextLevelTitle
-      ? [t('continueToLabel'), nextLevelTitle]
-      : [t('continueToLabel'), pathTitle];
+      ? [t('continueToLabel'), nextLevelTitle, nextLevelTitle]
+      : [t('continueToLabel'), pathTitle, pathTitle];
 
   return (
     <PathContinueCard
       statusLabel={statusLabel}
       ctaPrefixLabel={ctaPrefixLabel}
-      nextTargetLabel={nextTargetLabel}
+      linkTargetLabel={linkTargetLabel}
+      buttonTargetLabel={buttonTargetLabel}
       ctaHref={ctaHref}
     />
   );

@@ -69,9 +69,17 @@ const renderCard = ({
     />,
   );
 
-const getCtaHrefs = () => {
-  const links = document.querySelectorAll<HTMLAnchorElement>('a');
-  return Array.from(links).map((link) => link.getAttribute('href'));
+const getCtaAnchors = () =>
+  Array.from(document.querySelectorAll<HTMLAnchorElement>('a'));
+
+const getCtaHrefs = () =>
+  getCtaAnchors().map((link) => link.getAttribute('href'));
+
+/** The two CTA anchors always render in the same order: the inline status
+ * link first, the button second (see `PathContinueCard`). */
+const getLinkAndButtonText = () => {
+  const [link, button] = getCtaAnchors();
+  return { linkText: link.textContent, buttonText: button.textContent };
 };
 
 describe('ContinueTaskCard', () => {
@@ -81,57 +89,53 @@ describe('ContinueTaskCard', () => {
     window.localStorage.clear();
   });
 
-  it('links to task 1 and displays its order-of-appearance index, not its title, when no tasks are completed', () => {
-    const { container } = renderCard();
+  it('links to task 1, shows its short index on the button, and its full title on the inline link, when no tasks are completed', () => {
+    renderCard();
     expect(getCtaHrefs()).toEqual([
       '/digitalisation/material-procurement/level2/task-1',
       '/digitalisation/material-procurement/level2/task-1',
     ]);
-    expect(container.textContent).toContain('Continue with Task 1');
-    expect(container.textContent).not.toContain(
-      'Task 1: Creation of an Email Account',
-    );
+    const { linkText, buttonText } = getLinkAndButtonText();
+    expect(linkText).toBe('Task 1: Creation of an Email Account');
+    expect(buttonText).toBe('Continue with Task 1');
   });
 
-  it('links to task 2 and displays its order-of-appearance index, not its title, when task 1 is completed', () => {
+  it('links to task 2, shows its short index on the button, and its full title on the inline link, when task 1 is completed', () => {
     useTaskProgressStore.setState({ completed: { 'task-1': true } });
-    const { container } = renderCard();
+    renderCard();
     expect(getCtaHrefs()).toEqual([
       '/digitalisation/material-procurement/level2/task-2',
       '/digitalisation/material-procurement/level2/task-2',
     ]);
-    expect(container.textContent).toContain('Continue with Task 2');
-    expect(container.textContent).not.toContain(
-      'Task 2: Sending Emails and Replying to Chains',
-    );
+    const { linkText, buttonText } = getLinkAndButtonText();
+    expect(linkText).toBe('Task 2: Sending Emails and Replying to Chains');
+    expect(buttonText).toBe('Continue with Task 2');
   });
 
-  it('links to the lowest incomplete task and displays its order-of-appearance index when tasks 1 and 3 are completed', () => {
+  it('links to the lowest incomplete task and applies the same split formatting when tasks 1 and 3 are completed', () => {
     useTaskProgressStore.setState({
       completed: { 'task-1': true, 'task-3': true },
     });
-    const { container } = renderCard();
+    renderCard();
     expect(getCtaHrefs()).toEqual([
       '/digitalisation/material-procurement/level2/task-2',
       '/digitalisation/material-procurement/level2/task-2',
     ]);
-    expect(container.textContent).toContain('Continue with Task 2');
-    expect(container.textContent).not.toContain(
-      'Task 2: Sending Emails and Replying to Chains',
-    );
+    const { linkText, buttonText } = getLinkAndButtonText();
+    expect(linkText).toBe('Task 2: Sending Emails and Replying to Chains');
+    expect(buttonText).toBe('Continue with Task 2');
   });
 
-  it('prefixes the task index with the level number when levelNumber is given (Path page usage)', () => {
+  it('prefixes the button task index with the level number when levelNumber is given (Path page usage), while the inline link still shows the full title', () => {
     useTaskProgressStore.setState({ completed: { 'task-1': true } });
-    const { container } = renderCard({ levelNumber: 2 });
+    renderCard({ levelNumber: 2 });
     expect(getCtaHrefs()).toEqual([
       '/digitalisation/material-procurement/level2/task-2',
       '/digitalisation/material-procurement/level2/task-2',
     ]);
-    expect(container.textContent).toContain('Continue with Level 2 Task 2');
-    expect(container.textContent).not.toContain(
-      'Task 2: Sending Emails and Replying to Chains',
-    );
+    const { linkText, buttonText } = getLinkAndButtonText();
+    expect(linkText).toBe('Task 2: Sending Emails and Replying to Chains');
+    expect(buttonText).toBe('Continue with Level 2 Task 2');
   });
 
   it('falls back to onCompleteHref and displays the next level title when every task is completed', () => {
