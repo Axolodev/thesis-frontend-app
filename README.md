@@ -22,13 +22,24 @@ npm run storybook
 
 to check our components built with [Storybook](https://storybook.js.org/).
 
-## Testing
+## Running the tests
 
-You can use the following command to run the tests:
+[![Tests](https://github.com/Axolodev/thesis-frontend-app/actions/workflows/test.yml/badge.svg)](https://github.com/Axolodev/thesis-frontend-app/actions/workflows/test.yml)
+
+**Unit tests (Jest).** Component and logic tests (`*.spec.tsx`) run in jsdom with React Testing Library, with coverage:
 
 ```bash
-npm run test
+npm test
 ```
+
+**Storybook tests (Vitest).** Every story renders as a test in headless Chromium, with accessibility checks from the a11y addon. The first time, install the browser:
+
+```bash
+npx playwright install --with-deps chromium
+npx vitest --project=storybook --run
+```
+
+CI (`.github/workflows/test.yml`) runs `npm ci`, `npm run lint` and `npm test -- --ci` on every push to `main` and on every pull request. The Storybook tests aren't part of CI yet.
 
 ## Translation Services
 

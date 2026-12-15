@@ -1,0 +1,39 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: unit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22 # matches the Dockerfile (node:22-alpine)
+          cache: npm
+
+      # The `prepare` script runs husky; husky 9 skips hook setup when CI=true,
+      # which GitHub Actions sets automatically.
+      - run: npm ci
+
+      - run: npm run lint
+
+      # Tests need no secrets; they don't read any environment variables that
+      # must be set.
+      - run: npm test -- --ci
+
+  # The Storybook Vitest tests (npx vitest --project=storybook --run) are not
+  # run here yet: most stories fail under Vitest because the next-intl provider
+  # is missing there. Add a "storybook" job once they pass locally.
