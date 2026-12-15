@@ -287,5 +287,5 @@ collections:
         widget: 'markdown'
         required: false
         i18n: true
-        hint: "The full page content. Leave blank for a placeholder task that has no real page yet — its own page will 404 and it won't be clickable in lists. Use the custom components from the toolbar (VideoPlayer, KeyTakeaways, ImageWithAttribution, Questionnaire, AdditionalLinks) to add rich task content — see README for usage."
+        hint: "The full page content. Leave blank for a placeholder task that has no real page yet — its own page will 404 and it won't be clickable in lists. Use the custom components from the toolbar (VideoPlayer, KeyTakeaways, ImageWithAttribution, Questionnaire, AdditionalLinks) to add rich task content — see README for usage. It's important to note that most participants prefer text-content having guiding GIFs or videos, so try to include some if possible."
       - *visibility_field
